@@ -15,6 +15,19 @@ Team: Zayn and Arush (Year 7)
 | **What threatens it** | Water lost before it reaches the roots. On sandy soil in summer heat, surface watering evaporates or drains past the roots, so farms pump far more than plants use. |
 | **How Yahla reduces the harm** | A buried clay pot releases water slowly underground, palm-frond mulch cuts evaporation, and a forecast-based refill plan avoids wasted trips. |
 
+## How Yahla works as a service
+
+Yahla is a working model with two kinds of users. Use the **"Use Yahla as: Farmer | Potter"** bar at the top to switch.
+
+| Step | Who | What happens in the app |
+|---|---|---|
+| 1. Plan | Farmer | **Plan my farm** works out how many pots, the refill interval, mulch, water saving and cost. |
+| 2. Order | Farmer | **Order clay pots**: choose a farm, a potter and pot sizes (Small 6 L, Medium 10 L, Large 14 L). Stock limits, a price summary, delivery and a demo card payment (no card details collected, no money charged). |
+| 3. Make and deliver | Potter | **Potter studio** (demo sign-in `alain.clay` / `clay` or `heritage.pots` / `clay`): accept orders, mark them as made and delivered, edit prices and stock, and see earnings. Potters keep 95%; Yahla keeps 5%. |
+| 4. Track | Farmer | **My orders** shows each order moving through Ordered, Accepted, Pots made, Delivered and Installed. Orders can be cancelled before the potter accepts them, and stock is returned. |
+| 5. Install | Farmer | One tap on **Install pots** adds every pot to the farm with its own tree and pot ID, and records the first fill. |
+| 6. Water and save | Farmer | **Today's watering**, the Liwa forecast, alerts, **Results**, **Trial Lab** and the **Farm passport** take over from here. |
+
 ## What the app does
 
 | Section | What it does |

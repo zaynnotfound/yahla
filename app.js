@@ -50,7 +50,7 @@ function makeDemo(){
   const learned=[{date:addDays(TODAY,-5),text:{en:"The salty-water pot (D) used a little more water; we will check the clay for white crust.",ar:"استهلكت جرة الماء المالح (D) ماءً أكثر قليلًا، وسنفحص الفخار بحثًا عن قشرة بيضاء."}},{date:addDays(TODAY,-2),text:{en:"Palm mulch kept the soil darker and cooler in the afternoon.",ar:"أبقى غطاء السعف التربة أغمق وأبرد بعد الظهر."}}];
   return {farms,trees,pots,refills,measures,trial,artisans,learned};
 }
-const emptyData=()=>({farms:[],trees:[],pots:[],refills:[],measures:[],trial:[],artisans:[],learned:[]});
+const emptyData=()=>({farms:[],trees:[],pots:[],refills:[],measures:[],trial:[],artisans:[],learned:[],orders:[]});
 const D=()=>S.demo?S.demoData:S.data;
 const Lx=o=>o==null?"":typeof o==="string"?o:(o[S.lang]??o.en);
 
@@ -143,11 +143,11 @@ function claySVG(){return `<svg viewBox="0 0 520 300" role="img" aria-label="${e
  <g font-family="inherit" font-size="15" font-weight="700" fill="#2B2420"><text x="418" y="166">${esc(t("lc_dry"))}</text><text x="10" y="166">${esc(t("lc_dry"))}</text><text x="214" y="44">${esc(t("lc_pot"))}</text></g></svg>`}
 
 /* ================= routing ================= */
-const ROUTES=[["home","n_home",ic.home,"main"],["refill","n_refill",ic.drop,"main"],["pots","n_pots",ic.pot,"main"],["priority","n_priority",ic.tree,"main"],["impact","n_impact",ic.chart,"main"],["trial","n_trial",ic.flask,"main"],
+const ROUTES=[["home","n_home",ic.home,"main"],["refill","n_refill",ic.drop,"main"],["pots","n_pots",ic.pot,"main"],["shop","n_shop",I('<path d="M4 7h16l-1.5 11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M9 7a3 3 0 0 1 6 0"/>'),"main"],["orders","n_orders",I('<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>'),"main"],["priority","n_priority",ic.tree,"main"],["impact","n_impact",ic.chart,"main"],["trial","n_trial",ic.flask,"main"],
  ["start","n_start",ic.calc,"tools"],["passport","n_passport",ic.badge,"tools"],["mulch","n_mulch",ic.leaf,"tools"],["alerts","n_alerts",ic.bell,"tools"],["ai","n_ai",ic.chat,"tools"],
- ["network","n_network",ic.hand,"community"],["y1000","n_y1000",ic.flag,"community"],["learn","n_learn",ic.book,"community"],["about","n_about",ic.info,"community"]];
+ ["potter","n_potter",ic.hand,"community"],["network","n_network",ic.hand,"community"],["y1000","n_y1000",ic.flag,"community"],["learn","n_learn",ic.book,"community"],["about","n_about",ic.info,"community"]];
 const NAVMAIN=["home","refill","pots","impact","learn"];
-const MNAV=["home","refill","pots","impact"];
+const MNAV=["home","refill","shop","orders"];
 const cur=()=>{const h=(location.hash||"#home").slice(1).split("?")[0];return ROUTES.some(r=>r[0]===h)?h:"home"};
 function shell(){const r=cur(),ar=S.lang==="ar";document.documentElement.lang=S.lang;document.documentElement.dir=ar?"rtl":"ltr";document.documentElement.classList.toggle("big",!!S.big);
   $("nav").innerHTML=ROUTES.filter(x=>NAVMAIN.includes(x[0])).map(([k,l])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${t(l)}</a>`).join("");
@@ -159,14 +159,14 @@ function shell(){const r=cur(),ar=S.lang==="ar";document.documentElement.lang=S.
   $("demoBtn").setAttribute("aria-pressed",!!S.demo);$("demoL").textContent=t("demo_mode");$("demoBtn").title=t(S.demo?"demo_on_t":"demo_off_t");
   $("tourBtn").innerHTML=ic.play+" "+t("tour_b");$("menuBtn").setAttribute("aria-label",t("more"));$("drawerH").textContent=t("all_sections");
   $("skipL").textContent=t("skip");$("ptitle").innerHTML=`<b>${t(ROUTES.find(x=>x[0]===r)[1])}</b><span>${demoChip()}</span>`;$("askL").textContent=t("ask_b");$("chatH").textContent=t("ask_b");$("chatX").setAttribute("aria-label",t("chat_close"));
-  $("demobar").hidden=!S.demo;$("demobar").innerHTML=`<div class="wrap">${ic.info}<span>${t("demo_bar")}</span><button data-act="demoOff">${t("demo_off_b")}</button><button data-act="demoReset">${t("demo_reset")}</button></div>`;
+  $("rolebar").innerHTML=roleBar();$("demobar").hidden=!S.demo;$("demobar").innerHTML=`<div class="wrap">${ic.info}<span>${t("demo_bar")}</span><button data-act="demoOff">${t("demo_off_b")}</button><button data-act="demoReset">${t("demo_reset")}</button></div>`;
   netUI();
   $("foot").innerHTML=`<div><h4>Yahla · يحلة</h4><p>${t("foot_p")}</p></div>`+["main","tools","community"].map(g=>`<div><h4>${t("g_"+g)}</h4>${ROUTES.filter(x=>x[3]===g).map(([k,l])=>`<a href="#${k}">${t(l)}</a>`).join("")}</div>`).join("");
   document.title=(ar?"يحلة · ":"Yahla · ")+t(ROUTES.find(x=>x[0]===r)[1]);
 }
 function netUI(){const b=$("netbar");if(!online()){b.hidden=false;b.className="netbar";b.innerHTML=`${t(S.simOff?"net_sim":"net_off")} ${S.simOff?`<button class="lnk" style="color:#fff" data-act="simOn">${t("net_back")}</button>`:""}`}else b.hidden=true}
 let RENDERING=false;
-function route(keep){if(cur()==="ai"&&location.hash.startsWith("#ai")){history.replaceState(null,"","#"+(LASTPAGE||"home"));openChat()}const y=scrollY;shell();PID=0;const v=({home:vHome,pots:vPots,priority:vPriority,refill:vRefill,impact:vImpact,trial:vTrial,start:vStart,passport:vPassport,mulch:vMulch,alerts:vAlerts,ai:vAI,network:vNetwork,y1000:vY1000,learn:vLearn,about:vAbout}[cur()]);
+function route(keep){if(cur()==="ai"&&location.hash.startsWith("#ai")){history.replaceState(null,"","#"+(LASTPAGE||"home"));openChat()}const y=scrollY;shell();PID=0;const v=({home:vHome,pots:vPots,priority:vPriority,refill:vRefill,impact:vImpact,trial:vTrial,start:vStart,passport:vPassport,mulch:vMulch,alerts:vAlerts,ai:vAI,shop:vShop,orders:vOrders,potter:vPotter,network:vNetwork,y1000:vY1000,learn:vLearn,about:vAbout}[cur()]);
   try{$("view").innerHTML=v()}catch(e){console.error(e);$("view").innerHTML=`<div class="wrap ph"><div class="empty"><b>${t("err_view")}</b><button class="btn" data-act="reload">${t("retry")}</button></div></div>`}
   const ph=$("view").querySelector(".ph");if(ph&&cur()!=="home")ph.insertAdjacentHTML("beforeend",tipBox(cur()));
   renderChat();LASTPAGE=cur();if(keep)scrollTo(0,y)}
@@ -187,7 +187,7 @@ function vHome(){const d=D(),im=impact(null,30),st=allStates(),pr=priority();
  const saved=im.measN?im.measSaved:im.calcSaved,kind=im.measN?"m":"c";
  return `<div class="wrap dash">
  <div class="dhd"><div><h1>${t("n_home")}</h1><p>${f(t("db_sub2"),{d:fdate(TODAY,{weekday:"long",day:"numeric",month:"long"}),f:num(d.farms.length)})} ${demoChip()}</p></div>
-  <div class="row"><button class="btn ghost" data-act="addPot">${ic.plus} ${t("reg_pot")}</button><a class="btn" href="#start">${ic.calc} ${t("start_b")}</a></div></div>
+  <div class="row"><a class="btn ghost" href="#start">${ic.calc} ${t("start_b")}</a><button class="btn ghost" data-act="addPot">${ic.plus} ${t("reg_pot")}</button><a class="btn" href="#shop">${t("n_shop")}</a></div></div>${deliveredBanner()}
  <div class="introbar">${ic.info}<span>${t("db_intro")}</span><a class="lnk" href="#learn">${t("db_intro_l")}</a></div>
  <div class="kgrid">
   ${kpi(ic.drop,"aqua",L(im.calcSaved),t("kp_est"),kindChip("c"),spark(sv,"#12A39E"),f(t("db_pct"),{p:num(im.calcPct)}))}
@@ -197,8 +197,9 @@ function vHome(){const d=D(),im=impact(null,30),st=allStates(),pr=priority();
  </div>
  <div class="dgrid g21">${todayWidget(pr)}${wxWidget()}</div>
  <div class="dgrid g21">${usageWidget(weeks,im)}${statusWidget(cnt,pr.length)}</div>
- <div class="dgrid g111">${alertsWidget()}${activityWidget()}${trialWidget()}</div>
+ <div class="dgrid g22">${ordersWidget()}${alertsWidget()}${activityWidget()}${trialWidget()}</div>
  </div>`}
+function deliveredBanner(){const o=D().orders.find(x=>x.status==="delivered");return o?`<div class="dban">${ic.pot}<span>${f(t("ban_del"),{n:num(oPots(o)),id:o.id})}</span><button class="btn sm fillb" data-oact="install" data-id="${o.id}">${f(t("or_install"),{n:num(oPots(o))})}</button></div>`:""}
 function kpi(i,c,b,l,chip,sp,sub){return `<div class="kcard"><div class="kt"><span class="k2c ${c}">${i}</span>${chip}</div><b>${b}</b><span class="kl">${l}</span>${sp}<small>${sub}</small></div>`}
 function spark(a,col){if(!a.length)return"";const mx=Math.max(...a,1),pts=a.map((v,i)=>`${(i/(a.length-1||1))*100},${30-v/mx*26}`).join(" ");return `<svg class="spk" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,32 ${pts} 100,32" fill="${col}" opacity=".12"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
 function wh(title,link,lt,extra){return `<div class="whd"><h2>${title}</h2><div class="row" style="gap:8px">${extra||""}${link?`<a class="lnk" href="${link}">${lt||t("see_all")}</a>`:""}</div></div>`}
@@ -217,7 +218,7 @@ function statusWidget(c,n){const R=42,C=2*Math.PI*R;let off=0;const seg=[["g","#
  return `<section class="wcard" id="status">${wh(t("db_status_h"),"#pots",t("n_pots"))}<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="${t("db_status_h")}"><circle r="${R}" cx="60" cy="60" fill="none" stroke="#EEF2F1" stroke-width="16"/>${seg}<text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#132A31">${num(n)}</text><text x="60" y="76" text-anchor="middle" font-size="11" fill="#53656C">${t("tab_pots")}</text></svg>
  <ul>${["g","a","r"].map(k=>`<li><i class="dot ${k}"></i><span>${t("st_"+k)}</span><b>${num(c[k])}</b></li>`).join("")}</ul></div></section>`}
 function alertsWidget(){const al=allAlerts().slice(0,4);return `<section class="wcard">${wh(t("n_alerts"),"#alerts")}${al.length?`<ul class="feed">${al.map(a=>`<li class="${S.done[a.k]?"done":""}"><span class="fi fi-${a.type}">${{heat:ic.sun,pot:ic.pot,trial:ic.flask,week:ic.badge,rain:ic.rain}[a.type]}</span><div><b>${esc(a.h)}</b><small>${esc(a.p||"")}</small></div></li>`).join("")}</ul>`:`<p class="mut">${t("al_none")}</p>`}</section>`}
-function activityWidget(){const d=D(),ev=[];d.refills.forEach(r=>{ev.push({d:r.date,t:f(t("db_act_fill"),{p:r.pot,l:num(r.litres,1)}),i:ic.drop,c:"aqua"});if(r.check)ev.push({d:r.check.date,t:f(t("db_act_chk"),{p:r.pot,pct:num(r.check.pct)}),i:ic.check,c:"leaf"})});d.trial.forEach(x=>{if(x.cond==="A")ev.push({d:x.date,t:t("db_act_trial"),i:ic.flask,c:"gold"})});
+function activityWidget(){const d=D(),ev=[];d.refills.forEach(r=>{ev.push({d:r.date,t:f(t("db_act_fill"),{p:r.pot,l:num(r.litres,1)}),i:ic.drop,c:"aqua"});if(r.check)ev.push({d:r.check.date,t:f(t("db_act_chk"),{p:r.pot,pct:num(r.check.pct)}),i:ic.check,c:"leaf"})});(d.orders||[]).forEach(o=>o.hist.forEach(h=>ev.push({d:h.d,t:f(t("db_act_ord"),{id:o.id,s:t("os_"+h.s)}),i:ic.pot,c:"gold"})));d.trial.forEach(x=>{if(x.cond==="A")ev.push({d:x.date,t:t("db_act_trial"),i:ic.flask,c:"gold"})});
  const list=ev.sort((a,b)=>a.d<b.d?1:-1).slice(0,6);return `<section class="wcard">${wh(t("db_activity"),"#pots",t("tab_hist"))}${list.length?`<ul class="feed">${list.map(e=>`<li><span class="fi fi-${e.c}">${e.i}</span><div><b>${esc(e.t)}</b><small>${fdate(e.d,{weekday:"short",day:"numeric",month:"short"})}</small></div></li>`).join("")}</ul>`:`<p class="mut">${t("empty_hist")}</p>`}</section>`}
 function trialWidget(){const tr=D().trial,avg=CONDS.map(c=>{const r=tr.filter(x=>x.cond===c);return r.length?r.reduce((a,x)=>a+(+x.added||0),0)/r.length:0}),mx=Math.max(...avg,.01);
  return `<section class="wcard">${wh(t("tl_h"),"#trial",t("n_trial"))}${tr.length?`<div style="display:grid;gap:9px">${CONDS.map((c,i)=>`<div class="hbar sm"><span><span class="tagc" style="background:${CCOL[c]}">${c}</span>${t("c_"+c)}</span><div class="tr"><i style="width:${avg[i]/mx*100}%;background:${CCOL[c]}"></i></div><b>${num(avg[i],2)}</b></div>`).join("")}</div><p class="note" style="margin-top:8px">${t("db_trial_n")}</p>`:`<p class="mut">${t("tl_empty")}</p>`}</section>`}
@@ -309,7 +310,7 @@ function waList(){const pr=priority().filter(x=>x.lvl!=="g");const txt=t("wa_tit
 /* alerts generated from records and forecast */
 function wxAlerts(){const w=W(),out=[];const tom=w.days[1];if(tom&&tom.tmax>=38)out.push({k:"heat"+tom.date,type:"heat",h:f(t("al_heat"),{c:num(tom.tmax)}),p:t("al_heat_p")});
   const rain=w.days.slice(0,3).find(d=>d.pop>=40);if(rain)out.push({k:"rain"+rain.date,type:"rain",h:f(t("al_rain"),{d:wday(rain.date),p:num(rain.pop)}),p:t("al_rain_p")});return out}
-function allAlerts(){const out=[];const pr=priority();
+function allAlerts(){const out=[];const pr=priority();(D().orders||[]).filter(o=>o.status==="delivered").forEach(o=>out.push({k:"ord"+o.id,type:"pot",h:f(t("ban_del"),{n:num(oPots(o)),id:o.id}),p:t("al_ord_p"),go:"#orders"}));
   if(S.prefs.pot)pr.filter(x=>x.lvl==="r").forEach(x=>out.push({k:"pot"+x.p.id+TODAY,type:"pot",h:f(t("al_pot"),{tr:x.tr.id,pot:x.p.id}),p:x.why[0],pot:x.p.id}));
   wxAlerts().forEach(a=>{if((a.type==="heat"&&S.prefs.heat)||(a.type==="rain"&&S.prefs.rain))out.push(a)});
   if(S.prefs.trial&&D().trial.length&&!D().trial.some(x=>x.date===TODAY))out.push({k:"trial"+TODAY,type:"trial",h:t("al_trial"),p:t("al_trial_p"),go:"#trial"});
@@ -381,7 +382,7 @@ function planCard(){const P=PLAN,o=P.out;return `<div class="printarea"><article
  <div class="pp-b"><div class="pp-grid"><div><b>${num(o.pots)}</b><span>${f(t("pc_pots"),{c:num(o.cap)})}</span></div><div><b>${L(o.save)}</b><span>${t("pc_save_day")}</span>${kindChip("c")}</div><div><b>${num(o.pct)}%</b><span>${t("pc_less")}</span>${kindChip("c")}</div><div><b>${f(t("every_d"),{n:num(o.every)})}</b><span>${t("pc_every")}</span></div><div><b>${num(o.mulchNeed)} ${t("u_kg")}</b><span>${f(t("pc_mulch"),{n:num(o.canCover)})}</span></div><div><b>${L(o.save*365)}</b><span>${t("pc_year")}</span>${kindChip("p")}</div><div style="background:var(--gold2)"><b>${f(t("pc_cost"),{t:num(o.costAll)})}</b><span>${f(t("pc_cost_s"),{p:num(P.price)})}</span></div><div style="background:var(--aqua2)"><b>${f(t("pc_perAED"),{l:num(o.perAED)})}</b><span>${f(t("pc_perAED_s"),{y:num(POT_YEARS)})}</span>${kindChip("p")}</div></div>
  <div><h3 style="font-size:17px;margin-bottom:8px">${t("pc_steps")}</h3><ol class="pp-steps">${[f(t("ns1"),{n:num(o.pots)}),t("ns2"),f(t("ns3"),{n:num(o.mulchNeed)}),f(t("ns4"),{d:num(o.every)}),t("ns5")].map(s=>`<li><span>${esc(s)}</span></li>`).join("")}</ol></div>
  <p class="note">${f(t("pc_note"),{l:num(o.per,1)})} ${f(t("pc_cost_note"),{y:num(POT_YEARS)})}</p></div></article>
- <div class="row noprint" style="justify-content:center;margin-top:16px"><button class="btn" data-act="planSave">${ic.plus} ${t("pc_add")}</button><button class="btn ghost" data-act="print">${ic.print} ${t("pc_print")}</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(f(t("pc_wa"),{n:P.name,p:o.pots,s:Math.round(o.save*365),pc:o.pct}))}">${ic.wa} ${t("wa_share")}</a><button class="lnk" data-act="planEdit">${t("pc_edit")}</button></div></div>`}
+ <div class="row noprint" style="justify-content:center;margin-top:16px"><button class="btn" data-act="planOrder">${t("pc_order")}</button><button class="btn ghost" data-act="planSave">${ic.plus} ${t("pc_add")}</button><button class="btn ghost" data-act="print">${ic.print} ${t("pc_print")}</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(f(t("pc_wa"),{n:P.name,p:o.pots,s:Math.round(o.save*365),pc:o.pct}))}">${ic.wa} ${t("wa_share")}</a><button class="lnk" data-act="planEdit">${t("pc_edit")}</button></div></div>`}
 function sealSVG(){return `<svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#FFFDF8" stroke="#D9B27C" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="none" stroke="#D9B27C" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M40 28h20v5c8 3 12 10 12 18 0 10-9 17-22 17s-22-7-22-17c0-8 4-15 12-18z" fill="#B85C38"/><path d="M30 54c6 5 34 5 40 0-2 8-10 14-20 14s-18-6-20-14z" fill="#2A9D8F"/></svg>`}
 
 /* passport */
@@ -493,12 +494,115 @@ const fail=(id,k)=>{const e=$(id);if(e)e.textContent=t(k);return false};
 const numOk=(v,mn,mx)=>v!==""&&!isNaN(+v)&&+v>=mn&&(mx==null||+v<=mx);
 
 /* ================= guided 60-second demo ================= */
-const TOUR={on:false,i:0,timer:null,steps:[["home","#today","tr1"],["home","#wxw","tr3"],["home","#usage","tr4"],["trial",".grid.g2","tr5"],["start","#planCard","tr6"],["passport","#passport","tr7"],["learn","#how","trH"]],DUR:8000};
+const TOUR={on:false,i:0,timer:null,steps:[["home","#today","tr1"],["shop",".prods","trS"],["orders",".olist","trO"],["potter","#potLogin,.tbl2.pt","trP"],["refill","#wxcard","tr3"],["impact",".kpis","tr4"],["passport","#passport","tr7"]],DUR:8000};
 function tourStart(){if(!S.demo){S.demo=true;save()}TOUR.on=true;TOUR.i=0;PLAN={...PLAN,name:PLAN.name||t("tour_farm"),step:3};computePlan();tourGo()}
 function tourGo(){clearTimeout(TOUR.timer);const s=TOUR.steps[TOUR.i];if(location.hash==="#"+s[0])route();else location.hash="#"+s[0];tourCard();tourSpot();TOUR.timer=setTimeout(()=>{if(TOUR.i<TOUR.steps.length-1){TOUR.i++;tourGo()}else tourEnd(true)},TOUR.DUR)}
 function tourSpot(){document.querySelectorAll(".spot").forEach(e=>e.classList.remove("spot"));setTimeout(()=>{const el=document.querySelector(TOUR.steps[TOUR.i][1]);if(el){el.classList.add("spot");el.scrollIntoView({behavior:"smooth",block:"center"})}},120)}
 function tourCard(){const c=$("tourcard"),s=TOUR.steps[TOUR.i];c.hidden=false;c.innerHTML=`<span class="step">${f(t("tour_step"),{i:num(TOUR.i+1),n:num(TOUR.steps.length)})}</span><h3>${t(s[2]+"_h")}</h3><p>${t(s[2]+"_p")}</p><div class="tp"><i style="width:${(TOUR.i+1)/TOUR.steps.length*100}%"></i></div><div class="row" style="justify-content:space-between"><button class="btn ghost sm" data-act="tourEnd">${t("tour_exit")}</button><div class="row" style="gap:6px"><button class="btn ghost sm" data-act="tourPrev" ${TOUR.i?"":"disabled"}>${t("back")}</button><button class="btn aqua sm" data-act="tourNext">${TOUR.i<TOUR.steps.length-1?t("next"):t("finish")}</button></div></div>`}
 function tourEnd(done){clearTimeout(TOUR.timer);TOUR.on=false;$("tourcard").hidden=true;document.querySelectorAll(".spot").forEach(e=>e.classList.remove("spot"));if(done)toast(t("tour_done"));S.tourSeen=true;save()}
+
+/* ================= Yahla service: order clay pots, potter studio, roles ================= */
+const FEE=0.05,DELIVERY=90,OSTEPS=["placed","accepted","made","delivered","installed"];
+const SIZES={S:{cap:6},M:{cap:10},L:{cap:14}};
+function makePotters(){return [
+ {id:"P1",name:{en:"Sample: Al Ain clay workshop",ar:"نموذج: ورشة فخار العين"},loc:{en:"Al Ain",ar:"العين"},user:"alain.clay",days:7,products:{S:{price:25,stock:40},M:{price:40,stock:30},L:{price:60,stock:12}}},
+ {id:"P2",name:{en:"Sample: Heritage pottery class",ar:"نموذج: صف الفخار التراثي"},loc:{en:"Madinat Zayed",ar:"مدينة زايد"},user:"heritage.pots",days:10,products:{S:{price:22,stock:15},M:{price:38,stock:8},L:{price:58,stock:0}}}]}
+function demoOrders(){const o=(id,farm,potter,items,status,ago)=>{const created=addDays(TODAY,-ago);const hist=[];OSTEPS.slice(0,OSTEPS.indexOf(status)+1).forEach((s,i)=>hist.push({s,d:addDays(created,Math.min(ago,i*2))}));return{id,farm,potter,items,status,created,loc:"Liwa",hist,demo:true}};
+ return [o("O-1001","F1","P1",[{size:"L",qty:6,price:60}],"installed",44),o("O-1002","F2","P2",[{size:"M",qty:4,price:38}],"made",3),o("O-1003","F3","P1",[{size:"S",qty:2,price:25},{size:"M",qty:1,price:40}],"placed",0)]}
+if(!S.potters)S.potters=makePotters();
+if(!S.data.orders)S.data.orders=[];
+if(!S.demoData.orders)S.demoData.orders=demoOrders();
+if(!S.role)S.role="farmer";
+const potter=id=>S.potters.find(p=>p.id===id)||S.potters[0];
+const oSub=o=>o.items.reduce((a,i)=>a+i.qty*i.price,0);
+const oTotal=o=>oSub(o)+DELIVERY;
+const oPots=o=>o.items.reduce((a,i)=>a+i.qty,0);
+const sizeName=k=>f(t("sz_"+k),{c:num(SIZES[k].cap)});
+const oFarm=o=>o.newFarm||farmName(o.farm);
+function tracker(o){const i=OSTEPS.indexOf(o.status);if(o.status==="cancelled")return `<span class="chip r">${t("os_cancelled")}</span>`;
+ return `<ol class="track">${OSTEPS.map((s,k)=>{const h=o.hist.find(x=>x.s===s);return `<li class="${k<i?"done":k===i?"cur":""}"><span class="tdot">${k<=i?ic.check:num(k+1)}</span><b>${t("os_"+s)}</b><small>${h?fdate(h.d):k===i+1&&s==="delivered"?f(t("os_eta"),{d:fdate(addDays(o.created,potter(o.potter).days))}):""}</small></li>`}).join("")}</ol>`}
+
+/* role bar */
+function roleBar(){return `<div class="wrap rb"><span>${t("role_q")}</span><div class="seg" role="group" aria-label="${t("role_q")}"><button data-role="farmer" aria-pressed="${S.role==="farmer"}">${ic.tree} ${t("role_f")}</button><button data-role="potter" aria-pressed="${S.role==="potter"}">${ic.pot} ${t("role_p")}</button></div><span class="note">${t(S.role==="potter"?"role_p_n":"role_f_n")}</span></div>`}
+
+/* shop */
+let SHOP={farm:"",newName:"",loc:"Liwa",potter:"P1",qty:{S:0,M:0,L:0},note:""};
+function shopRead(fm){const u=new FormData(fm);SHOP.farm=u.get("farm")||"";SHOP.newName=(u.get("newName")||"").trim();SHOP.loc=u.get("loc")||"Liwa";SHOP.note=(u.get("note")||"").trim();for(const k of ["S","M","L"])SHOP.qty[k]=Math.max(0,Math.floor(+u.get("q"+k)||0))}
+function shopSum(){const p=potter(SHOP.potter);let sub=0,n=0;for(const k of ["S","M","L"]){const q=SHOP.qty[k]||0;sub+=q*p.products[k].price;n+=q}
+ return `<div class="sumrow"><span>${f(t("sh_pots"),{n:num(n)})}</span><b>AED ${num(sub)}</b></div><div class="sumrow"><span>${t("sh_del")}</span><b>AED ${num(n?DELIVERY:0)}</b></div><div class="sumrow tot"><span>${t("sh_total")}</span><b>AED ${num(n?sub+DELIVERY:0)}</b></div>
+ <p class="note">${f(t("sh_split"),{p:num(sub*(1-FEE),0),y:num(sub*FEE,0)})}</p><p class="note">${f(t("sh_eta"),{d:num(p.days)})}</p>`}
+function vShop(){const d=D(),P=potter(SHOP.potter);if(!SHOP.farm&&d.farms[0])SHOP.farm=d.farms[0].id;
+ return `<div class="wrap ph"><div class="row" style="justify-content:space-between"><h1>${t("n_shop")}</h1>${demoChip()}</div><p>${t("sh_p")}</p></div>
+ <div class="wrap shopg" style="padding-top:14px;padding-bottom:30px"><form class="form" id="shopForm" novalidate>
+  <div class="card pad form"><h2 class="ct" style="margin:0">${num(1)}. ${t("sh_s1")}</h2>
+   <div class="fr"><label class="f">${t("h_farm")}<select class="inp" name="farm">${d.farms.map(x=>`<option value="${x.id}" ${SHOP.farm===x.id?"selected":""}>${esc(Lx(x.name))}</option>`).join("")}<option value="__new" ${SHOP.farm==="__new"||!d.farms.length?"selected":""}>${t("sh_newfarm")}</option></select></label>
+   <label class="f">${t("sh_loc")}<select class="inp" name="loc">${["Liwa","Mezaira'a","Madinat Zayed","Ghayathi","Ruwais","Sila"].map(x=>`<option ${SHOP.loc===x?"selected":""}>${x}</option>`).join("")}</select></label></div>
+   ${SHOP.farm==="__new"||!d.farms.length?`<label class="f">${t("sf_name")}<input class="inp" name="newName" maxlength="40" value="${esc(SHOP.newName)}" placeholder="${t("sf_name_ph")}"></label>`:""}</div>
+  <div class="card pad form"><h2 class="ct" style="margin:0">${num(2)}. ${t("sh_s2")}</h2><div class="potters">${S.potters.map(p=>`<label class="pcard ${SHOP.potter===p.id?"on":""}"><input type="radio" name="potter" value="${p.id}" ${SHOP.potter===p.id?"checked":""}><span class="pav">${ic.pot}</span><span><b>${esc(Lx(p.name))}</b><small>${ic.map} ${esc(Lx(p.loc))} · ${f(t("sh_days"),{d:num(p.days)})}</small></span></label>`).join("")}</div><p class="note">${t("sh_sample")}</p></div>
+  <div class="card pad form"><h2 class="ct" style="margin:0">${num(3)}. ${t("sh_s3")}</h2>${SHOP.hint?`<p class="tip" style="margin:0">${ic.info.replace('width="20" height="20"','width="18" height="18"')} <span>${SHOP.hint}</span></p>`:""}
+   <div class="prods">${["S","M","L"].map(k=>{const pr=P.products[k],out=pr.stock<=0;return `<div class="prod ${out?"out":""}">${potSVG(70,48,"g")}<div><b>${sizeName(k)}</b><small>AED ${num(pr.price)} · ${out?`<span class="chip r">${t("sold_out")}</span>`:pr.stock<10?`<span class="chip a">${f(t("left_n"),{n:num(pr.stock)})}</span>`:f(t("in_stock"),{n:num(pr.stock)})}</small><small class="note">${t("sz_"+k+"_for")}</small></div><input class="inp qty" type="number" name="q${k}" min="0" max="${pr.stock}" value="${Math.min(SHOP.qty[k]||0,pr.stock)}" ${out?"disabled":""} inputmode="numeric" aria-label="${sizeName(k)}"></div>`}).join("")}</div>
+   <label class="f">${t("sh_note")}<input class="inp" name="note" maxlength="120" value="${esc(SHOP.note)}" placeholder="${t("sh_note_ph")}"></label></div>
+ </form><aside class="card pad sumc"><h2 class="ct" style="margin:0">${t("sh_sum")}</h2><div id="shopSum">${shopSum()}</div><p class="err" id="shopErr" role="alert"></p><button class="btn big" data-oact="checkout" style="width:100%">${t("sh_go")}</button><p class="note">${t("sh_mulch")}</p></aside></div>`}
+function shopCheck(){const d=D(),P=potter(SHOP.potter),n=["S","M","L"].reduce((a,k)=>a+(SHOP.qty[k]||0),0);
+ if(SHOP.farm==="__new"||!d.farms.length){if(!SHOP.newName)return "sh_err_farm"}
+ if(!n)return "sh_err_qty";for(const k of ["S","M","L"])if((SHOP.qty[k]||0)>P.products[k].stock)return "sh_err_stock";return ""}
+function checkout(){const fm=$("shopForm");if(fm)shopRead(fm);const e=shopCheck();if(e){$("shopErr").textContent=t(e);return}$("shopErr").textContent="";
+ const P=potter(SHOP.potter);let sub=0;const items=[];for(const k of ["S","M","L"])if(SHOP.qty[k]){items.push({size:k,qty:SHOP.qty[k],price:P.products[k].price});sub+=SHOP.qty[k]*P.products[k].price}
+ modal(`<h2 style="font-size:22px">${t("pay_h")}</h2><div class="paybox"><span class="cardart">${I('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',28)}</span><div><b>AED ${num(sub+DELIVERY)}</b><small>${f(t("pay_to"),{p:Lx(P.name)})}</small></div></div>
+ <p class="mut">${t("pay_demo")}</p><div class="row" style="justify-content:center"><button class="btn big" data-oact="pay">${ic.check} ${f(t("pay_b"),{a:num(sub+DELIVERY)})}</button><button class="btn ghost" data-act="close">${t("cancel")}</button></div>`);CHK={items,sub}}
+let CHK=null;
+function placeOrder(){const X=D(),P=potter(SHOP.potter);if(!CHK)return;let farm=SHOP.farm,newFarm="";
+ if(farm==="__new"||!X.farms.length){const fid=uid("F");X.farms.push({id:fid,name:{en:SHOP.newName,ar:SHOP.newName},loc:{en:SHOP.loc,ar:SHOP.loc},joined:TODAY,trad:PLAN.out&&PLAN.name===SHOP.newName?PLAN.trad:20,mulchKg:0});farm=fid}
+ for(const it of CHK.items)P.products[it.size].stock-=it.qty;
+ const o={id:"O-"+(1001+X.orders.length+(S.demo?0:500)),farm,potter:P.id,items:CHK.items,status:"placed",created:TODAY,loc:SHOP.loc,note:SHOP.note,hist:[{s:"placed",d:TODAY}]};
+ X.orders.unshift(o);SHOP.qty={S:0,M:0,L:0};SHOP.hint="";SHOP.farm=farm;CHK=null;save();closeModal();location.hash="#orders";toast(f(t("ord_placed"),{id:o.id}))}
+
+/* farmer orders */
+function vOrders(){const X=D(),os=X.orders;return `<div class="wrap ph"><div class="row" style="justify-content:space-between"><h1>${t("n_orders")}</h1><div class="row">${demoChip()}<a class="btn" href="#shop">${ic.plus} ${t("n_shop")}</a></div></div><p>${t("or_p")}</p></div>
+ <div class="wrap olist" style="padding-top:14px;padding-bottom:30px;display:grid;gap:16px">${os.length?os.map(o=>{const P=potter(o.potter);return `<article class="card pad ocard"><div class="ohd"><div><span class="eyebrow">${esc(o.id)} · ${fdate(o.created,{day:"numeric",month:"short",year:"numeric"})}</span><h3>${o.items.map(i=>`${num(i.qty)} × ${sizeName(i.size)}`).join(" + ")}</h3><span class="note">${esc(oFarm(o))} · ${esc(Lx(P.name))}</span></div><div class="ott"><b>AED ${num(oTotal(o))}</b><small>${f(t("or_incl"),{d:num(DELIVERY)})}</small></div></div>
+  ${tracker(o)}
+  <div class="row oact">${o.status==="delivered"?`<button class="btn big fillb" data-oact="install" data-id="${o.id}">${ic.check} ${f(t("or_install"),{n:num(oPots(o))})}</button>`:""}${o.status==="placed"?`<button class="btn ghost danger" data-oact="cancel" data-id="${o.id}">${t("or_cancel")}</button>`:""}${o.status==="installed"?`<a class="btn ghost" href="#pots">${t("or_view")}</a>`:""}
+  ${["placed","accepted","made"].includes(o.status)?`<span class="note">${t("or_wait")}</span><button class="lnk" data-role="potter">${t("or_switch")}</button>`:""}
+  <a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(f(t("or_wa"),{id:o.id,f:oFarm(o)}))}">${ic.wa} ${t("or_msg")}</a></div></article>`}).join(""):emptyBox(t("or_empty"),`<a class="btn" href="#shop">${ic.plus} ${t("n_shop")}</a>`)}</div>`}
+function installForm(id){const o=D().orders.find(x=>x.id===id);if(!o)return;modal(`<h2 style="font-size:22px">${f(t("or_install"),{n:num(oPots(o))})}</h2><p class="mut">${f(t("in_p"),{f:oFarm(o)})}</p><form class="form" id="installForm" data-id="${id}" novalidate>
+ <div class="fr"><label class="f">${t("sf_type")}<select class="inp" name="type">${["palm","ghaf","sidr","veg","other"].map(x=>`<option value="${x}">${t("ty_"+x)}</option>`).join("")}</select></label><label class="f">${t("sf_age")}<input class="inp" type="number" name="age" min="0" max="30" value="1" required></label></div>
+ <label class="tog">${t("in_fill")}<input type="checkbox" name="fill" checked></label><p class="err" id="inErr" role="alert"></p><button class="btn big">${ic.check} ${t("in_go")}</button></form>`)}
+function doInstall(fm){const id=fm.dataset.id,X=D(),o=X.orders.find(x=>x.id===id),u=new FormData(fm);if(!numOk(u.get("age"),0,30)){fail("inErr","bad_num");return}
+ let n=0;for(const it of o.items)for(let q=0;q<it.qty;q++){let ti=X.trees.length+1,tid;do{tid="T-"+String(ti++).padStart(2,"0")}while(X.trees.some(x=>x.id===tid));let pi=X.pots.length+1,pid;do{pid="YH-"+String(pi++).padStart(3,"0")}while(X.pots.some(x=>x.id===pid));
+  X.trees.push({id:tid,farm:o.farm,type:u.get("type"),age:+u.get("age")});X.pots.push({id:pid,tree:tid,farm:o.farm,cap:SIZES[it.size].cap,installed:TODAY});if(u.get("fill"))X.refills.push({id:uid("R"),pot:pid,date:TODAY,litres:Math.round(SIZES[it.size].cap*.85*10)/10,check:null});n++}
+ o.status="installed";o.hist.push({s:"installed",d:TODAY});save();closeModal();location.hash="#pots";toast(f(t("in_done"),{n:num(n)}))}
+
+/* potter studio */
+function vPotter(){if(!S.potterAuth)return `<div class="wrap ph"><h1>${t("n_potter")}</h1><p>${t("pt_p")}</p></div><div class="wrap" style="padding-top:14px;padding-bottom:30px"><form class="card pad form" id="potLogin" novalidate style="max-width:480px"><h2 class="ct" style="margin:0">${t("pt_login")}</h2>
+ <label class="f">${t("pt_user")}<input class="inp" name="user" autocomplete="username" required></label><label class="f">${t("pt_pass")}<input class="inp" type="password" name="pass" autocomplete="current-password" required></label><p class="err" id="plErr" role="alert"></p><button class="btn big">${t("pt_in")}</button>
+ <div class="tip" style="margin:0">${ic.info}<p>${t("pt_demo")}<br><b>alain.clay</b> / <b>clay</b> · <b>heritage.pots</b> / <b>clay</b></p></div></form></div>`;
+ const P=potter(S.potterAuth),os=D().orders.filter(o=>o.potter===P.id&&o.status!=="cancelled"),done=os.filter(o=>["delivered","installed"].includes(o.status)),earn=done.reduce((a,o)=>a+oSub(o)*(1-FEE),0);
+ const next={placed:["accepted","pt_accept"],accepted:["made","pt_made"],made:["delivered","pt_deliver"]};
+ return `<div class="wrap ph"><div class="row" style="justify-content:space-between"><div><span class="eyebrow">${t("n_potter")}</span><h1>${esc(Lx(P.name))}</h1><p>${ic.map} ${esc(Lx(P.loc))} · ${f(t("sh_days"),{d:num(P.days)})}</p></div><div class="row">${demoChip()}<button class="btn ghost" data-pact="logout">${t("pt_out")}</button></div></div></div>
+ <div class="wrap" style="display:grid;gap:18px;padding-top:14px;padding-bottom:30px">
+ <div class="kgrid">${kpi(ic.bell,"clay",num(os.filter(o=>o.status==="placed").length),t("pt_new"),"","",t("pt_new_s"))}${kpi(ic.pot,"gold",num(os.filter(o=>["accepted","made"].includes(o.status)).length),t("pt_prog"),"","",t("pt_prog_s"))}${kpi(ic.check,"leaf",num(done.reduce((a,o)=>a+oPots(o),0)),t("pt_deliv"),"","",t("pt_deliv_s"))}${kpi(ic.badge,"aqua","AED "+num(earn),t("pt_earn"),"","",t("pt_earn_s"))}</div>
+ <section class="wcard">${wh(t("pt_orders"))}${os.length?`<div class="tbl2 pt" role="table"><div class="tr th"><span>${t("pt_order")}</span><span>${t("h_farm")}</span><span>${t("pt_items")}</span><span>${t("pt_you")}</span><span>${t("db_status")}</span><span></span></div>${os.map(o=>`<div class="tr"><span><b>${esc(o.id)}</b><small>${fdate(o.created)}</small></span><span>${esc(oFarm(o))}<small>${esc(o.loc)}</small></span><span>${o.items.map(i=>`${num(i.qty)} × ${t("szs_"+i.size)}`).join(", ")}${o.note?`<small>“${esc(o.note)}”</small>`:""}</span><span>AED ${num(oSub(o)*(1-FEE))}</span><span><span class="chip ${o.status==="placed"?"r":o.status==="installed"||o.status==="delivered"?"g":"a"}">${t("os_"+o.status)}</span></span><span class="ta">${next[o.status]?`<button class="btn sm" data-pact="adv" data-id="${o.id}">${t(next[o.status][1])}</button>`:"–"}</span></div>`).join("")}</div>`:`<p class="mut">${t("pt_none")}</p>`}</section>
+ <section class="wcard">${wh(t("pt_prods"))}<form id="prodForm" class="form" novalidate><div class="tbl2 pp" role="table"><div class="tr th"><span>${t("pt_size")}</span><span>${t("pt_price")}</span><span>${t("pt_stock")}</span><span>${t("pt_keep")}</span></div>${["S","M","L"].map(k=>`<div class="tr"><span><b>${sizeName(k)}</b></span><span><input class="inp" type="number" name="p${k}" min="1" max="1000" value="${P.products[k].price}" aria-label="${t("pt_price")}"></span><span><input class="inp" type="number" name="s${k}" min="0" max="9999" value="${P.products[k].stock}" aria-label="${t("pt_stock")}"></span><span>AED ${num(P.products[k].price*(1-FEE),2)}</span></div>`).join("")}</div><p class="err" id="ppErr" role="alert"></p><div class="row"><button class="btn">${t("save")}</button><span class="note">${t("pt_fee")}</span></div></form></section></div>`}
+
+/* events for the service */
+document.addEventListener("click",e=>{const el=e.target.closest("[data-oact],[data-pact],[data-role]");if(!el)return;const d=el.dataset,X=D();
+ if(d.role){S.role=d.role;save();if(d.role==="potter")location.hash="#potter";else if(cur()==="potter")location.hash="#home";else route(true);return}
+ if(d.oact==="checkout"){checkout();return}
+ if(d.oact==="pay"){const b=el;b.disabled=true;b.innerHTML=`<span class="spin"></span> ${t("pay_wait")}`;setTimeout(placeOrder,900);return}
+ if(d.oact==="cancel"){const o=X.orders.find(x=>x.id===d.id);if(o&&o.status==="placed"){o.status="cancelled";const P=potter(o.potter);o.items.forEach(i=>P.products[i.size].stock+=i.qty);save();route(true);toast(t("or_cancelled"))}return}
+ if(d.oact==="install"){installForm(d.id);return}
+ if(d.pact==="logout"){S.potterAuth=null;save();route(true);return}
+ if(d.pact==="adv"){const o=X.orders.find(x=>x.id===d.id),nx={placed:"accepted",accepted:"made",made:"delivered"}[o?.status];if(nx){o.status=nx;o.hist.push({s:nx,d:TODAY});save();route(true);toast(f(t("pt_moved"),{id:o.id,s:t("os_"+nx)}))}return}
+});
+document.addEventListener("submit",e=>{const fm=e.target;if(!["shopForm","potLogin","prodForm","installForm"].includes(fm.id))return;e.preventDefault();const u=Object.fromEntries(new FormData(fm));
+ if(fm.id==="shopForm"){checkout();return}
+ if(fm.id==="installForm"){doInstall(fm);return}
+ if(fm.id==="potLogin"){const P=S.potters.find(p=>p.user===u.user.trim().toLowerCase());if(!P||u.pass!=="clay"){fail("plErr","pt_bad");return}S.potterAuth=P.id;S.role="potter";save();route();toast(f(t("pt_hi"),{n:Lx(P.name)}));return}
+ if(fm.id==="prodForm"){const P=potter(S.potterAuth);for(const k of ["S","M","L"])if(!numOk(u["p"+k],1,1000)||!numOk(u["s"+k],0,9999)){fail("ppErr","bad_num");return}for(const k of ["S","M","L"]){P.products[k].price=Math.round(+u["p"+k]);P.products[k].stock=Math.floor(+u["s"+k])}save();route(true);toast(t("saved"));return}
+});
+document.addEventListener("input",e=>{const fm=e.target.closest("#shopForm");if(!fm)return;shopRead(fm);const s=$("shopSum");if(s)s.innerHTML=shopSum()});
+document.addEventListener("change",e=>{const fm=e.target.closest("#shopForm");if(!fm)return;shopRead(fm);if(e.target.name==="potter"){SHOP.potter=e.target.value;route(true)}else if(e.target.name==="farm"){route(true)}});
+function ordersWidget(){const os=D().orders.filter(o=>o.status!=="cancelled").slice(0,4);return `<section class="wcard" id="ordw">${wh(t("n_orders"),"#orders",t("see_all"))}${os.length?`<ul class="feed">${os.map(o=>`<li><span class="fi fi-${o.status==="delivered"?"pot":o.status==="installed"?"leaf":"gold"}">${ic.pot}</span><div><b>${esc(o.id)} · ${num(oPots(o))} ${t("pots_w")} · ${esc(oFarm(o))}</b><small>${t("os_"+o.status)} · ${esc(Lx(potter(o.potter).name))}</small></div></li>`).join("")}</ul>`:`<p class="mut">${t("or_empty")}</p>`}<a class="btn sm" href="#shop" style="justify-self:start">${ic.plus} ${t("n_shop")}</a></section>`}
 
 /* ================= events ================= */
 document.addEventListener("click",e=>{
@@ -526,7 +630,7 @@ document.addEventListener("click",e=>{
   const a=d.act;if(!a)return;const X=D();
   ({close:closeModal,drawer:()=>{$("drawer").hidden=true;$("menuBtn").setAttribute("aria-expanded","false")},
    demoOn:()=>{S.demo=true;save();route(true);toast(t("demo_on_t"))},demoOff:()=>{S.demo=false;save();route(true);toast(t("demo_off_t"))},
-   demoReset:()=>{S.demoData=makeDemo();save();route(true);toast(t("demo_reset_t"))},
+   demoReset:()=>{S.demoData=makeDemo();S.demoData.orders=demoOrders();S.potters=makePotters();save();route(true);toast(t("demo_reset_t"))},
    tour:tourStart,tourEnd:()=>tourEnd(false),tourNext:()=>{if(TOUR.i<TOUR.steps.length-1){TOUR.i++;tourGo()}else tourEnd(true)},tourPrev:()=>{if(TOUR.i){TOUR.i--;tourGo()}},
    addFarm:farmForm,addPot:()=>X.farms.length?potForm():farmForm(),addMeas:measForm,addArt:artForm,
    delPotGo:()=>{X.pots=X.pots.filter(p=>p.id!==d.id);X.refills=X.refills.filter(r=>r.pot!==d.id);save();closeModal();route(true);toast(t("removed"))},
@@ -535,6 +639,7 @@ document.addEventListener("click",e=>{
    wxRetry:()=>{WXSTATE="idle";loadWx(true);route(true)},simOn:()=>{S.simOff=false;save();netUI();loadWx(true);route(true)},
    simToggle:()=>{S.simOff=!S.simOff;save();netUI();if(!S.simOff)loadWx(true);route(true)},
    print:()=>window.print(),planEdit:()=>{PLAN.step=1;route(true)},
+   planOrder:()=>{const P=PLAN,o=P.out,X=D();let fm=X.farms.find(x=>Lx(x.name)===P.name);SHOP.farm=fm?fm.id:"__new";SHOP.newName=P.name;SHOP.loc=P.loc;const k=o.cap>=12?"L":"M";SHOP.qty={S:0,M:0,L:0};SHOP.qty[k]=P.trees;SHOP.hint=f(t("sh_hint"),{n:num(P.trees),s:sizeName(k)});location.hash="#shop"},
    planSave:()=>{const P=PLAN,o=P.out,X=S.data;S.demo=false;const fid=uid("F");X.farms.push({id:fid,name:{en:P.name,ar:P.name},loc:{en:P.loc,ar:P.loc},joined:TODAY,trad:P.trad,mulchKg:Math.min(P.fronds*MUL.yield,o.mulchNeed)});
      const n=Math.min(P.trees,200);for(let i=0;i<n;i++){const tid=`T-${String(X.trees.length+1).padStart(2,"0")}`;X.trees.push({id:tid,farm:fid,type:P.type,age:P.age});const pid=`YH-${String(X.pots.length+1).padStart(3,"0")}`;X.pots.push({id:pid,tree:tid,farm:fid,cap:o.cap,installed:TODAY});X.refills.push({id:uid("R"),pot:pid,date:TODAY,litres:o.cap*.85,check:null})}
      save();toast(f(t("plan_saved"),{n:num(n)}));location.hash="#passport?"+fid},

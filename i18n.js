@@ -228,3 +228,44 @@ db_usage:"استهلاك الماء: التقليدي مقابل يحلة",db_us
 side_k:"هاكاثون تطوير ٢٠٢٦",side_p:"مسار البيئة · الظفرة"});
 /* In Arabic a middle dot looks like the Arabic zero (٠), so use the Arabic comma instead */
 (function(){const A=window.YT.ar;for(const k in A){if(typeof A[k]==="string")A[k]=A[k].replace(/ · /g,"، ")}})();
+Object.assign(window.YT.en,{
+n_shop:"Order clay pots",n_orders:"My orders",n_potter:"Potter studio",pots_w:"pots",
+sz_S:"Small pot ({c} L)",sz_M:"Medium pot ({c} L)",sz_L:"Large pot ({c} L)",szs_S:"Small",szs_M:"Medium",szs_L:"Large",
+sz_S_for:"Vegetable beds, shrubs, school gardens",sz_M_for:"Young ghaf, sidr and small trees",sz_L_for:"Young date palms",
+os_placed:"Ordered",os_accepted:"Accepted",os_made:"Pots made",os_delivered:"Delivered",os_installed:"Installed",os_cancelled:"Cancelled",os_eta:"expected {d}",
+role_q:"Use Yahla as:",role_f:"Farmer",role_p:"Potter",role_f_n:"Order pots, water your trees and track savings.",role_p_n:"Receive orders, make pots and get paid.",
+sh_p:"Buy unglazed clay pots from local potters. They make and deliver them, you install them, and Yahla adds every pot to your watering list.",sh_s1:"Where are the pots going?",sh_newfarm:"A new farm…",sh_loc:"Delivery area",sh_s2:"Choose a potter",sh_days:"delivers in about {d} days",sh_sample:"These are sample potters for the demo. Real studios can join from the Pot network page.",sh_s3:"Choose pots",sh_note:"Note for the potter (optional)",sh_note_ph:"e.g. please call before delivery",
+sh_sum:"Order summary",sh_pots:"{n} clay pots",sh_del:"Delivery to your farm (estimate)",sh_total:"Total",sh_split:"The potter receives AED {p} (95%). Yahla keeps AED {y} (5%) to run the app.",sh_eta:"Pots are hand-made, so delivery takes about {d} days.",sh_go:"Continue to payment",sh_mulch:"Mulch is free: chop dry palm fronds from your farm.",
+sh_err_farm:"Please type a name for the new farm.",sh_err_qty:"Please choose at least one pot.",sh_err_stock:"The potter doesn't have that many in stock. Please lower the number.",sh_hint:"Your plan needs {n} × {s}. We've filled that in for you.",
+sold_out:"Sold out",left_n:"Only {n} left",in_stock:"{n} in stock",
+pay_h:"Pay by card",pay_to:"to {p}",pay_demo:"Demo payment: no card details are collected and no money is charged. In the real app this would be a secure card payment.",pay_b:"Pay AED {a}",pay_wait:"Paying…",ord_placed:"Order {id} placed. The potter has been notified.",
+or_p:"Track every clay-pot order, from the potter's workshop to your trees.",or_incl:"incl. AED {d} delivery",or_install:"Install {n} pots",or_cancel:"Cancel order",or_view:"See my pots",or_wait:"Waiting for the potter.",or_switch:"Demo: switch to Potter to move it along",or_wa:"Hello, this is about Yahla order {id} for {f}.",or_msg:"Message potter",or_empty:"No orders yet. Order clay pots to get started.",or_cancelled:"Order cancelled. The pots are back in stock.",
+in_p:"These pots will be added to {f}, each with its own tree and pot ID. They then appear in Today's watering.",in_fill:"I filled each pot after burying it",in_go:"Add pots to my farm",in_done:"{n} pots installed and added to your watering list.",
+pt_p:"For potters who make Yahla clay pots. Sign in to see orders from farms.",pt_login:"Potter sign-in",pt_user:"Username",pt_pass:"Password",pt_in:"Sign in",pt_demo:"Demo accounts:",pt_out:"Sign out",pt_bad:"That username or password is not right.",pt_hi:"Welcome, {n}.",
+pt_new:"New orders",pt_new_s:"Accept them to start making",pt_prog:"Being made",pt_prog_s:"Accepted or ready to deliver",pt_deliv:"Pots delivered",pt_deliv_s:"Now watering young trees",pt_earn:"You have earned",pt_earn_s:"95% of delivered orders",
+pt_orders:"Orders from farms",pt_order:"Order",pt_items:"Pots",pt_you:"You receive",pt_accept:"Accept",pt_made:"Mark as made",pt_deliver:"Mark as delivered",pt_none:"No orders yet.",pt_moved:"{id}: {s}",
+pt_prods:"My pots, prices and stock",pt_size:"Pot",pt_price:"Price (AED)",pt_stock:"In stock",pt_keep:"You keep",pt_fee:"You keep 95% of each pot's price. Yahla keeps 5%.",
+ban_del:"{n} pots from order {id} have arrived.",al_ord_p:"Install them so they join your watering list.",db_act_ord:"Order {id}: {s}",pc_order:"Order these pots",
+trS_h:"Order clay pots",trS_p:"Farmers buy unglazed pots from local potters, with clear prices, stock and delivery.",trO_h:"Track the order",trO_p:"Ordered, accepted, made, delivered, installed. Installing adds every pot to the watering list.",trP_h:"Potter studio",trP_p:"Potters sign in, accept orders, set prices and stock, and keep 95% of every sale."
+});
+Object.assign(window.YT.ar,{
+n_shop:"اطلب جرارًا فخارية",n_orders:"طلباتي",n_potter:"استوديو الخزّاف",pots_w:"جرار",
+sz_S:"جرة صغيرة ({c} لتر)",sz_M:"جرة متوسطة ({c} لتر)",sz_L:"جرة كبيرة ({c} لتر)",szs_S:"صغيرة",szs_M:"متوسطة",szs_L:"كبيرة",
+sz_S_for:"أحواض الخضار والشجيرات وحدائق المدارس",sz_M_for:"الغاف والسدر الصغير والأشجار الصغيرة",sz_L_for:"فسائل النخيل الصغيرة",
+os_placed:"مطلوب",os_accepted:"مقبول",os_made:"صُنعت الجرار",os_delivered:"وصل",os_installed:"رُكّب",os_cancelled:"أُلغي",os_eta:"متوقع {d}",
+role_q:"استخدم يحلة كـ:",role_f:"مزارع",role_p:"خزّاف",role_f_n:"اطلب الجرار واسقِ أشجارك وتابع التوفير.",role_p_n:"استلم الطلبات واصنع الجرار واحصل على أجرك.",
+sh_p:"اشترِ جرارًا فخارية غير مزججة من خزّافين محليين. هم يصنعونها ويوصلونها، وأنت تركّبها، وتضيف يحلة كل جرة إلى قائمة السقاية.",sh_s1:"إلى أين تذهب الجرار؟",sh_newfarm:"مزرعة جديدة…",sh_loc:"منطقة التوصيل",sh_s2:"اختر خزّافًا",sh_days:"يوصل خلال {d} أيام تقريبًا",sh_sample:"هؤلاء خزّافون نموذجيون للعرض. يمكن للاستوديوهات الحقيقية الانضمام من صفحة شبكة الجرار.",sh_s3:"اختر الجرار",sh_note:"ملاحظة للخزّاف (اختياري)",sh_note_ph:"مثلًا: اتصل قبل التوصيل",
+sh_sum:"ملخص الطلب",sh_pots:"{n} جرار فخارية",sh_del:"التوصيل إلى مزرعتك (تقدير)",sh_total:"الإجمالي",sh_split:"يحصل الخزّاف على {p} درهم (٩٥٪)، وتحتفظ يحلة بـ{y} درهم (٥٪) لتشغيل التطبيق.",sh_eta:"الجرار مصنوعة يدويًا، لذلك يستغرق التوصيل نحو {d} أيام.",sh_go:"تابع إلى الدفع",sh_mulch:"الغطاء مجاني: قطّع سعف النخيل الجاف من مزرعتك.",
+sh_err_farm:"يرجى كتابة اسم للمزرعة الجديدة.",sh_err_qty:"يرجى اختيار جرة واحدة على الأقل.",sh_err_stock:"لا يملك الخزّاف هذا العدد في المخزون. يرجى تقليل الكمية.",sh_hint:"خطتك تحتاج {n} × {s}، وقد أضفناها لك.",
+sold_out:"نفد",left_n:"بقي {n} فقط",in_stock:"{n} متوفرة",
+pay_h:"الدفع بالبطاقة",pay_to:"إلى {p}",pay_demo:"دفع تجريبي: لا تُجمع بيانات بطاقة ولا تُخصم أي أموال. في التطبيق الحقيقي سيكون دفعًا آمنًا بالبطاقة.",pay_b:"ادفع {a} درهم",pay_wait:"جارٍ الدفع…",ord_placed:"تم الطلب {id} وأُبلغ الخزّاف.",
+or_p:"تابع كل طلب جرار من ورشة الخزّاف حتى أشجارك.",or_incl:"يشمل {d} درهم للتوصيل",or_install:"ركّب {n} جرار",or_cancel:"ألغِ الطلب",or_view:"شاهد جراري",or_wait:"بانتظار الخزّاف.",or_switch:"للعرض: بدّل إلى خزّاف لتحريك الطلب",or_wa:"مرحبًا، بخصوص طلب يحلة {id} لـ{f}.",or_msg:"راسل الخزّاف",or_empty:"لا توجد طلبات بعد. اطلب جرارًا فخارية لتبدأ.",or_cancelled:"أُلغي الطلب وعادت الجرار إلى المخزون.",
+in_p:"ستُضاف هذه الجرار إلى {f}، ولكل منها شجرة ورقم خاص، ثم تظهر في سقاية اليوم.",in_fill:"عبّأت كل جرة بعد دفنها",in_go:"أضف الجرار إلى مزرعتي",in_done:"رُكّبت {n} جرار وأُضيفت إلى قائمة السقاية.",
+pt_p:"للخزّافين الذين يصنعون جرار يحلة. سجّل الدخول لترى طلبات المزارع.",pt_login:"دخول الخزّاف",pt_user:"اسم المستخدم",pt_pass:"كلمة المرور",pt_in:"تسجيل الدخول",pt_demo:"حسابات العرض:",pt_out:"تسجيل الخروج",pt_bad:"اسم المستخدم أو كلمة المرور غير صحيحة.",pt_hi:"أهلًا، {n}.",
+pt_new:"طلبات جديدة",pt_new_s:"اقبلها لتبدأ الصنع",pt_prog:"قيد الصنع",pt_prog_s:"مقبولة أو جاهزة للتوصيل",pt_deliv:"جرار موصلة",pt_deliv_s:"تسقي الآن أشجارًا صغيرة",pt_earn:"ما كسبته",pt_earn_s:"٩٥٪ من الطلبات الموصلة",
+pt_orders:"طلبات من المزارع",pt_order:"الطلب",pt_items:"الجرار",pt_you:"تستلم",pt_accept:"اقبل",pt_made:"تم الصنع",pt_deliver:"تم التوصيل",pt_none:"لا توجد طلبات بعد.",pt_moved:"{id}: {s}",
+pt_prods:"جراري وأسعاري ومخزوني",pt_size:"الجرة",pt_price:"السعر (درهم)",pt_stock:"المخزون",pt_keep:"تحتفظ بـ",pt_fee:"تحتفظ بـ٩٥٪ من سعر كل جرة، وتحتفظ يحلة بـ٥٪.",
+ban_del:"وصلت {n} جرار من الطلب {id}.",al_ord_p:"ركّبها لتنضم إلى قائمة السقاية.",db_act_ord:"الطلب {id}: {s}",pc_order:"اطلب هذه الجرار",
+trS_h:"اطلب جرارًا فخارية",trS_p:"يشتري المزارعون جرارًا غير مزججة من خزّافين محليين، بأسعار ومخزون وتوصيل واضح.",trO_h:"تابع الطلب",trO_p:"طُلب، قُبل، صُنع، وصل، رُكّب. التركيب يضيف كل جرة إلى قائمة السقاية.",trP_h:"استوديو الخزّاف",trP_p:"يسجّل الخزّافون الدخول ويقبلون الطلبات ويحددون الأسعار والمخزون ويحتفظون بـ٩٥٪ من كل بيع."
+});
+(function(){const A=window.YT.ar;for(const k in A){if(typeof A[k]==="string")A[k]=A[k].replace(/ · /g,"، ")}})();
