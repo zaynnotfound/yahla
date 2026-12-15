@@ -7,6 +7,35 @@ Team: Zayn and Arush (Year 7)
 
 **Try it:** https://zaynnotfound.github.io/yahla/
 
+## Screenshots
+
+*Screens are shown in Demo mode, so the farms, numbers and potters are **simulated** examples, not experimental results. The photo-style pictures are AI-generated illustrations. In these screenshots the live weather was unavailable, so My Farm shows its "demo weather" fallback.*
+
+**Home**
+![Yahla home page](screenshots/home.jpg)
+
+**Who Yahla is for**
+![Who Yahla is for: young trees, new plantings, nurseries, school and community gardens; not mature date palms](screenshots/who-its-for.jpg)
+
+**Clay pot, drip or hand watering? (fair comparison)**
+![Comparison table of hand watering, drip irrigation and a buried clay pot](screenshots/comparison.jpg)
+
+**My Farm: today's watering and Liwa weather**
+![My Farm dashboard](screenshots/my-farm.jpg)
+
+**Water Impact: the four-pot trial (simulated example)**
+![Water Impact page](screenshots/water-impact.jpg)
+
+**Trial Lab: recording observations**
+![Trial Lab page](screenshots/trial-lab.jpg)
+
+**Claims & Evidence: every claim with its source, date and location**
+![Claims and Evidence page](screenshots/claims-evidence.jpg)
+
+**On a phone**
+
+<img src="screenshots/phone.jpg" alt="Yahla on a phone" width="300">
+
 ## Who Yahla is for (and who it is not for)
 
 Yahla is for **young trees, new plantings, nurseries, school gardens and community gardens**, which are often watered by hand or hose. **It is not designed for mature date palms.** A mature palm needs far more water than one clay pot holds, and large farms are better served by well-managed drip irrigation.
