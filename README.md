@@ -9,8 +9,6 @@ Team: Zayn and Arush (Year 7)
 
 ## Screenshots
 
-*Screens are shown in Demo mode, so the farms, numbers and potters are **simulated** examples, not experimental results. The photo-style pictures are AI-generated illustrations. In these screenshots the live weather was unavailable, so My Farm shows its "demo weather" fallback.*
-
 **Home**
 ![Yahla home page](screenshots/home.jpg)
 
