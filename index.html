@@ -3,591 +3,517 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yahla · يحلة – Prototype</title>
+<title>Yahla · يحلة</title>
+<meta name="description" content="Yahla brings back the Emirati clay water jar as a smart watering system for young palms and trees in Al Dhafra. Tatweer Hackathon 2026, Track 1: Environment.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B3B4F'/%3E%3Cpath d='M22 18h20v5c6 3 10 9 10 16 0 9-9 15-20 15s-20-6-20-15c0-7 4-13 10-16z' fill='%23C2643A'/%3E%3Cpath d='M14 40c6 4 30 4 36 0-1 8-9 13-18 13s-17-5-18-13z' fill='%2346A3C8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* Yahla: water and clay. Deep water blue leads, clay is the object, leaf green means healthy. Cool mist ground. */
+:root{--bg:#EEF2F1;--paper:#FFFFFF;--deep:#0B3B4F;--deep2:#12506A;--water:#1D7FA6;--water2:#DCEEF5;--aqua:#46A3C8;--clay:#C2643A;--clay2:#F6E6DC;--clayd:#8E4424;--leaf:#2F7A4A;--leaf2:#E2F1E7;--sun:#E2A73B;--ink:#142229;--mut:#566870;--line:#D4DEDC;--warn:#B76A12;--warn2:#FDF1E1;--bad:#B3261E;--bad2:#FBE7E5;--r:18px;--sh:0 1px 2px rgba(11,59,79,.06),0 8px 24px rgba(11,59,79,.07)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Manrope","IBM Plex Sans Arabic",system-ui,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:0}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Manrope",system-ui,Tahoma,sans-serif}
+html.big body{zoom:1.18}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:800}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;font-weight:700;line-height:1.3}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mut{color:var(--mut)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--sun);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.skip:focus{top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-:root{
-  --sand:#FBF6EE; --dune:#F1E4CF; --dune2:#E8D6B8;
-  --palm:#2F5D50; --palm-d:#24493F; --gold:#C98A2E; --gold-l:#F3E2C2;
-  --brown:#6B3E26; --terra:#C8643B; --ink:#2B2118; --clay:#7A6A5A;
-  --mint:#E3EFE9; --blush:#F8E3DA; --white:#FFFDF9;
-  --r:18px; --shadow:0 6px 24px rgba(107,62,38,.10); --shadow2:0 14px 36px rgba(107,62,38,.16);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;background:var(--sand);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-html[lang="ar"] body{font-family:"IBM Plex Sans Arabic","Tahoma",system-ui,sans-serif}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-h1,h2,h3{line-height:1.2;color:var(--ink)}
-h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;letter-spacing:-.01em}
-h3{font-size:1.15rem;font-weight:700}
-.muted{color:var(--clay)}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--deep);color:#fff}
+.bar{display:flex;align-items:center;gap:18px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;flex:none}
+.brand small{display:block;font-size:12px;font-weight:500;color:#9FD3E8;line-height:1}
+.nav{display:flex;gap:2px;margin-inline-start:12px}
+.nav a{padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;color:#CFE6EF;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current=page]{color:#fff;background:rgba(70,163,200,.28)}
+.tools{display:flex;gap:8px;margin-inline-start:auto;align-items:center}
+.seg{display:inline-flex;background:rgba(255,255,255,.1);border-radius:12px;padding:3px}
+.seg button{height:34px;padding:0 12px;border-radius:9px;font-weight:700;font-size:14px;color:#CFE6EF}
+.seg button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.ibtn{height:40px;min-width:40px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-weight:700}
+.rolebar{background:#fff;border-bottom:1px solid var(--line)}
+.rbw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:8px}
+.rbw b{font-size:14px;font-weight:700}
+.rbw button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--deep);color:var(--deep);font-weight:700;font-size:14px;background:#fff}
+.rbw button[aria-pressed=true]{background:var(--deep);color:#fff}
+.mnav{display:none}
+@media(max-width:1100px){.nav{display:none}}
+@media(max-width:760px){.bar{height:62px;gap:10px}.brand{font-size:18px}.hidem{display:none!important}
+ .mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:55;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .mnav a{display:grid;justify-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--mut);text-decoration:none;padding:4px 0;border-radius:12px}
+ .mnav a[aria-current=page]{color:var(--deep);background:var(--water2)}
+ body{padding-bottom:72px}.rbw b{flex-basis:100%;font-size:13px}}
 
-/* Header */
-header{position:sticky;top:0;z-index:50;background:rgba(251,246,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--dune)}
-.hbar{display:flex;align-items:center;gap:18px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--palm);text-decoration:none;cursor:pointer;white-space:nowrap}
-.logo small{display:block;font-size:.72rem;font-weight:600;color:var(--gold);letter-spacing:.02em}
-nav.top{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
-nav.top::-webkit-scrollbar{display:none}
-nav.top a{padding:8px 13px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--clay);text-decoration:none;white-space:nowrap;cursor:pointer;transition:.2s}
-nav.top a:hover{color:var(--palm);background:var(--dune)}
-nav.top a.active{background:var(--palm);color:#fff}
-.lang{display:flex;background:var(--dune);border-radius:999px;padding:3px;flex-shrink:0}
-.lang button{padding:6px 12px;border-radius:999px;font-weight:700;font-size:.85rem;color:var(--brown);min-height:34px}
-.lang button.on{background:var(--white);box-shadow:0 2px 6px rgba(0,0,0,.08);color:var(--palm)}
-.demo-pill{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--gold-l);color:var(--brown);padding:3px 10px;border-radius:999px}
-html[lang="ar"] .demo-pill{letter-spacing:0}
+/* common */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;background:var(--deep);color:#fff;text-decoration:none;transition:background .2s,transform .1s;white-space:nowrap}
+.btn:hover{background:var(--deep2)}.btn:active{transform:scale(.98)}
+.btn.clay{background:var(--clay)}.btn.clay:hover{background:var(--clayd)}
+.btn.ghost{background:#fff;color:var(--deep);border:1.5px solid var(--line)}.btn.ghost:hover{border-color:var(--deep)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:11px}
+.btn.wa{background:#1F8F55}.btn.wa:hover{background:#18784A}
+.btn[disabled]{opacity:.5;cursor:default}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.pad{padding:24px}
+.sec{padding:64px 0}
+.sec.white{background:#fff;border-block:1px solid var(--line)}
+.ph{padding:40px 0 10px}.ph h1{font-size:clamp(32px,4vw,46px)}.ph p{color:var(--mut);margin-top:8px;max-width:62ch;font-size:17px}
+.eyebrow{font-size:14px;font-weight:700;color:var(--water)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;flex-wrap:wrap}.sh h2{font-size:clamp(26px,3vw,36px)}.sh p{color:var(--mut);margin-top:6px;max-width:60ch}
+.grid{display:grid;gap:20px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:980px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.chip.ok{background:var(--leaf2);color:var(--leaf)}.chip.soon{background:var(--warn2);color:var(--warn)}.chip.now{background:var(--bad2);color:var(--bad)}.chip.info{background:var(--water2);color:var(--deep)}
+.note{font-size:13.5px;color:var(--mut)}
+.inp{width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:#fff}
+textarea.inp{height:auto;min-height:90px;padding:12px 14px}
+.inp:focus{outline:none;border-color:var(--water)}
+label.f{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:90;transition:.25s;font-weight:600;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.toast{bottom:90px}}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:8px;background:var(--clay2);color:var(--clayd)}
 
-/* Buttons */
-.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:1rem;transition:transform .15s,box-shadow .2s,background .2s}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:var(--palm);color:#fff;box-shadow:0 6px 18px rgba(47,93,80,.28)}
-.btn-primary:hover{background:var(--palm-d);box-shadow:0 10px 24px rgba(47,93,80,.34)}
-.btn-gold{background:var(--gold);color:#fff;box-shadow:0 6px 18px rgba(201,138,46,.3)}
-.btn-gold:hover{background:#b57a24}
-.btn-ghost{background:var(--white);color:var(--brown);border:1.5px solid var(--dune2)}
-.btn-ghost:hover{border-color:var(--brown)}
-.btn-sm{min-height:42px;padding:0 18px;font-size:.92rem}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 10%,#16627F 0%,#0B3B4F 55%,#082C3B 100%);color:#fff;padding:56px 0 64px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px);max-width:12ch}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);color:#CFE6EF;max-width:46ch;margin:18px 0 26px}
+.hero .kick{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:#9FD3E8;margin-bottom:16px}
+.scene{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(4,25,34,.35);background:#F3E3C8;position:relative}
+.scene svg{width:100%;height:auto}
+.alert{position:absolute;top:18px;inset-inline-start:18px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:13.5px;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.18);max-width:62%;display:flex;gap:10px;align-items:center}
+.alert i{width:30px;height:30px;border-radius:50%;background:#E3F3EA;display:grid;place-items:center;flex:none;color:#1F8F55;font-style:normal}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}}
+@keyframes drain{0%,8%{transform:translateY(0)}70%{transform:translateY(46px)}78%,100%{transform:translateY(0)}}
+@keyframes seep{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.wl{animation:drain 9s ease-in-out infinite}
+.drop{animation:seep 3.2s ease-out infinite}
+.led{animation:blink 2.4s infinite}
 
-/* Views */
-.view{display:none;animation:fade .4s ease}
-.view.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-section.band{padding:64px 0}
-.band.dune{background:var(--dune)}
-.sec-head{max-width:680px;margin-bottom:34px}
-.sec-head p{margin-top:10px;font-size:1.06rem;color:var(--clay)}
-.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block}
-html[lang="ar"] .eyebrow{letter-spacing:0}
+/* track 1 frame */
+.tframe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:-1px}
+.tframe>div{padding:26px;background:#fff;border:1px solid var(--line)}
+.tframe>div:first-child{border-radius:var(--r) 0 0 var(--r)}.tframe>div:last-child{border-radius:0 var(--r) var(--r) 0}
+[dir=rtl] .tframe>div:first-child{border-radius:0 var(--r) var(--r) 0}[dir=rtl] .tframe>div:last-child{border-radius:var(--r) 0 0 var(--r)}
+.tframe small{font-weight:800;font-size:13px;letter-spacing:.02em}
+.tframe .p small{color:var(--leaf)}.tframe .t small{color:var(--bad)}.tframe .h small{color:var(--water)}
+.tframe h3{font-size:20px;margin:6px 0}
+.tframe p{color:var(--mut);font-size:15px}
+@media(max-width:860px){.tframe{grid-template-columns:1fr}.tframe>div{border-radius:0!important}.tframe>div:first-child{border-radius:var(--r) var(--r) 0 0!important}.tframe>div:last-child{border-radius:0 0 var(--r) var(--r)!important}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat{padding:22px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.stat b{display:block;font-size:34px;font-weight:800;color:var(--deep);line-height:1.1}
+.stat span{display:block;color:var(--mut);font-size:14.5px;margin-top:6px}
+.stat em{display:block;font-style:normal;font-size:12px;color:var(--water);margin-top:8px;font-weight:600}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{padding:24px;border-radius:var(--r);background:#fff;border:1px solid var(--line);position:relative}
+.step i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--clay2);color:var(--clayd);font-style:normal;font-weight:800;margin-bottom:12px}
+.step h3{font-size:19px;margin-bottom:6px}.step p{color:var(--mut);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.who>div{padding:24px;border-radius:var(--r);background:#fff;border:1px solid var(--line);border-top:4px solid var(--c)}
+.who h3{font-size:19px;margin:10px 0 6px}.who p{color:var(--mut);font-size:15px}
+@media(max-width:860px){.who{grid-template-columns:1fr}}
+.heritage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+@media(max-width:860px){.heritage{grid-template-columns:1fr}}
 
-/* Hero */
-.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FBF6EE 0%,#F7E9D2 55%,#F1D9B3 100%)}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding:56px 0 40px}
-.hero p.lead{font-size:1.16rem;color:var(--clay);margin:18px 0 28px;max-width:520px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero-art{width:100%;max-width:560px;justify-self:center;filter:drop-shadow(0 20px 30px rgba(107,62,38,.15))}
-.pattern{position:absolute;inset:0;opacity:.045;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 0 44 22 22 44 0 22Z M22 8 36 22 22 36 8 22Z' fill='none' stroke='%236B3E26' stroke-width='2'/%3E%3C/svg%3E")}
+/* pots */
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+.sum>div{padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.sum b{display:block;font-size:26px;font-weight:800;color:var(--deep)}.sum span{font-size:13.5px;color:var(--mut)}
+@media(max-width:760px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.pots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pots{grid-template-columns:1fr}}
+.pot{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:18px;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.pot:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(11,59,79,.06),0 14px 28px rgba(11,59,79,.1)}
+.pot h3{font-size:17px}.pot .ty{font-size:13.5px;color:var(--mut)}
+.pot .lv{font-size:30px;font-weight:800;color:var(--deep);line-height:1.1;margin-top:6px}
+.pot .lv small{font-size:14px;font-weight:600;color:var(--mut);margin-inline-start:6px}
+.pot .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.lnk{font-weight:700;font-size:14px;text-decoration:underline;color:var(--mut)}
+.lnk.bad{color:var(--bad)}
+.wa{display:grid;gap:10px;padding:18px;border-radius:var(--r);background:#E5DDD5;max-width:520px}
+.bub{background:#DCF8C6;border-radius:12px 12px 4px 12px;padding:10px 12px;font-size:14.5px;box-shadow:0 1px 1px rgba(0,0,0,.08);justify-self:end;max-width:92%}
+[dir=rtl] .bub{border-radius:12px 12px 12px 4px}
+.bub small{display:block;color:#5B7366;font-size:12px;margin-top:4px;text-align:end}
 
-/* Cards */
-.grid{display:grid;gap:20px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g4{grid-template-columns:repeat(4,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
-.card{background:var(--white);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);border:1px solid rgba(232,214,184,.6);transition:transform .2s,box-shadow .2s}
-.card.lift:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
-.step-n{width:44px;height:44px;border-radius:14px;background:var(--mint);color:var(--palm);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
-.ico{width:54px;height:54px;border-radius:16px;background:var(--gold-l);display:grid;place-items:center;margin-bottom:16px}
-.card p{color:var(--clay);margin-top:6px}
+/* plan */
+.fc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.fc>div{padding:14px 10px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:center}
+.fc b{display:block;font-size:22px;color:var(--deep)}.fc span{display:block;font-size:13px;color:var(--mut)}.fc .d{font-weight:700;color:var(--ink);font-size:14px}
+.fc .et{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--water);background:var(--water2);border-radius:999px;padding:2px 8px}
+@media(max-width:560px){.fc{grid-template-columns:repeat(5,minmax(86px,1fr));overflow-x:auto}}
+.rng{width:100%;accent-color:var(--clay);height:28px}
+.order{list-style:none;display:grid;gap:10px}
+.order li{display:grid;grid-template-columns:36px 54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.order li.done{opacity:.55}
+.order .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;font-weight:800}
+.sched{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sched>div{padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line);min-height:110px}
+.sched b{font-size:14px}.sched ul{list-style:none;margin-top:8px;display:grid;gap:6px}
+.sched li{font-size:13px;padding:5px 8px;border-radius:8px;background:var(--clay2);color:var(--clayd);font-weight:600}
+.sched .free{font-size:13px;color:var(--leaf);margin-top:8px;font-weight:600}
+@media(max-width:760px){.sched{grid-template-columns:1fr 1fr}}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;text-align:center}
+.vs>div{padding:18px;border-radius:16px}
+.vs .a{background:var(--bad2)}.vs .b{background:var(--leaf2)}
+.vs b{display:block;font-size:34px;font-weight:800}.vs .a b{color:var(--bad)}.vs .b b{color:var(--leaf)}
 
-.stat{text-align:center;padding:26px 18px}
-.stat .num{font-size:2.3rem;font-weight:800;color:var(--palm)}
-.stat .lab{color:var(--clay);font-weight:600;font-size:.95rem}
+/* savings */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.out{background:var(--deep);color:#fff;border-radius:22px;padding:28px;display:grid;gap:14px}
+.out .big{font-size:clamp(38px,5vw,54px);font-weight:800;line-height:1;color:#9FE0F5}
+.out .eq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.out .eq>div{background:rgba(255,255,255,.08);border-radius:14px;padding:14px}
+.out .eq b{display:block;font-size:22px}.out .eq span{font-size:13.5px;color:#CFE6EF}
+.out .note{color:#CFE6EF}
+.bars{display:grid;gap:10px}
+.bars .br{display:grid;grid-template-columns:120px minmax(0,1fr) 90px;gap:10px;align-items:center;font-size:14px}
+.bars .tr{height:16px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}.bars .tr i{display:block;height:100%;border-radius:999px}
 
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.feature ul{list-style:none;margin:18px 0 26px;display:grid;gap:10px}
-.feature li{display:flex;gap:10px;align-items:flex-start}
-.feature li::before{content:"";flex-shrink:0;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+/* trial */
+.tl{width:100%;border-collapse:collapse;font-size:15px}
+.tl th,.tl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start}
+.tl th{font-size:13px;color:var(--mut);font-weight:700}
+.tl input{width:80px;height:38px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;background:#fff}
+.tchart{display:grid;gap:12px}
+.tchart .br{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:14.5px}
+.tchart .tr{height:22px;border-radius:8px;background:#EDF2F1;overflow:hidden}.tchart .tr i{display:block;height:100%;border-radius:8px}
+.tag{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font-weight:800;color:#fff;font-size:13px;margin-inline-end:8px}
 
-/* Page header */
-.phead{padding:44px 0 10px}
-.phead p{color:var(--clay);font-size:1.06rem;margin-top:8px;max-width:640px}
+/* help chat */
+.chat{display:grid;grid-template-rows:minmax(0,1fr) auto;height:min(620px,72vh);border-radius:22px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.msgs{overflow-y:auto;padding:18px;display:grid;gap:12px;align-content:start;background:#F6F9F9}
+.m{max-width:85%;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:15px;white-space:pre-wrap}
+.m.me{justify-self:end;background:var(--deep);color:#fff;border-color:var(--deep)}
+.m.sys{justify-self:center;background:var(--water2);border:0;font-size:13.5px}
+.m img{max-width:220px;border-radius:12px;margin-bottom:8px}
+.cf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:center}
+.cf .inp{flex:1}
+.sugs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.sugs button{padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600}
+.sugs button:hover{border-color:var(--water)}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 
-/* Producer: voice */
-.voice-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start;padding-bottom:60px}
-.mic-card{text-align:center;padding:40px 26px}
-.mic{width:150px;height:150px;border-radius:50%;margin:14px auto 18px;background:radial-gradient(circle at 35% 30%,#3d7566,var(--palm) 60%);display:grid;place-items:center;box-shadow:0 0 0 12px var(--mint),0 18px 40px rgba(47,93,80,.35);transition:transform .2s;position:relative}
-.mic:hover{transform:scale(1.04)}
-.mic.rec{animation:pulse 1.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 12px var(--mint),0 0 0 12px rgba(200,100,59,.35)}100%{box-shadow:0 0 0 12px var(--mint),0 0 0 44px rgba(200,100,59,0)}}
-.wave{display:flex;gap:5px;justify-content:center;align-items:center;height:56px;margin:8px 0 6px;opacity:.25;transition:opacity .3s}
-.wave.on{opacity:1}
-.wave span{width:6px;border-radius:6px;background:var(--gold);height:10px}
-.wave.on span{animation:wv 0.9s ease-in-out infinite}
-@keyframes wv{0%,100%{height:10px}50%{height:50px}}
-.transcript{min-height:56px;margin-top:10px;padding:12px 16px;border-radius:14px;background:var(--sand);font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;color:var(--brown);font-weight:600;font-size:1.08rem}
-.state-lab{font-weight:700;color:var(--palm);min-height:24px}
-.listing-card{min-height:420px;position:relative}
-.empty{height:100%;min-height:380px;display:grid;place-items:center;text-align:center;color:var(--clay);border:2px dashed var(--dune2);border-radius:var(--r);padding:30px}
-.shimmer{border-radius:12px;height:18px;margin:12px 0;background:linear-gradient(90deg,var(--dune) 25%,#fbf1e1 50%,var(--dune) 75%);background-size:200% 100%;animation:sh 1.2s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-.ai-tag{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--palm);background:var(--mint);padding:5px 12px;border-radius:999px}
-.field{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;border:1.5px solid transparent;transition:.2s;margin:4px -14px}
-.field:hover{border-color:var(--dune2);background:var(--sand)}
-.field .k{font-size:.75rem;font-weight:700;color:var(--clay);text-transform:uppercase;letter-spacing:.05em;min-width:92px;padding-top:3px}
-html[lang="ar"] .field .k{letter-spacing:0}
-.field .v{flex:1;outline:none;font-weight:600}
-.field .v:focus{color:var(--palm)}
-.field .pen{opacity:.45;flex-shrink:0;padding-top:2px}
-.field:hover .pen{opacity:1}
-.ar{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;text-align:right}
-.prod-hero{display:flex;gap:16px;align-items:center;margin:16px 0 8px}
-.prod-thumb{width:88px;height:88px;border-radius:18px;background:var(--gold-l);display:grid;place-items:center;flex-shrink:0}
-
-/* Shop / QR */
-.shop-top{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
-.shop-card{display:flex;gap:20px;align-items:center}
-.avatar{width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,var(--gold),var(--brown));display:grid;place-items:center;flex-shrink:0}
-.qr-box{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
-.qr{background:#fff;padding:14px;border-radius:16px;border:1px solid var(--dune)}
-.chart{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:10px;border-bottom:2px solid var(--dune)}
-.chart .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
-.chart .bar{width:100%;max-width:46px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--gold),#b37728);transition:height .8s cubic-bezier(.2,.8,.2,1);height:0}
-.chart .bar.last{background:linear-gradient(180deg,#3d7566,var(--palm))}
-.chart .val{font-size:.8rem;font-weight:700;color:var(--brown)}
-.chart-x{display:flex;gap:14px;margin-top:8px}
-.chart-x span{flex:1;text-align:center;font-size:.8rem;color:var(--clay);font-weight:600}
-.kpi .num{font-size:1.9rem;font-weight:800;color:var(--ink);margin-top:6px}
-.kpi .lab{font-size:.9rem;color:var(--clay);font-weight:600}
-.kpi .up{font-size:.8rem;font-weight:700;color:var(--palm);background:var(--mint);padding:2px 9px;border-radius:999px;display:inline-block;margin-top:8px}
-
-/* Storefront */
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.tab{padding:10px 18px;border-radius:999px;background:var(--white);border:1.5px solid var(--dune2);font-weight:700;color:var(--brown);min-height:46px}
-.tab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
-.store-head{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;margin-bottom:24px}
-.pcard{display:flex;flex-direction:column;padding:0;overflow:hidden}
-.pcard .img{height:150px;display:grid;place-items:center;background:linear-gradient(160deg,var(--gold-l),var(--dune))}
-.pcard .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.pcard .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
-.price{font-weight:800;font-size:1.2rem;color:var(--brown)}
-.price small{font-size:.75rem;color:var(--clay);font-weight:700}
-.add{width:46px;height:46px;border-radius:50%;background:var(--palm);color:#fff;display:grid;place-items:center;font-size:1.5rem;font-weight:700;transition:.2s}
-.add:hover{background:var(--gold);transform:rotate(90deg)}
-.add.done{background:var(--gold)}
-.chip{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--palm);align-self:flex-start}
-
-/* City box */
-.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
-.city{padding:20px;border-radius:var(--r);background:var(--white);border:2px solid var(--dune);text-align:start;transition:.2s;min-height:92px}
-.city:hover{border-color:var(--gold)}
-.city.on{border-color:var(--palm);background:var(--mint)}
-.city b{display:block;font-size:1.1rem}
-.city span{font-size:.88rem;color:var(--clay)}
-.box-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start;padding-bottom:60px}
-.line{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--dune)}
-.line:last-child{border-bottom:none}
-.line .t{flex:1}
-.line .t b{display:block}
-.qty{display:flex;align-items:center;gap:8px;background:var(--sand);border-radius:999px;padding:4px}
-.qty button{width:34px;height:34px;border-radius:50%;background:var(--white);font-weight:800;color:var(--palm)}
-.group-h{font-size:.82rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
-html[lang="ar"] .group-h{letter-spacing:0}
-.calc{background:linear-gradient(160deg,#fff,var(--gold-l));border:1.5px solid #ebcf9c}
-.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:16px 0}
-.vs .side{background:var(--white);border-radius:14px;padding:16px;text-align:center}
-.vs .side .amt{font-size:1.6rem;font-weight:800}
-.vs .side.bad .amt{color:var(--terra)}
-.vs .side.good .amt{color:var(--palm)}
-.vs .or{font-weight:800;color:var(--clay)}
-.save{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--palm);color:#fff;border-radius:14px;padding:14px;font-weight:800;font-size:1.1rem}
-.sumrow{display:flex;justify-content:space-between;padding:7px 0;color:var(--clay);font-weight:600}
-.sumrow.tot{color:var(--ink);font-size:1.2rem;font-weight:800;border-top:2px solid var(--dune);margin-top:6px;padding-top:12px}
-.cutoff{display:flex;gap:10px;align-items:center;background:var(--blush);color:#8a3a1c;border-radius:12px;padding:12px 14px;font-weight:700;font-size:.92rem;margin-bottom:14px}
-.box-ill{display:grid;place-items:center;margin:6px 0 4px}
-
-/* Adopt */
-.palm-hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:40px 0}
-.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.farm .top{height:170px;border-radius:14px;margin:-6px -6px 14px;background:linear-gradient(170deg,#f6e4c5,#e8cfa2);display:grid;place-items:center;position:relative;overflow:hidden}
-.farm .tag{position:absolute;top:12px;inset-inline-start:12px;background:var(--white);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:800;color:var(--brown)}
-.farm .row{display:flex;justify-content:space-between;color:var(--clay);font-size:.92rem;padding:5px 0;font-weight:600}
-.farm .row b{color:var(--ink)}
-.bar-left{height:8px;background:var(--dune);border-radius:8px;overflow:hidden;margin:6px 0 16px}
-.bar-left i{display:block;height:100%;background:var(--gold);border-radius:8px}
-.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:10px}
-.timeline::before{content:"";position:absolute;top:38px;left:8%;right:8%;height:4px;background:linear-gradient(90deg,var(--palm),var(--gold));border-radius:4px}
-.tl{text-align:center;position:relative;padding:0 6px}
-.tl .dot{width:78px;height:78px;border-radius:50%;margin:0 auto 12px;background:var(--white);border:4px solid var(--gold);display:grid;place-items:center;position:relative;z-index:1;box-shadow:var(--shadow)}
-.tl.done .dot{border-color:var(--palm)}
-.tl b{display:block;font-size:.98rem}
-.tl span{font-size:.82rem;color:var(--clay);font-weight:600}
-
-/* About */
-.ttable{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
-.ttable th{background:var(--palm);color:#fff;text-align:start;padding:14px 16px;font-size:.9rem}
-.ttable td{padding:16px;border-bottom:1px solid var(--dune);color:var(--clay);height:54px}
-.ttable tr:last-child td{border-bottom:none}
-.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center}
-.team{display:flex;gap:16px;align-items:center}
-.team .av{width:64px;height:64px;border-radius:50%;background:var(--palm);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.4rem}
-.src{font-size:.78rem;color:var(--clay);margin-top:16px}
-.src a{color:var(--clay)}
-
-/* Footer */
-footer{background:var(--brown);color:#f4e7d4;padding:44px 0 90px;position:relative;overflow:hidden}
-footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;position:relative}
-footer a{color:#f4e7d4;text-decoration:none;cursor:pointer;font-weight:600;opacity:.85}
-footer a:hover{opacity:1;color:#fff}
-footer .links{display:flex;flex-wrap:wrap;gap:14px 22px;align-content:start}
-footer .pattern{opacity:.07}
-
-/* Mobile tab bar */
-.tabbar{display:none}
-
-/* Toast & modal */
-.toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;display:flex;gap:10px;align-items:center;z-index:200;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:90vw}
-.toast{opacity:0;visibility:hidden}.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
-.toast .ck{width:24px;height:24px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex-shrink:0}
-.modal-bg{position:fixed;inset:0;background:rgba(43,33,24,.5);display:none;place-items:center;z-index:150;padding:20px;backdrop-filter:blur(3px)}
-.modal-bg.on{display:grid;animation:fade .25s}
-.modal{background:var(--white);border-radius:24px;max-width:560px;width:100%;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.3);max-height:90vh;overflow:auto;position:relative}
-.modal .x{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;background:var(--sand);font-size:1.3rem;color:var(--brown)}
-.poster{border:2px solid var(--dune2);border-radius:16px;padding:28px;text-align:center;background:linear-gradient(180deg,#fff,var(--sand));aspect-ratio:1/1.35;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.opt{display:flex;gap:14px;align-items:center;padding:16px;border-radius:14px;border:2px solid var(--dune);margin:10px 0;cursor:pointer;transition:.2s;text-align:start;width:100%}
-.opt.on{border-color:var(--palm);background:var(--mint)}
-.cert{text-align:center;padding:10px}
-.cert .seal{width:90px;height:90px;margin:0 auto 14px;border-radius:50%;background:var(--gold-l);display:grid;place-items:center;border:3px dashed var(--gold)}
-
-/* Responsive */
-@media (max-width:980px){
-  .hero-grid,.feature,.voice-wrap,.shop-top,.box-grid,.palm-hero{grid-template-columns:1fr}
-  .g4{grid-template-columns:repeat(2,1fr)}
-  .g3{grid-template-columns:1fr 1fr}
-  .steps4{grid-template-columns:repeat(2,1fr)}
-  nav.top{display:none}
-  .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--dune);z-index:60;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(107,62,38,.08)}
-  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:700;color:var(--clay);padding:6px 4px;min-width:56px;cursor:pointer;border-radius:12px}
-  .tabbar a.active{color:var(--palm);background:var(--mint)}
-  .lang{margin-inline-start:auto}
-  .timeline{grid-template-columns:1fr;gap:18px}
-  .timeline::before{display:none}
-  .tl{display:flex;gap:14px;text-align:start;align-items:center}
-  .tl .dot{margin:0;width:64px;height:64px;flex-shrink:0}
-  footer{padding-bottom:110px}
-  .store-head{grid-template-columns:auto 1fr}
-  .store-head .follow{grid-column:1/-1}
-}
-@media (max-width:600px){
-  .g3,.g2,.g4,.cities{grid-template-columns:1fr}
-  .steps4{grid-template-columns:1fr}
-  section.band{padding:46px 0}
-  .flow{grid-template-columns:1fr}
-  .flow .arrow{transform:rotate(90deg)}
-  .vs{grid-template-columns:1fr}
-  .logo small{display:none}
-  .hbar{gap:10px}
-}
-@media print{
-  body *{visibility:hidden}
-  #posterPrint, #posterPrint *{visibility:visible}
-  #posterPrint{position:fixed;inset:0;margin:auto;width:100%}
-}
-
-:root{--water:#3A7CA5;--water-l:#E2EEF5;--clayc:#B8643E}
-.pots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pot{text-align:center}
-.pot .lvl{font-size:1.6rem;font-weight:800}
-.status{display:inline-block;font-size:.78rem;font-weight:800;padding:4px 12px;border-radius:999px;margin:6px 0}
-.s-ok{background:var(--mint);color:var(--palm)}.s-soon{background:var(--gold-l);color:var(--brown)}.s-now{background:var(--blush);color:#8a3a1c}
-.wa{background:#E7F5E9;border-radius:18px;padding:18px;max-width:380px}
-.wa .bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;box-shadow:0 2px 6px rgba(0,0,0,.08);margin-top:8px;font-weight:600}
-.wx{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.wx .card{text-align:center;padding:16px 10px}
-.wx b{display:block;font-size:1.3rem}
-.route li{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--dune);list-style:none}
-.route .n{width:34px;height:34px;border-radius:50%;background:var(--palm);color:#fff;display:grid;place-items:center;font-weight:800;flex-shrink:0}
-.slider{width:100%;accent-color:var(--gold);margin:10px 0}
-.hbars .r{display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;margin:14px 0}
-.hbars .tr{height:30px;background:var(--dune);border-radius:10px;overflow:hidden}
-.hbars .fl{height:100%;border-radius:10px;transition:width 1s cubic-bezier(.2,.8,.2,1);width:0}
-.photo{height:220px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,#eaf3e6,#d9e8cf);overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-@media (max-width:980px){.pots{grid-template-columns:1fr 1fr}.wx{grid-template-columns:repeat(5,minmax(80px,1fr));overflow-x:auto}.hbars .r{grid-template-columns:110px 1fr 60px}}
-@media (max-width:600px){.pots{grid-template-columns:1fr}}
+/* footer */
+footer{background:#082C3B;color:#CFE6EF;padding:44px 0 36px;margin-top:0}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;margin-bottom:10px;font-size:15px}
+footer a,footer button{display:block;text-decoration:none;opacity:.85;padding:3px 0;text-align:start}
+footer a:hover,footer button:hover{opacity:1}
+footer p{font-size:14.5px;opacity:.85;max-width:44ch}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+.layer{position:fixed;inset:0;background:rgba(8,30,40,.5);display:none;place-items:center;z-index:80;padding:20px}
+.layer.on{display:grid}
+.dlg{background:#fff;border-radius:22px;max-width:460px;width:100%;padding:26px;position:relative;display:grid;gap:12px;text-align:center}
+.dlg .x{position:absolute;top:12px;inset-inline-end:12px;width:36px;height:36px;border-radius:50%;background:var(--bg);font-size:20px}
 </style>
 </head>
 <body>
-<!-- Reusable SVG symbols -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-palm" viewBox="0 0 64 64"><path d="M31 62c1-12 1-26-1-38" stroke="#6B3E26" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 24c-6-8-16-10-24-6 8 0 14 3 18 8M30 24c-2-9-10-15-19-15 7 3 12 8 14 15M30 24c4-9 13-13 22-11-8 2-14 7-16 13M30 24c8-5 18-4 25 2-8-2-16 0-20 4M30 24c2-8 0-16-5-21 6 6 8 13 7 21" stroke="#2F5D50" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="27" cy="29" r="2.6" fill="#C98A2E"/><circle cx="32" cy="30" r="2.6" fill="#C98A2E"/><circle cx="29.5" cy="33.5" r="2.6" fill="#C98A2E"/></symbol>
-    <symbol id="i-honey" viewBox="0 0 64 64"><rect x="16" y="20" width="32" height="38" rx="9" fill="#C98A2E"/><rect x="16" y="32" width="32" height="14" fill="#E3A94B"/><rect x="20" y="10" width="24" height="10" rx="3" fill="#6B3E26"/><path d="M28 36l4-2.5 4 2.5v5l-4 2.5-4-2.5z" fill="#FBF6EE" opacity=".85"/></symbol>
-    <symbol id="i-dates" viewBox="0 0 64 64"><ellipse cx="22" cy="40" rx="8" ry="12" transform="rotate(-25 22 40)" fill="#6B3E26"/><ellipse cx="36" cy="36" rx="8" ry="12" fill="#8A4F2F"/><ellipse cx="48" cy="42" rx="8" ry="12" transform="rotate(22 48 42)" fill="#6B3E26"/><path d="M36 24c0-8 4-14 10-16" stroke="#2F5D50" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="31" rx="2" ry="4" fill="#fff" opacity=".25"/></symbol>
-    <symbol id="i-bakhoor" viewBox="0 0 64 64"><path d="M14 40h36l-5 14H19z" fill="#6B3E26"/><rect x="12" y="34" width="40" height="7" rx="3" fill="#C98A2E"/><path d="M26 28c-4-5 4-8 0-14M34 28c-4-5 4-8 0-14M42 28c-4-5 4-8 0-14" stroke="#7A6A5A" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/><rect x="24" y="54" width="16" height="5" rx="2" fill="#C98A2E"/></symbol>
-    <symbol id="i-box" viewBox="0 0 64 64"><path d="M8 22l24-12 24 12v26L32 60 8 48z" fill="#C98A2E"/><path d="M8 22l24 12 24-12" fill="none" stroke="#6B3E26" stroke-width="2.5"/><path d="M32 34v26" stroke="#6B3E26" stroke-width="2.5"/><path d="M18 17l24 12v8" stroke="#FBF6EE" stroke-width="3" fill="none"/></symbol>
-    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
-    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" stroke="#7A6A5A" stroke-width="1.8" fill="none" stroke-linejoin="round"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
-    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
-    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
-    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 22V10M12 10C10 5 6 4 3 5c2 3 5 5 9 5zM12 10c2-5 6-6 9-5-2 3-5 5-9 5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-truck" viewBox="0 0 64 64"><rect x="4" y="18" width="34" height="24" rx="3" fill="#C8643B"/><path d="M38 26h12l8 8v8H38z" fill="#6B3E26"/><circle cx="16" cy="46" r="6" fill="#2B2118"/><circle cx="48" cy="46" r="6" fill="#2B2118"/></symbol>
-  </defs>
-</svg>
-
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <symbol id="i-pot" viewBox="0 0 64 64"><path d="M22 8h20v6c8 4 14 13 14 23 0 13-11 23-24 23S8 50 8 37c0-10 6-19 14-23z" fill="#B8643E"/><rect x="20" y="5" width="24" height="7" rx="3" fill="#6B3E26"/><path d="M14 34c6 3 30 3 36 0" stroke="#F3E2C2" stroke-width="2.5" fill="none"/><path d="M16 42c6 3 26 3 32 0" stroke="#F3E2C2" stroke-width="2" fill="none" opacity=".6"/></symbol>
- <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5C9 7 5.5 10.5 5.5 14.5a6.5 6.5 0 0013 0C18.5 10.5 15 7 12 2.5z" fill="currentColor"/></symbol>
- <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="#F3B865"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#C98A2E" stroke-width="2" stroke-linecap="round"/></symbol>
- <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
- <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
- <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM19 15l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="currentColor"/></symbol>
-</defs></svg>
-
-<header>
-  <div class="wrap hbar">
-    <a class="logo" data-go="home"><svg width="40" height="40" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#2F5D50"/><use href="#i-pot" x="13" y="12" width="38" height="42"/></svg><span>Yahla<small>يحلة</small></span></a>
-    <nav class="top" aria-label="Main">
-      <a data-go="home" data-i="nav_home">Home</a>
-      <a data-go="pots" data-i="nav_pots">My pots</a>
-      <a data-go="plan" data-i="nav_plan">AI refill plan</a>
-      <a data-go="check" data-i="nav_check">Plant check</a>
-      <a data-go="trial" data-i="nav_trial">Our trial</a>
-      <a data-go="about" data-i="nav_about">About</a>
-    </nav>
-    <div class="lang"><button id="bEn" class="on" onclick="setLang('en')">EN</button><button id="bAr" onclick="setLang('ar')">عربي</button></div>
+<a href="#" id="skipL" class="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12506A"/><path d="M22 18h20v5c6 3 10 9 10 16 0 9-9 15-20 15s-20-6-20-15c0-7 4-13 10-16z" fill="#C2643A"/><path d="M14 40c6 4 30 4 36 0-1 8-9 13-18 13s-17-5-18-13z" fill="#46A3C8"/><rect x="24" y="14" width="16" height="6" rx="3" fill="#E9EEF0"/><circle cx="36" cy="17" r="1.8" fill="#4ADE80"/></svg><span>Yahla<small>يحلة</small></span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ar">عربي</button></div>
+      <button class="ibtn hidem" id="bigBtn" aria-pressed="false" aria-label="Larger text">A+</button>
+    </div>
   </div>
 </header>
+<div class="rolebar"><div class="wrap rbw" id="rolebar"></div></div>
+<nav class="mnav" id="mnav"></nav>
+<main id="view" tabindex="-1"></main>
+<footer><div class="wrap">
+  <div><h4>Yahla · يحلة</h4><p id="ftxt"></p></div>
+  <div><h4 id="fh1"></h4><a href="#pots" data-i="n_pots"></a><a href="#plan" data-i="n_plan"></a><a href="#save" data-i="n_save"></a></div>
+  <div><h4 id="fh2"></h4><a href="#trial" data-i="n_trial"></a><a href="#help" data-i="n_help"></a><a href="#about" data-i="n_about"></a><button id="bigF"></button></div>
+</div></footer>
+<div class="layer" id="layer"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
 
-<main>
-<!-- HOME -->
-<div class="view" id="v-home">
-  <section class="hero"><div class="pattern"></div>
-    <div class="wrap hero-grid">
-      <div>
-        <span class="demo-pill" data-i="proto_pill">Student prototype · Tatweer Hackathon 2026 · Track 1</span>
-        <h1 style="margin-top:16px" data-i="hero_h">Every drop to the root</h1>
-        <p class="lead" data-i="hero_p">Yahla brings back the Emirati clay water jar as a smart watering system. Buried beside a young palm or tree, it feeds water slowly to the roots, and AI tells you exactly when to refill.</p>
-        <div class="ctas">
-          <button class="btn btn-primary" data-go="pots"><svg width="20" height="20" style="color:#fff"><use href="#i-drop"/></svg><span data-i="cta1">See my pots</span></button>
-          <button class="btn btn-ghost" data-go="plan"><svg width="20" height="20" style="color:#6B3E26"><use href="#i-ai"/></svg><span data-i="cta2">AI refill plan</span></button>
-        </div>
-      </div>
-      <svg class="hero-art" viewBox="0 0 560 420" role="img" aria-label="A clay pot buried beside a young palm, sending water to the roots">
-        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD0"/><stop offset="1" stop-color="#F2C98A"/></linearGradient>
-        <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B270"/><stop offset="1" stop-color="#C9904A"/></linearGradient>
-        <radialGradient id="wet" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3A7CA5" stop-opacity=".45"/><stop offset="1" stop-color="#3A7CA5" stop-opacity="0"/></radialGradient>
-        <clipPath id="cr"><rect width="560" height="420" rx="34"/></clipPath></defs>
-        <g clip-path="url(#cr)">
-          <rect width="560" height="420" fill="url(#sky)"/>
-          <circle cx="430" cy="90" r="50" fill="#F3B865" opacity=".9"/>
-          <rect y="200" width="560" height="220" fill="url(#soil)"/>
-          <path d="M0 200 C140 185 300 210 560 192 V215 H0Z" fill="#EED09A"/>
-          <g fill="#8A5A2B" opacity=".55"><path d="M60 203h70l-6 8H66zM330 205h80l-6 8h-68z"/></g>
-          <ellipse cx="210" cy="300" rx="130" ry="90" fill="url(#wet)"/>
-          <g transform="translate(160 228)"><use href="#i-pot" width="100" height="110"/></g>
-          <g transform="translate(300 60)"><use href="#i-palm" width="170" height="190"/></g>
-          <path d="M383 240c-10 20-30 30-60 40M386 245c4 22 0 40-10 60M390 240c20 15 30 35 34 60" stroke="#6B3E26" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
-          <g fill="#3A7CA5"><circle cx="270" cy="285" r="5"/><circle cx="295" cy="270" r="4"/><circle cx="315" cy="290" r="5"/><circle cx="290" cy="305" r="3.5"/></g>
-          <!-- sensor cap + phone -->
-          <rect x="178" y="214" width="64" height="16" rx="6" fill="#2F5D50"/><circle cx="232" cy="222" r="3.5" fill="#7CE0B0"/>
-          <g transform="translate(40 60)"><rect width="120" height="100" rx="16" fill="#fff" stroke="#E8D6B8" stroke-width="2"/><rect x="12" y="14" width="96" height="30" rx="10" fill="#E7F5E9"/><text x="60" y="34" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700" font-size="12" fill="#2F5D50">يحلتك تحتاج ماء</text><rect x="12" y="52" width="70" height="8" rx="4" fill="#F1E4CF"/><rect x="12" y="66" width="50" height="8" rx="4" fill="#F1E4CF"/><circle cx="96" cy="78" r="12" fill="#C98A2E"/><use href="#i-drop" x="88" y="70" width="16" height="16" style="color:#fff"/></g>
-          <path d="M160 125 C190 150 200 180 205 205" stroke="#C98A2E" stroke-width="3" stroke-dasharray="6 7" fill="none"/>
-        </g>
-      </svg>
-    </div>
-  </section>
-  <section class="band"><div class="wrap">
-    <div class="sec-head"><span class="eyebrow" data-i="how_eye">How it works</span><h2 data-i="how_h">Old wisdom, new intelligence</h2></div>
-    <div class="grid g3">
-      <div class="card lift"><div class="ico"><svg width="32" height="32"><use href="#i-pot"/></svg></div><h3 data-i="h1">1. Bury the Yahla</h3><p data-i="h1p">An unglazed clay pot made by local potters sits beside the plant. Water seeps through the clay only when the soil is dry.</p></div>
-      <div class="card lift"><div class="ico"><svg width="32" height="32"><use href="#i-palm"/></svg></div><h3 data-i="h2">2. Mulch with palm fronds</h3><p data-i="h2p">Chopped dry palm fronds cover the soil and cut evaporation, turning palm waste into a water saver.</p></div>
-      <div class="card lift"><div class="ico"><svg width="30" height="30" style="color:#2F5D50"><use href="#i-ai"/></svg></div><h3 data-i="h3">3. AI plans every refill</h3><p data-i="h3p">A sensor cap learns how fast each pot empties. AI adds the weather forecast and tells you which pots to refill, and when.</p></div>
-    </div>
-  </div></section>
-  <section class="band dune"><div class="wrap feature">
-    <div class="grid g2">
-      <div class="card"><h3 style="color:var(--palm)">60–97%</h3><p data-i="f1">less water than surface watering, in studies from Arizona to Kenya</p></div>
-      <div class="card"><h3 style="color:var(--gold)">2,000 yrs</h3><p data-i="f2">the age of buried clay-pot watering, described in ancient Chinese texts</p></div>
-      <div class="card"><h3 style="color:var(--clayc)">~95%</h3><p data-i="f3">of Abu Dhabi's groundwater goes to agriculture and forestry</p></div>
-      <div class="card"><h3 style="color:var(--brown)">0.6 Mt</h3><p data-i="f4">of date palm waste each year in the UAE</p></div>
-    </div>
-    <div>
-      <span class="eyebrow" data-i="her_eye">Heritage</span>
-      <h2 data-i="her_h">Named after al yahla</h2>
-      <p class="muted" style="margin-top:12px;font-size:1.06rem" data-i="her_p">Emirati potters once made al yahla, a light clay jar for carrying water, and the hib, which kept drinking water cool in the desert heat. Yahla gives that craft a new job: saving the water our palms and trees depend on.</p>
-      <ul><li data-i="her1">Pots made by local potters</li><li data-i="her2">Mulch made from palm waste</li><li data-i="her3">Young people install and refill pots</li></ul>
-    </div>
-  </div></section>
-  <section class="band"><div class="wrap">
-    <div class="sec-head"><span class="eyebrow" data-i="imp_eye">Impact</span><h2 data-i="imp_h">What a 500-pot pilot could save</h2><p><span class="demo-pill" data-i="demo">Demo data</span></p></div>
-    <div class="grid g3">
-      <div class="card stat"><div class="num" data-count="1200000">0</div><div class="lab" data-i="i1">litres of water saved per year</div></div>
-      <div class="card stat"><div class="num" data-count="500">0</div><div class="lab" data-i="i2">young trees and palms watered</div></div>
-      <div class="card stat"><div class="num"><span data-count="82">0</span>%</div><div class="lab" data-i="i3">fewer refill trips with the AI plan</div></div>
-    </div>
-  </div></section>
-</div>
-
-<!-- MY POTS -->
-<div class="view" id="v-pots"><div class="wrap" style="padding-bottom:60px">
-  <div class="phead"><span class="eyebrow" data-i="pots_eye">Live dashboard</span><h1 data-i="pots_h">My pots</h1><p data-i="pots_p">Each Yahla's sensor cap reports its water level. Tap Refill when you fill a pot.</p></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px"><span class="demo-pill" data-i="demo">Demo data</span><span class="demo-pill" style="background:var(--water-l);color:var(--water)" data-i="site">Site: Liwa pilot farm</span></div>
-  <div class="pots" id="potGrid"></div>
-  <div class="feature" style="margin-top:40px">
-    <div><span class="eyebrow" data-i="wa_eye">Alerts</span><h2 data-i="wa_h">A WhatsApp message, not another app</h2><p class="muted" style="margin-top:10px" data-i="wa_p">Farm workers get a short message in Arabic or English only when a pot really needs water.</p></div>
-    <div class="wa"><b style="color:#1d6b3a">Yahla 🌴</b><div class="bub ar" id="waAr"></div><div class="bub" id="waEn"></div></div>
-  </div>
-</div></div>
-
-<!-- AI PLAN -->
-<div class="view" id="v-plan"><div class="wrap" style="padding-bottom:60px">
-  <div class="phead"><span class="eyebrow" data-i="plan_eye">AI refill forecast</span><h1 data-i="plan_h">Today's refill plan</h1><p data-i="plan_p">The AI combines each pot's drain rate with the weather forecast to predict when it will run dry, then plans the fewest trips.</p></div>
-  <h3 style="margin:24px 0 12px" data-i="wx_h">5-day forecast · Liwa</h3>
-  <div class="wx" id="wx"></div>
-  <div class="card" style="margin-top:22px">
-    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><h3 data-i="heat_h">Try it: what if it gets hotter?</h3><b id="heatLab"></b></div>
-    <input type="range" min="0" max="10" value="0" class="slider" id="heat" oninput="renderPlan()">
-    <p class="muted" style="font-size:.9rem" data-i="heat_p">Move the slider to add extra degrees. Hotter days dry pots faster, and the plan updates instantly.</p>
-  </div>
-  <div class="box-grid" style="margin-top:22px">
-    <div class="card"><h3 data-i="route_h">Refill today, in this order</h3><ul class="route" id="route"></ul></div>
-    <div>
-      <div class="card calc"><h3 data-i="trip_h">Trips saved this month</h3>
-        <div class="vs"><div class="side bad"><div class="muted" style="font-weight:700;font-size:.85rem" data-i="fixed">Fixed schedule</div><div class="amt" id="tripFixed"></div></div><div class="or" data-i="vs">vs</div><div class="side good"><div class="muted" style="font-weight:700;font-size:.85rem" data-i="aiplan">AI plan</div><div class="amt" id="tripAi"></div></div></div>
-        <div class="save" id="tripSave"></div>
-        <p class="muted" style="font-size:.8rem;margin-top:10px" data-i="trip_note">Demo model: each pot visited every 2 days on a fixed schedule, versus only when the forecast says it is needed.</p>
-      </div>
-    </div>
-  </div>
-</div></div>
-
-<!-- PLANT CHECK -->
-<div class="view" id="v-check"><div class="wrap" style="padding-bottom:60px">
-  <div class="phead"><span class="eyebrow" data-i="chk_eye">AI plant check</span><h1 data-i="chk_h">Send a photo, get advice</h1><p data-i="chk_p">Take a photo of a plant. AI checks for thirst or salt damage and replies with one simple tip, in Arabic or English.</p></div>
-  <div class="voice-wrap" style="margin-top:24px">
-    <div class="card">
-      <div class="photo" id="photo"><svg width="120" height="130"><use href="#i-palm"/></svg></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-        <label class="btn btn-primary btn-sm" style="cursor:pointer"><svg width="18" height="18" style="color:#fff"><use href="#i-cam"/></svg><span data-i="upload">Upload a photo</span><input type="file" accept="image/*" hidden onchange="usePhoto(this)"></label>
-        <button class="btn btn-gold btn-sm" onclick="runCheck()" data-i="sample">Try a sample photo</button>
-      </div>
-      <p class="muted" style="font-size:.85rem;margin-top:10px" data-i="chk_note">Prototype: the AI result is simulated with a realistic example.</p>
-    </div>
-    <div class="card listing-card" id="chkOut"><div class="empty"><p style="font-weight:600" data-i="chk_empty">The AI's advice will appear here</p></div></div>
-  </div>
-</div></div>
-
-<!-- TRIAL -->
-<div class="view" id="v-trial"><div class="wrap" style="padding-bottom:60px">
-  <div class="phead"><span class="eyebrow" data-i="tr_eye">Our home trial</span><h1 data-i="tr_h">Same plants, different watering</h1><p data-i="tr_p">Four identical pots of fast-growing plants in sandy soil, measured every day.</p></div>
-  <div style="margin:18px 0"><span class="demo-pill" style="background:var(--blush);color:#8a3a1c" data-i="tr_demo">Sample numbers: to be replaced with our real trial results</span></div>
-  <div class="card"><h3 data-i="tr_c">Water used over 9 days (litres)</h3><div class="hbars" id="hbars"></div><div class="save" id="trSave" style="margin-top:14px"></div></div>
-  <div class="grid g4" style="margin-top:22px" id="trCards"></div>
-</div></div>
-
-<!-- ABOUT -->
-<div class="view" id="v-about"><div class="wrap" style="padding-bottom:60px">
-  <div class="phead"><span class="eyebrow" data-i="ab_eye">About Yahla</span><h1 data-i="ab_h">Protecting Al Dhafra's water, one root at a time</h1><p data-i="ab_p">Sandy soil loses water fast, and farms pump groundwater far faster than it refills. Yahla helps young palms and trees survive on much less.</p></div>
-  <h2 style="margin:36px 0 18px;font-size:1.5rem" data-i="who_h">Who benefits</h2>
-  <div class="grid g3">
-    <div class="card"><div class="ico"><svg width="30" height="30"><use href="#i-palm"/></svg></div><h3 data-i="w1">Farms and families</h3><p data-i="w1p">Less water and pumping, fewer young plants lost, less daily watering work.</p></div>
-    <div class="card"><div class="ico"><svg width="30" height="30"><use href="#i-pot"/></svg></div><h3 data-i="w2">Local potters</h3><p data-i="w2p">A new, steady market for traditional clay pots.</p></div>
-    <div class="card"><div class="ico"><svg width="30" height="30" style="color:#6B3E26"><use href="#i-user"/></svg></div><h3 data-i="w3">Young people</h3><p data-i="w3p">Paid work making mulch, installing kits and refilling pots.</p></div>
-  </div>
-  <h2 style="margin:44px 0 8px;font-size:1.5rem" data-i="test_h">What we've learned from testing</h2>
-  <p class="muted" style="margin-bottom:16px" data-i="test_p">We will fill this in as real growers try Yahla.</p>
-  <div style="overflow-x:auto"><table class="ttable"><thead><tr><th data-i="th1">Tester role</th><th data-i="th2">What they tried</th><th data-i="th3">What they said</th><th data-i="th4">What we changed</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div>
-  <h2 style="margin:44px 0 18px;font-size:1.5rem" data-i="team_h">The team</h2>
-  <div class="grid g2">
-    <div class="card team"><div class="av">Z</div><div><h3>Zayn</h3><p data-i="z_role">Year 7 · Tech and demo lead</p></div></div>
-    <div class="card team"><div class="av" style="background:var(--gold)">A</div><div><h3>Arush</h3><p data-i="a_role">Year 7 · Trial and evidence lead</p></div></div>
-  </div>
-  <p class="src" data-i="src">Sources: University of Arizona Extension and EcoMENA (clay-pot watering savings); Gulf News (Abu Dhabi groundwater use); ICBA (UAE date palm waste); The National and Abu Dhabi Culture (Emirati pottery). Pot, forecast and trial figures in this prototype are demo data.</p>
-</div></div>
-</main>
-
-<footer><div class="pattern"></div>
-  <div class="wrap fgrid">
-    <div><div class="logo" style="color:#fff"><svg width="40" height="40" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#C98A2E"/><use href="#i-pot" x="13" y="12" width="38" height="42"/></svg><span>Yahla<small style="color:#F3E2C2">يحلة</small></span></div>
-    <p style="margin-top:14px;max-width:440px;opacity:.85" data-i="foot">Yahla: every drop to the root. A student prototype by Zayn and Arush for the Tatweer Hackathon 2026, Track 1: Environment.</p></div>
-    <div class="links"><a data-go="home" data-i="nav_home">Home</a><a data-go="pots" data-i="nav_pots">My pots</a><a data-go="plan" data-i="nav_plan">AI refill plan</a><a data-go="check" data-i="nav_check">Plant check</a><a data-go="trial" data-i="nav_trial">Our trial</a><a data-go="about" data-i="nav_about">About</a><a onclick="setLang(lang==='en'?'ar':'en')">EN | عربي</a></div>
-  </div>
-</footer>
-<nav class="tabbar">
-  <a data-go="home"><svg width="22" height="22"><use href="#i-home"/></svg><span data-i="t_home">Home</span></a>
-  <a data-go="pots"><svg width="22" height="22" style="color:currentColor"><use href="#i-drop"/></svg><span data-i="t_pots">Pots</span></a>
-  <a data-go="plan"><svg width="22" height="22"><use href="#i-ai"/></svg><span data-i="t_plan">Plan</span></a>
-  <a data-go="check"><svg width="22" height="22"><use href="#i-cam"/></svg><span data-i="t_check">Check</span></a>
-  <a data-go="trial"><svg width="22" height="22"><use href="#i-chart"/></svg><span data-i="t_trial">Trial</span></a>
-</nav>
-<div class="toast" id="toast"><span class="ck"><svg width="16" height="16"><use href="#i-check"/></svg></span><span id="toastMsg"></span></div>
-
+<script src="config.js" onerror="void 0"></script>
 <script>
-const T={en:{nav_home:"Home",nav_pots:"My pots",nav_plan:"AI refill plan",nav_check:"Plant check",nav_trial:"Our trial",nav_about:"About",proto_pill:"Student prototype · Tatweer Hackathon 2026 · Track 1",hero_h:"Every drop to the root",hero_p:"Yahla brings back the Emirati clay water jar as a smart watering system. Buried beside a young palm or tree, it feeds water slowly to the roots, and AI tells you exactly when to refill.",cta1:"See my pots",cta2:"AI refill plan",how_eye:"How it works",how_h:"Old wisdom, new intelligence",h1:"1. Bury the Yahla",h1p:"An unglazed clay pot made by local potters sits beside the plant. Water seeps through the clay only when the soil is dry.",h2:"2. Mulch with palm fronds",h2p:"Chopped dry palm fronds cover the soil and cut evaporation, turning palm waste into a water saver.",h3:"3. AI plans every refill",h3p:"A sensor cap learns how fast each pot empties. AI adds the weather forecast and tells you which pots to refill, and when.",f1:"less water than surface watering, in studies from Arizona to Kenya",f2:"the age of buried clay-pot watering, described in ancient Chinese texts",f3:"of Abu Dhabi's groundwater goes to agriculture and forestry",f4:"of date palm waste each year in the UAE",her_eye:"Heritage",her_h:"Named after al yahla",her_p:"Emirati potters once made al yahla, a light clay jar for carrying water, and the hib, which kept drinking water cool in the desert heat. Yahla gives that craft a new job: saving the water our palms and trees depend on.",her1:"Pots made by local potters",her2:"Mulch made from palm waste",her3:"Young people install and refill pots",imp_eye:"Impact",imp_h:"What a 500-pot pilot could save",demo:"Demo data",i1:"litres of water saved per year",i2:"young trees and palms watered",i3:"fewer refill visits with the AI plan",
-pots_eye:"Live dashboard",pots_h:"My pots",pots_p:"Each Yahla's sensor cap reports its water level. Tap Refill when you fill a pot.",site:"Site: Liwa pilot farm",ok:"Healthy",soon:"Refill soon",now:"Refill now",days:"days left",day:"day left",refill:"Refill",refilled:"Pot refilled. The AI has updated the plan.",wa_eye:"Alerts",wa_h:"A WhatsApp message, not another app",wa_p:"Farm workers get a short message in Arabic or English only when a pot really needs water.",
-plan_eye:"AI refill forecast",plan_h:"Today's refill plan",plan_p:"The AI combines each pot's drain rate with the weather forecast to predict when it will run dry, then plans the fewest trips.",wx_h:"5-day forecast · Liwa",heat_h:"Try it: what if it gets hotter?",heat_p:"Move the slider to add extra degrees. Hotter days dry pots faster, and the plan updates instantly.",route_h:"Refill today, in this order",none:"No pots need water today. Check again tomorrow.",runs:"runs dry in",dayn:"days",trip_h:"Trips saved this month",fixed:"Fixed schedule",aiplan:"AI plan",vs:"vs",trips:"visits",saved:"fewer visits",trip_note:"Demo model: each pot visited every 2 days on a fixed schedule, versus only when the forecast says it is needed.",
-chk_eye:"AI plant check",chk_h:"Send a photo, get advice",chk_p:"Take a photo of a plant. AI checks for thirst or salt damage and replies with one simple tip, in Arabic or English.",upload:"Upload a photo",sample:"Try a sample photo",chk_note:"Prototype: the AI result is simulated with a realistic example.",chk_empty:"The AI's advice will appear here",analysing:"AI is checking your plant…",res_h:"Mildly thirsty",res_p:"Leaf tips are slightly dry, but there are no signs of salt burn.",tip:"Tip",tip_p:"Refill this Yahla today and add a thicker layer of palm-frond mulch to keep the soil cool.",conf:"Confidence",
-tr_eye:"Our home trial",tr_h:"Same plants, different watering",tr_p:"Four identical pots of fast-growing plants in sandy soil, measured every day.",tr_demo:"Sample numbers: to be replaced with our real trial results",tr_c:"Water used over 9 days (litres)",tA:"A · Normal watering",tB:"B · Clay pot",tC:"C · Clay pot + palm mulch",tD:"D · Clay pot, salty water",dA:"Watered from the top every day, the usual way.",dB:"A buried clay pot, refilled when the sensor says so.",dC:"Clay pot plus a layer of chopped palm fronds.",dD:"Tests whether salty water clogs the clay over time.",trs:"Clay pot + palm mulch used",less:"less water than normal watering",
-ab_eye:"About Yahla",ab_h:"Protecting Al Dhafra's water, one root at a time",ab_p:"Sandy soil loses water fast, and farms pump groundwater far faster than it refills. Yahla helps young palms and trees survive on much less.",who_h:"Who benefits",w1:"Farms and families",w1p:"Less water and pumping, fewer young plants lost, less daily watering work.",w2:"Local potters",w2p:"A new, steady market for traditional clay pots.",w3:"Young people",w3p:"Paid work making mulch, installing kits and refilling pots.",test_h:"What we've learned from testing",test_p:"We will fill this in as real growers try Yahla.",th1:"Tester role",th2:"What they tried",th3:"What they said",th4:"What we changed",team_h:"The team",z_role:"Year 7 · Tech and demo lead",a_role:"Year 7 · Trial and evidence lead",src:"Sources: University of Arizona Extension and EcoMENA (clay-pot watering savings); Gulf News (Abu Dhabi groundwater use); ICBA (UAE date palm waste); The National and Abu Dhabi Culture (Emirati pottery). Pot, forecast and trial figures in this prototype are demo data.",foot:"Yahla: every drop to the root. A student prototype by Zayn and Arush for the Tatweer Hackathon 2026, Track 1: Environment.",t_home:"Home",t_pots:"Pots",t_plan:"Plan",t_check:"Check",t_trial:"Trial",wd:["Today","Fri","Sat","Sun","Mon"]},
-ar:{nav_home:"الرئيسية",nav_pots:"يحلاتي",nav_plan:"خطة التعبئة الذكية",nav_check:"فحص النبتة",nav_trial:"تجربتنا",nav_about:"من نحن",proto_pill:"نموذج أولي من طلاب · هاكاثون تطوير 2026 · المسار الأول",hero_h:"كل قطرة إلى الجذر",hero_p:"يحلة تعيد جرة الماء الفخارية الإماراتية في صورة نظام ري ذكي. تُدفن بجانب فسيلة أو شجرة صغيرة، فتوصل الماء ببطء إلى الجذور، ويخبرك الذكاء الاصطناعي بالوقت المناسب لإعادة تعبئتها.",cta1:"شاهد يحلاتي",cta2:"خطة التعبئة الذكية",how_eye:"كيف تعمل",how_h:"حكمة قديمة وذكاء جديد",h1:"١. ادفن اليحلة",h1p:"جرة فخارية غير مطلية يصنعها خزّافون محليون توضع بجانب النبتة. يتسرب الماء عبر الفخار فقط عندما تجف التربة.",h2:"٢. غطِّ التربة بسعف النخيل",h2p:"سعف النخيل اليابس المفروم يغطي التربة ويقلل التبخر، فتتحول مخلفات النخيل إلى موفّر للماء.",h3:"٣. الذكاء الاصطناعي يخطط كل تعبئة",h3p:"غطاء ذكي يتعلم سرعة فراغ كل جرة، ويضيف الذكاء الاصطناعي توقعات الطقس ليخبرك أي الجرار تحتاج تعبئة ومتى.",f1:"ماء أقل من الري السطحي، في دراسات من أريزونا إلى كينيا",f2:"عمر الري بالجرار المدفونة، وقد وُصف في نصوص صينية قديمة",f3:"من المياه الجوفية في أبوظبي تذهب إلى الزراعة والتشجير",f4:"من مخلفات النخيل سنويًا في الإمارات",her_eye:"التراث",her_h:"سُميت على اسم اليحلة",her_p:"صنع الخزّافون الإماراتيون قديمًا اليحلة، وهي جرة فخارية خفيفة لحمل الماء، والحِب الذي يحفظ ماء الشرب باردًا في حر الصحراء. يحلة تمنح هذه الحرفة مهمة جديدة: حفظ الماء الذي يعتمد عليه نخيلنا وأشجارنا.",her1:"جرار يصنعها خزّافون محليون",her2:"غطاء للتربة من مخلفات النخيل",her3:"شباب يركّبون الجرار ويعبئونها",imp_eye:"الأثر",imp_h:"ما يمكن أن توفره تجربة من ٥٠٠ جرة",demo:"بيانات تجريبية",i1:"لتر ماء يُوفَّر سنويًا",i2:"شجرة وفسيلة صغيرة تُسقى",i3:"رحلات تعبئة أقل مع الخطة الذكية",
-pots_eye:"لوحة مباشرة",pots_h:"يحلاتي",pots_p:"يرسل الغطاء الذكي لكل يحلة مستوى الماء فيها. اضغط «عبّئ» عندما تملأ الجرة.",site:"الموقع: مزرعة تجريبية في ليوا",ok:"بحالة جيدة",soon:"تحتاج تعبئة قريبًا",now:"عبّئها الآن",days:"أيام متبقية",day:"يوم متبقٍ",refill:"عبّئ",refilled:"تمت تعبئة الجرة، وحدّث الذكاء الاصطناعي الخطة.",wa_eye:"التنبيهات",wa_h:"رسالة واتساب، لا تطبيق جديد",wa_p:"يتلقى عمال المزرعة رسالة قصيرة بالعربية أو الإنجليزية فقط عندما تحتاج الجرة إلى ماء فعلًا.",
-plan_eye:"توقعات التعبئة الذكية",plan_h:"خطة التعبئة لليوم",plan_p:"يجمع الذكاء الاصطناعي سرعة فراغ كل جرة مع توقعات الطقس ليتنبأ متى تجف، ثم يخطط لأقل عدد من الرحلات.",wx_h:"توقعات ٥ أيام · ليوا",heat_h:"جرّب: ماذا لو ارتفعت الحرارة؟",heat_p:"حرّك المؤشر لإضافة درجات حرارة. الأيام الأحر تُفرغ الجرار أسرع، وتتحدث الخطة فورًا.",route_h:"عبّئ اليوم بهذا الترتيب",none:"لا توجد جرار تحتاج ماء اليوم. تحقق غدًا.",runs:"تجف خلال",dayn:"أيام",trip_h:"الزيارات الموفرة هذا الشهر",fixed:"جدول ثابت",aiplan:"الخطة الذكية",vs:"مقابل",trips:"زيارة",saved:"زيارات أقل",trip_note:"نموذج تجريبي: زيارة كل جرة كل يومين في الجدول الثابت، مقابل الزيارة فقط عندما تقول التوقعات إنها لازمة.",
-chk_eye:"فحص النبتة الذكي",chk_h:"أرسل صورة واحصل على نصيحة",chk_p:"صوّر النبتة، فيفحص الذكاء الاصطناعي علامات العطش أو تلف الملوحة، ويرد بنصيحة بسيطة واحدة بالعربية أو الإنجليزية.",upload:"ارفع صورة",sample:"جرّب صورة نموذجية",chk_note:"نموذج أولي: نتيجة الذكاء الاصطناعي مُحاكاة بمثال واقعي.",chk_empty:"ستظهر نصيحة الذكاء الاصطناعي هنا",analysing:"الذكاء الاصطناعي يفحص نبتتك…",res_h:"عطش خفيف",res_p:"أطراف الأوراق جافة قليلًا، ولا توجد علامات على تلف الملوحة.",tip:"نصيحة",tip_p:"عبّئ هذه اليحلة اليوم، وأضف طبقة أسمك من سعف النخيل للحفاظ على برودة التربة.",conf:"درجة الثقة",
-tr_eye:"تجربتنا المنزلية",tr_h:"نفس النباتات، وطرق ري مختلفة",tr_p:"أربعة أصص متطابقة من نباتات سريعة النمو في تربة رملية، تُقاس كل يوم.",tr_demo:"أرقام نموذجية: ستُستبدل بنتائج تجربتنا الحقيقية",tr_c:"الماء المستخدم خلال ٩ أيام (لتر)",tA:"أ · الري العادي",tB:"ب · جرة فخارية",tC:"ج · جرة فخارية + سعف",tD:"د · جرة فخارية، ماء مالح",dA:"ري من الأعلى كل يوم بالطريقة المعتادة.",dB:"جرة فخارية مدفونة تُعبأ عندما يطلب الحساس ذلك.",dC:"جرة فخارية مع طبقة من سعف النخيل المفروم.",dD:"نختبر هل يسد الماء المالح مسام الفخار مع الوقت.",trs:"الجرة الفخارية مع السعف استخدمت",less:"ماء أقل من الري العادي",
-ab_eye:"عن يحلة",ab_h:"نحمي مياه الظفرة، جذرًا بعد جذر",ab_p:"التربة الرملية تفقد الماء بسرعة، والمزارع تضخ المياه الجوفية أسرع بكثير مما تتجدد. يحلة تساعد الفسائل والأشجار الصغيرة على العيش بماء أقل بكثير.",who_h:"من المستفيد",w1:"المزارع والعائلات",w1p:"ماء وضخ أقل، وخسارة أقل للنباتات الصغيرة، وجهد ري يومي أقل.",w2:"الخزّافون المحليون",w2p:"سوق جديد وثابت للجرار الفخارية التقليدية.",w3:"الشباب",w3p:"عمل مدفوع في صنع الغطاء وتركيب الجرار وتعبئتها.",test_h:"ما تعلمناه من التجربة",test_p:"سنملأ هذا الجدول عندما يجرب مزارعون حقيقيون يحلة.",th1:"دور المختبِر",th2:"ما جربه",th3:"ما قاله",th4:"ما غيّرناه",team_h:"الفريق",z_role:"الصف السابع · قائد التقنية والعرض",a_role:"الصف السابع · قائد التجربة والأدلة",src:"المصادر: إرشاد جامعة أريزونا وإيكومينا (توفير الماء بالجرار الفخارية)؛ غلف نيوز (استهلاك المياه الجوفية في أبوظبي)؛ إيكبا (مخلفات النخيل في الإمارات)؛ ذا ناشيونال وأبوظبي للثقافة (الفخار الإماراتي). أرقام الجرار والتوقعات والتجربة في هذا النموذج بيانات تجريبية.",foot:"يحلة: كل قطرة إلى الجذر. نموذج أولي من إعداد الطالبين زين وأروش لهاكاثون تطوير 2026، المسار الأول: البيئة.",t_home:"الرئيسية",t_pots:"الجرار",t_plan:"الخطة",t_check:"الفحص",t_trial:"التجربة",wd:["اليوم","الجمعة","السبت","الأحد","الاثنين"]}};
+{
+/* ================= text ================= */
+const T={en:{
+n_home:"Home",n_pots:"My pots",n_plan:"Refill plan",n_save:"Water saved",n_trial:"Our trial",n_help:"Plant help",n_about:"About",
+role_q:"Testing Yahla? Try it as:",role_g:"Grower",role_c:"Refill crew",role_g_t:"You're a grower. Here are your pots.",role_c_t:"You're on the refill crew. Here is today's route.",
+big_on:"Larger text",big_off:"Normal text",skip:"Skip to content",
+ftxt:"A Tatweer Hackathon 2026 project by Zayn and Arush (Year 7). Track 1: Environment, protecting Al Dhafra's water and nature.",f1:"Use it",f2:"Learn",
+h_kick:"Tatweer Hackathon 2026 · Track 1: Environment",h_h:"Every drop to the root",h_p:"Yahla brings back the Emirati clay water jar as a smart watering system. Buried beside a young palm or tree, it lets water seep slowly to the roots, and a live forecast tells you exactly when to refill.",h_b1:"See my pots",h_b2:"How much water could I save?",h_alert:"Palm offshoot 1 needs water today",
+tf_p:"What we protect",tf_p_h:"Al Dhafra's groundwater",tf_p_p:"Young palms, ghaf and sidr trees depend on water pumped from aquifers that refill very slowly.",tf_t:"What threatens it",tf_t_h:"Water lost before it reaches the roots",tf_t_p:"On sandy soil in summer heat, surface watering evaporates or drains past the roots, so farms pump far more than plants use.",tf_h:"How Yahla reduces the harm",tf_h_h:"Water only where and when roots need it",tf_h_p:"A buried clay pot releases water slowly underground, palm-frond mulch cuts evaporation, and a forecast-based plan avoids wasted trips.",
+st_h:"Why it matters",st:[["60–97%","less water than surface watering, in clay-pot studies from Arizona to Kenya","University of Arizona Extension; EcoMENA"],["~95%","of Abu Dhabi's groundwater is used by agriculture and forestry","Gulf News"],["0.6 Mt","of date palm waste each year in the UAE, which Yahla turns into mulch","ICBA"],["2,000 yrs","of buried clay-pot watering, described in ancient Chinese texts","EcoMENA"]],
+how_h:"How Yahla works",how_p:"Old wisdom, new tools.",how:[["Bury the Yahla","An unglazed clay pot made by local potters sits beside the plant. Water seeps through the clay when the soil around it is dry."],["Mulch with palm fronds","Chopped dry fronds cover the soil and cut evaporation, turning palm waste into a water saver."],["Refill only when needed","A sensor cap reports the water level. Yahla adds the evaporation forecast for Liwa and tells you which pots to refill, and when."]],
+who_h:"Who in Al Dhafra benefits",who:[["Farms and families","Less water and pumping, fewer young plants lost, and less daily watering work."],["Local potters","A steady new market for traditional clay pots."],["Young people","Paid work making mulch, installing pots and running refill rounds."]],
+her_k:"Heritage",her_h:"Named after al yahla",her_p:"Emirati potters once made al yahla, a light clay jar for carrying water, and the hib, which kept drinking water cool in the desert heat. Yahla gives that craft a new job: saving the water our palms and trees depend on.",
+p_h:"My pots",p_p:"Each Yahla's sensor cap reports its water level. Levels drop faster on hot, windy days. Tap Refill when you fill a pot.",p_site:"Liwa pilot farm",p_sum:["pots","need water today","average level","days until the next refill"],
+p_left:"{d} days left",p_left1:"Less than a day left",s_ok:"Healthy",s_soon:"Refill soon",s_now:"Refill now",refill:"Refill",remove:"Remove",refilled:"{n} refilled to 100%.",
+add_h:"Add a pot",add_name:"Name",add_name_ph:"e.g. Palm offshoot 3",add_type:"Plant",add_size:"Pot size",add_go:"Add pot",added:"Pot added.",add_req:"Please give the pot a name.",
+types:{palm:"Palm offshoot",ghaf:"Ghaf seedling",sidr:"Sidr seedling",veg:"Vegetable bed",school:"School garden"},
+rm_h:"Remove this pot?",rm_p:"{n} will be removed from your dashboard.",rm_go:"Remove pot",rm_no:"Keep it",rm_done:"Pot removed.",reset:"Reset demo pots",reset_done:"Demo pots restored.",
+wa_h:"Alerts on WhatsApp, not another app",wa_p:"Farm workers get one short message in Arabic or English, only when a pot really needs water.",wa_none:"No pot needs water today.",wa_send:"Send today's list on WhatsApp",wa_msg:"{n} needs water. Level {l}%. Refill today before noon.",wa_list:"Yahla refill list for today:",
+pl_h:"Refill plan",pl_p:"Yahla combines each pot's drain rate with the evaporation forecast for Liwa, then plans the fewest trips.",pl_live:"Live forecast for Liwa from Open-Meteo",pl_demo:"Sample forecast (live forecast unavailable)",pl_et:"evaporation",pl_heat:"What if it gets hotter?",pl_heat_p:"Add extra degrees. Hotter days dry pots faster, and the plan updates straight away.",
+pl_today:"Refill today, in this order",pl_none:"Nothing needs water today. Enjoy the day off.",pl_done:"Done",pl_week:"Next 5 days",pl_free:"No refills needed",pl_vs:"Refill visits per month",pl_fixed:"Fixed schedule",pl_ai:"Yahla plan",pl_cut:"{p}% fewer visits",pl_model:"Fixed schedule: every pot visited every 2 days. Yahla plan: a pot is visited only when the forecast says it will run low.",today:"Today",
+sv_h:"How much water could you save?",sv_p:"Move the sliders to match your farm, home garden or school.",sv_n:"Number of young plants",sv_l:"Water each plant gets now (litres per day)",sv_s:"Water saved with Yahla and mulch",sv_s_n:"Studies found 60–97% savings. We start at a careful 60%; our home trial will show our own number.",sv_y:"litres saved every year",sv_eq1:"1.5-litre bottles",sv_eq2:"Olympic pools",sv_eq3:"litres per plant, per year",sv_eq4:"days of water for a UAE household",sv_now:"Watering now",sv_with:"With Yahla",sv_hh:"Household figure uses about 550 litres a day per person and 5 people (illustrative).",
+tr_h:"Our home trial",tr_p:"Four identical pots of fast-growing plants in sandy soil, measured every day. Enter the litres each pot used; the chart and the result update as you go.",tr_pots:[["A","Normal watering","Watered from the top every day."],["B","Clay pot","A buried clay pot, refilled when needed."],["C","Clay pot + palm mulch","Clay pot plus chopped palm fronds."],["D","Clay pot, salty water","Tests whether salty water clogs the clay."]],
+tr_day:"Day",tr_add:"Add a day",tr_csv:"Download as spreadsheet (CSV)",tr_clear:"Clear our data",tr_sample:"Showing sample numbers. Add your first day to replace them with your real results.",tr_real:"Showing your real trial data.",tr_res:"Clay pot + palm mulch used {p}% less water than normal watering.",tr_tot:"Water used so far",tr_cleared:"Trial data cleared.",tr_saved:"Day saved.",
+hp_h:"Plant help",hp_p:"Describe what you see, or add a photo, and the AI replies with one simple tip in Arabic or English.",hp_ph:"e.g. The leaves on my ghaf seedling are turning yellow",hp_sugs:["Leaves are turning yellow","White crust on the soil","How deep should I bury the pot?","Can I use salty water?"],hp_photo:"Add a photo",hp_send:"Send",hp_hi:"Marhaba! I'm Yahla's plant helper. Tell me what your plant looks like, and I'll give you one simple tip.",hp_err:"I couldn't reach the AI just now. Please try again in a moment.",hp_offline:"The AI helper works on the live website. Here is a general tip:",hp_photo_note:"Photo added. Please also describe what you see, such as yellow leaves or dry soil.",hp_note:"AI can make mistakes, so check important advice with an expert.",hp_new:"New chat",
+ab_h:"About Yahla",ab_p:"Protecting Al Dhafra's water, one root at a time.",ab_team:"The team",ab_z:"Year 7 · Tech and demo lead",ab_a:"Year 7 · Trial and evidence lead",ab_test:"What we've learned from testing",ab_test_p:"We will fill this in as real growers try Yahla.",ab_cols:["Tester role","What they tried","What they said","What we changed"],
+ab_src:"Sources",src:"University of Arizona Extension and EcoMENA (clay-pot watering savings); Gulf News (Abu Dhabi groundwater use); ICBA (UAE date palm waste); The National and Abu Dhabi Culture (Emirati pottery); Open-Meteo (Liwa weather and evaporation forecast). Pot levels in this prototype are demo data.",
+close:"Close",demo:"Demo data"
+},ar:{
+n_home:"الرئيسية",n_pots:"يحلاتي",n_plan:"خطة التعبئة",n_save:"الماء الموفَّر",n_trial:"تجربتنا",n_help:"مساعدة النبات",n_about:"عن يحلة",
+role_q:"هل تجرّب يحلة؟ جرّبها بصفة:",role_g:"مزارع",role_c:"فريق التعبئة",role_g_t:"أنت مزارع. هذه يحلاتك.",role_c_t:"أنت في فريق التعبئة. هذا مسار اليوم.",
+big_on:"نص أكبر",big_off:"نص عادي",skip:"انتقل إلى المحتوى",
+ftxt:"مشروع زين وأروش (الصف السابع) في هاكاثون تطوير ٢٠٢٦. المسار الأول: البيئة، لحماية مياه الظفرة وطبيعتها.",f1:"استخدمها",f2:"اعرف أكثر",
+h_kick:"هاكاثون تطوير ٢٠٢٦ · المسار الأول: البيئة",h_h:"كل قطرة إلى الجذر",h_p:"تعيد يحلة الجرّة الفخارية الإماراتية في صورة نظام ري ذكي. تُدفن بجانب فسيلة نخل أو شجرة صغيرة، فيتسرّب الماء ببطء إلى الجذور، ويخبرك توقّع الطقس المباشر متى تعيد تعبئتها بالضبط.",h_b1:"اعرض يحلاتي",h_b2:"كم ماءً يمكنني توفيره؟",h_alert:"فسيلة النخل ١ تحتاج ماءً اليوم",
+tf_p:"ما نحميه",tf_p_h:"المياه الجوفية في الظفرة",tf_p_p:"تعتمد فسائل النخل وأشجار الغاف والسدر الصغيرة على مياه تُضخ من خزانات جوفية تتجدد ببطء شديد.",tf_t:"ما يهددها",tf_t_h:"ماء يضيع قبل أن يصل إلى الجذور",tf_t_p:"في التربة الرملية وحرّ الصيف، يتبخر ماء الري السطحي أو يتسرّب بعيدًا عن الجذور، فتضخ المزارع أكثر بكثير مما تحتاجه النباتات.",tf_h:"كيف تقلّل يحلة الضرر",tf_h_h:"الماء حيث تحتاجه الجذور ومتى تحتاجه",tf_h_p:"تطلق الجرّة الفخارية المدفونة الماء ببطء تحت الأرض، ويقلّل غطاء سعف النخيل التبخر، وتمنع الخطة المبنية على توقّع الطقس الزيارات غير الضرورية.",
+st_h:"لماذا يهم ذلك",st:[["٦٠–٩٧٪","أقل ماءً من الري السطحي، في دراسات الري بالجرار الفخارية من أريزونا إلى كينيا","جامعة أريزونا؛ إيكو مينا"],["~٩٥٪","من المياه الجوفية في أبوظبي تستخدمها الزراعة والغابات","غلف نيوز"],["٠٫٦ مليون طن","من مخلفات النخيل سنويًا في الإمارات، تحولها يحلة إلى غطاء للتربة","إكبا"],["٢٠٠٠ عام","من الري بالجرار المدفونة، كما وصفته نصوص صينية قديمة","إيكو مينا"]],
+how_h:"كيف تعمل يحلة",how_p:"حكمة قديمة وأدوات جديدة.",how:[["ادفن اليحلة","جرّة فخارية غير مزججة يصنعها خزّافون محليون توضع بجانب النبات، فيتسرب الماء عبر الفخار عندما تجف التربة حولها."],["غطِّ التربة بسعف النخيل","يغطي السعف الجاف المقطّع التربة ويقلّل التبخر، فتتحول مخلفات النخيل إلى موفّر للماء."],["عبّئ عند الحاجة فقط","يرسل غطاء ذكي مستوى الماء، وتضيف يحلة توقّع التبخر في ليوا، ثم تخبرك أي الجرار تعبئها ومتى."]],
+who_h:"من يستفيد في الظفرة",who:[["المزارع والعائلات","ماء وضخ أقل، وفقدان أقل للنباتات الصغيرة، وجهد سقي يومي أقل."],["الخزّافون المحليون","سوق جديدة ثابتة للجرار الفخارية التقليدية."],["الشباب","عمل مدفوع في صنع الغطاء النباتي وتركيب الجرار وجولات التعبئة."]],
+her_k:"التراث",her_h:"سُمّيت على اسم اليحلة",her_p:"صنع الخزّافون الإماراتيون قديمًا اليحلة، وهي جرة فخارية خفيفة لنقل الماء، والحِب الذي كان يحفظ ماء الشرب باردًا في حرّ الصحراء. تمنح يحلة هذه الحرفة مهمة جديدة: توفير الماء الذي تعتمد عليه نخيلنا وأشجارنا.",
+p_h:"يحلاتي",p_p:"يرسل الغطاء الذكي لكل يحلة مستوى الماء فيها. ينخفض المستوى أسرع في الأيام الحارة العاصفة. اضغط «تعبئة» عندما تملأ الجرة.",p_site:"مزرعة ليوا التجريبية",p_sum:["جرار","تحتاج ماءً اليوم","متوسط المستوى","أيام حتى التعبئة القادمة"],
+p_left:"تبقّى {d} أيام",p_left1:"أقل من يوم",s_ok:"بحالة جيدة",s_soon:"عبّئ قريبًا",s_now:"عبّئ الآن",refill:"تعبئة",remove:"إزالة",refilled:"تمت تعبئة {n} إلى ١٠٠٪.",
+add_h:"أضف جرة",add_name:"الاسم",add_name_ph:"مثلًا: فسيلة نخل ٣",add_type:"النبات",add_size:"حجم الجرة",add_go:"أضف الجرة",added:"أُضيفت الجرة.",add_req:"يرجى كتابة اسم للجرة.",
+types:{palm:"فسيلة نخل",ghaf:"شتلة غاف",sidr:"شتلة سدر",veg:"حوض خضار",school:"حديقة المدرسة"},
+rm_h:"هل تريد إزالة هذه الجرة؟",rm_p:"ستُزال {n} من لوحتك.",rm_go:"إزالة الجرة",rm_no:"إبقاؤها",rm_done:"أُزيلت الجرة.",reset:"استعادة الجرار التجريبية",reset_done:"استُعيدت الجرار التجريبية.",
+wa_h:"تنبيهات على واتساب، لا تطبيق جديد",wa_p:"يتلقى العمال رسالة قصيرة بالعربية أو الإنجليزية، فقط عندما تحتاج جرة إلى الماء فعلًا.",wa_none:"لا توجد جرة تحتاج ماءً اليوم.",wa_send:"أرسل قائمة اليوم على واتساب",wa_msg:"{n} تحتاج ماءً. المستوى {l}٪. عبّئها اليوم قبل الظهر.",wa_list:"قائمة تعبئة يحلة لليوم:",
+pl_h:"خطة التعبئة",pl_p:"تجمع يحلة سرعة نقص الماء في كل جرة مع توقّع التبخر في ليوا، ثم تخطط لأقل عدد من الزيارات.",pl_live:"توقّع مباشر لليوا من Open-Meteo",pl_demo:"توقّع نموذجي (التوقّع المباشر غير متاح)",pl_et:"تبخّر",pl_heat:"ماذا لو ازداد الحر؟",pl_heat_p:"أضف درجات إضافية. الأيام الأشد حرًا تجفف الجرار أسرع، وتتحدّث الخطة فورًا.",
+pl_today:"عبّئ اليوم بهذا الترتيب",pl_none:"لا شيء يحتاج ماءً اليوم. استمتع بيوم راحة.",pl_done:"تم",pl_week:"الأيام الخمسة القادمة",pl_free:"لا حاجة للتعبئة",pl_vs:"زيارات التعبئة شهريًا",pl_fixed:"جدول ثابت",pl_ai:"خطة يحلة",pl_cut:"زيارات أقل بنسبة {p}٪",pl_model:"الجدول الثابت: زيارة كل جرة كل يومين. خطة يحلة: تُزار الجرة فقط عندما يتوقع الطقس أن ينخفض ماؤها.",today:"اليوم",
+sv_h:"كم ماءً يمكنك توفيره؟",sv_p:"حرّك المؤشرات لتطابق مزرعتك أو حديقة بيتك أو مدرستك.",sv_n:"عدد النباتات الصغيرة",sv_l:"الماء الذي يحصل عليه كل نبات الآن (لتر يوميًا)",sv_s:"الماء الموفَّر بيحلة والغطاء النباتي",sv_s_n:"وجدت الدراسات توفيرًا بين ٦٠ و٩٧٪. نبدأ بنسبة حذرة ٦٠٪، وستُظهر تجربتنا المنزلية رقمنا الخاص.",sv_y:"لتر يُوفَّر كل عام",sv_eq1:"عبوة سعة ١٫٥ لتر",sv_eq2:"مسبح أولمبي",sv_eq3:"لتر لكل نبات سنويًا",sv_eq4:"يوم من ماء أسرة إماراتية",sv_now:"الري الحالي",sv_with:"مع يحلة",sv_hh:"رقم الأسرة يفترض نحو ٥٥٠ لترًا يوميًا للفرد و٥ أفراد (للتوضيح).",
+tr_h:"تجربتنا المنزلية",tr_p:"أربعة أصص متطابقة لنباتات سريعة النمو في تربة رملية، نقيسها كل يوم. أدخل اللترات التي استهلكها كل أصيص، فيتحدّث الرسم والنتيجة أثناء ذلك.",tr_pots:[["A","ري عادي","يُسقى من الأعلى كل يوم."],["B","جرة فخارية","جرة فخارية مدفونة تُعبّأ عند الحاجة."],["C","جرة فخارية + سعف","جرة فخارية مع سعف نخيل مقطّع."],["D","جرة فخارية بماء مالح","نختبر هل يسدّ الماء المالح مسام الفخار."]],
+tr_day:"اليوم",tr_add:"أضف يومًا",tr_csv:"نزّل كجدول بيانات (CSV)",tr_clear:"امسح بياناتنا",tr_sample:"تظهر أرقام نموذجية. أضف يومك الأول لتحل نتائجك الحقيقية محلها.",tr_real:"تظهر بيانات تجربتك الحقيقية.",tr_res:"استهلكت الجرة الفخارية مع السعف ماءً أقل بنسبة {p}٪ من الري العادي.",tr_tot:"الماء المستهلك حتى الآن",tr_cleared:"مُسحت بيانات التجربة.",tr_saved:"حُفظ اليوم.",
+hp_h:"مساعدة النبات",hp_p:"صف ما تراه، أو أضف صورة، فيرد الذكاء الاصطناعي بنصيحة بسيطة واحدة بالعربية أو الإنجليزية.",hp_ph:"مثلًا: أوراق شتلة الغاف تصفرّ",hp_sugs:["الأوراق تصفرّ","قشرة بيضاء على التربة","ما العمق المناسب لدفن الجرة؟","هل يمكنني استخدام ماء مالح؟"],hp_photo:"أضف صورة",hp_send:"إرسال",hp_hi:"مرحبًا! أنا مساعد النبات في يحلة. صف لي شكل نبتتك، وسأعطيك نصيحة بسيطة واحدة.",hp_err:"تعذّر الوصول إلى الذكاء الاصطناعي الآن. حاول مرة أخرى بعد قليل.",hp_offline:"يعمل المساعد الذكي على الموقع المباشر. إليك نصيحة عامة:",hp_photo_note:"أُضيفت الصورة. يرجى أيضًا وصف ما تراه، مثل أوراق صفراء أو تربة جافة.",hp_note:"قد يخطئ الذكاء الاصطناعي، فتحقّق من النصائح المهمة مع مختص.",hp_new:"محادثة جديدة",
+ab_h:"عن يحلة",ab_p:"نحمي مياه الظفرة، جذرًا بعد جذر.",ab_team:"الفريق",ab_z:"الصف السابع · قائد التقنية والعرض",ab_a:"الصف السابع · قائد التجربة والأدلة",ab_test:"ما تعلمناه من الاختبار",ab_test_p:"سنملأ هذا الجدول عندما يجرّب مزارعون حقيقيون يحلة.",ab_cols:["دور المختبِر","ما جرّبه","ما قاله","ما غيّرناه"],
+ab_src:"المصادر",src:"جامعة أريزونا وإيكو مينا (توفير الماء بالجرار الفخارية)؛ غلف نيوز (استخدام المياه الجوفية في أبوظبي)؛ إكبا (مخلفات النخيل في الإمارات)؛ ذا ناشونال وأبوظبي للثقافة (الفخار الإماراتي)؛ Open-Meteo (توقّع الطقس والتبخر في ليوا). مستويات الجرار في هذا النموذج بيانات تجريبية.",
+close:"إغلاق",demo:"بيانات تجريبية"
+}};
 
-const pots=[
- {id:1,en:"Palm offshoot 1",ar:"فسيلة نخيل ١",lvl:14,rate:9},
- {id:2,en:"Palm offshoot 2",ar:"فسيلة نخيل ٢",lvl:64,rate:8},
- {id:3,en:"Ghaf seedling",ar:"شتلة غاف",lvl:35,rate:6},
- {id:4,en:"Sidr seedling",ar:"شتلة سدر",lvl:82,rate:7},
- {id:5,en:"Vegetable bed",ar:"حوض خضروات",lvl:27,rate:12},
- {id:6,en:"School garden pot",ar:"جرة حديقة المدرسة",lvl:51,rate:10}];
-const wx=[{t:31,h:38,w:14},{t:33,h:32,w:18},{t:35,h:28,w:22},{t:32,h:36,w:12},{t:30,h:41,w:10}];
-const trial=[{k:"A",v:9.0,c:"#C8643B"},{k:"B",v:3.6,c:"#3A7CA5"},{k:"C",v:2.7,c:"#2F5D50"},{k:"D",v:3.9,c:"#C98A2E"}];
+/* ================= state ================= */
+const KEY="yahla2";
+const DEMO_POTS=()=>[
+ {id:"p1",name:{en:"Palm offshoot 1",ar:"فسيلة نخل ١"},type:"palm",size:8,level:18},
+ {id:"p2",name:{en:"Palm offshoot 2",ar:"فسيلة نخل ٢"},type:"palm",size:12,level:64},
+ {id:"p3",name:{en:"Ghaf seedling",ar:"شتلة غاف"},type:"ghaf",size:8,level:38},
+ {id:"p4",name:{en:"Sidr seedling",ar:"شتلة سدر"},type:"sidr",size:8,level:82},
+ {id:"p5",name:{en:"Vegetable bed",ar:"حوض خضار"},type:"veg",size:12,level:22},
+ {id:"p6",name:{en:"School garden pot",ar:"جرة حديقة المدرسة"},type:"school",size:5,level:51}];
+let S={lang:"en",role:"",big:false,pots:DEMO_POTS(),trial:[],done:{},chat:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const t=k=>T[S.lang][k]??T.en[k];
+const L=o=>o==null?"":typeof o==="string"?o:(o[S.lang]??o.en);
+const f=(s,o)=>String(s).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=(n,d=0)=>Number(n).toLocaleString(S.lang==="ar"?"ar-EG":"en-US",{maximumFractionDigits:d,minimumFractionDigits:0});
+const AI_URL=(typeof window.YAHLA_AI_URL==="string"?window.YAHLA_AI_URL:"").trim().replace(/\/+$/,"");
+let tt;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
+function modal(h){$("dlg").innerHTML=`<button class="x" data-act="close" aria-label="${t("close")}">×</button>`+h;$("layer").classList.add("on")}
+function closeModal(){$("layer").classList.remove("on")}
 
-let lang="en",view="home";
-const t=k=>T[lang][k]??T.en[k]??k;
-const num=(n,d=0)=>Number(n).toLocaleString(lang==="ar"?"ar-EG":"en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
-const nm=o=>lang==="ar"?o.ar:o.en;
+/* ================= icons ================= */
+const I=(p,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ico={home:I('<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>'),pot:I('<path d="M8 4h8v3c3 1.5 5 4.5 5 8 0 4-4 6-9 6s-9-2-9-6c0-3.5 2-6.5 5-8z"/>'),plan:I('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'),drop:I('<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>'),flask:I('<path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/>'),leaf:I('<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l7-7"/>'),info:I('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),user:I('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),truck:I('<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),wa:I('<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/>'),check:I('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16),img:I('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'),send:I('<path d="M4 12l16-8-6 16-3-7z"/>'),down:I('<path d="M12 4v12M6 11l6 6 6-6M5 20h14"/>'),sun:I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),plus:I('<path d="M12 5v14M5 12h14"/>',18)};
 
-function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
- document.getElementById("bEn").classList.toggle("on",l==="en");document.getElementById("bAr").classList.toggle("on",l==="ar");
- document.querySelectorAll("[data-i]").forEach(el=>{const v=t(el.dataset.i);if(typeof v==="string")el.textContent=v});renderAll()}
-function go(v){view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
- document.querySelectorAll("[data-go]").forEach(a=>a.classList.toggle("active",a.dataset.go===v));window.scrollTo({top:0,behavior:"instant"});
- if(v==="home")countUp();if(v==="trial")renderTrial(true);history.replaceState(null,"","#"+v)}
-document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();go(a.dataset.go)}});
-function countUp(){document.querySelectorAll("[data-count]").forEach(el=>{const end=+el.dataset.count;let s=null;const st=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/1200,1);el.textContent=num(Math.round(end*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
+/* ================= model ================= */
+const BASE={palm:11,ghaf:7,sidr:6,veg:14,school:9}; /* % of an 8-litre pot used per day at ET0 = 5 mm */
+let WX=null,HEAT=0;
+const DEMO_WX={live:false,days:[[0,26,4.1],[1,27,4.4],[2,28,4.8],[3,26,4.2],[4,25,3.9]]};
+const wx=()=>WX||DEMO_WX;
+const etFactor=d=>{const day=wx().days[Math.min(d,wx().days.length-1)];return (day[2]/5)*(1+0.05*HEAT)};
+const rate=(p,d=0)=>BASE[p.type]*(8/p.size)*etFactor(d);
+function daysLeft(p){let lv=p.level,d=0;for(;d<30;d++){const r=rate(p,d);if(lv-r<10)return d+(lv-10)/r;lv-=r}return 30}
+function status(p){const dl=daysLeft(p);return p.level<20||dl<1.5?"now":dl<3.5?"soon":"ok"}
+function plan(){const pots=S.pots.map(p=>({...p}));const days=[[],[],[],[],[]];
+  for(let d=0;d<5;d++){for(const p of pots){const r=rate(p,d);if(p.level-r<15||p.level<20){days[d].push(p.id);p.level=100}else p.level-=r}}
+  return days}
+async function loadWx(){try{const u="https://api.open-meteo.com/v1/forecast?latitude=23.13&longitude=53.77&daily=temperature_2m_max,et0_fao_evapotranspiration&timezone=Asia%2FDubai&forecast_days=5";
+  const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();const dd=j.daily;if(!dd||!dd.time)throw 0;
+  WX={live:true,days:dd.time.map((tm,i)=>[i,Math.round(dd.temperature_2m_max[i]),+(dd.et0_fao_evapotranspiration[i]||4).toFixed(1),tm])};route(true)}catch(e){}}
 
-const heat=()=>+(document.getElementById("heat")?.value||0);
-const daysLeft=p=>p.lvl/(p.rate*(1+heat()*0.06));
-function potSVG(l){const y=104-80*l/100;const col=l<30?"#C8643B":l<50?"#C98A2E":"#3A7CA5";const id="c"+Math.random().toString(36).slice(2,8);const P="M42 18h36v10c16 8 26 24 26 42 0 25-20 44-44 44S16 95 16 70c0-18 10-34 26-42z";
- return `<svg width="120" height="130" viewBox="0 0 120 130"><defs><clipPath id="${id}"><path d="${P}"/></clipPath></defs><path d="${P}" fill="#E9C9A8"/><rect clip-path="url(#${id})" x="0" y="${y+10}" width="120" height="130" fill="${col}" opacity=".85"/><path d="${P}" fill="none" stroke="#6B3E26" stroke-width="3"/><rect x="38" y="10" width="44" height="12" rx="5" fill="#2F5D50"/><circle cx="74" cy="16" r="3" fill="#7CE0B0"/></svg>`}
-function status(p){const d=daysLeft(p);return d<2?["now","s-now"]:d<4?["soon","s-soon"]:["ok","s-ok"]}
-function renderPots(){
- document.getElementById("potGrid").innerHTML=pots.map(p=>{const [s,c]=status(p);const d=daysLeft(p);
- return `<div class="card pot lift">${potSVG(p.lvl)}<h3>${nm(p)}</h3><div class="lvl" style="color:${p.lvl<30?"var(--terra)":"var(--water)"}">${num(p.lvl)}%</div><span class="status ${c}">${t(s)}</span><p class="muted" style="font-weight:600">${num(d,1)} ${d<2&&d>=1?t("day"):t("days")}</p><button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="refill(${p.id})"><svg width="16" height="16" style="color:var(--water)"><use href="#i-drop"/></svg>${t("refill")}</button></div>`}).join("");
- const low=[...pots].sort((a,b)=>daysLeft(a)-daysLeft(b))[0];
- document.getElementById("waAr").textContent=`💧 ${low.ar} تحتاج ماء. المستوى ${num(low.lvl)}٪. عبّئها اليوم قبل الظهر.`.replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
- document.getElementById("waEn").textContent=`💧 ${low.en} needs water. Level ${low.lvl}%. Refill today before noon.`;
+/* ================= drawings ================= */
+let PID=0;
+function potSVG(level,size=96){const id="pc"+(++PID),h=Math.max(0,Math.min(100,level)),y=104-h*0.74,col=level<20?"#D9534F":level<35?"#E2A73B":"#46A3C8";
+  return `<svg viewBox="0 0 100 112" width="${size}" height="${size*1.12}" role="img" aria-label="${num(Math.round(level))}%"><defs><clipPath id="${id}"><path d="M30 22h40v6c14 6 22 18 22 34 0 26-20 40-42 40S8 88 8 62c0-16 8-28 22-34z"/></clipPath></defs>
+  <path d="M30 22h40v6c14 6 22 18 22 34 0 26-20 40-42 40S8 88 8 62c0-16 8-28 22-34z" fill="#E7B79A"/>
+  <g clip-path="url(#${id})"><rect x="0" y="${y}" width="100" height="120" fill="${col}" opacity=".9"/><path d="M0 ${y} q12 -4 25 0 t25 0 t25 0 t25 0 v6 H0z" fill="#fff" opacity=".35"/></g>
+  <path d="M30 22h40v6c14 6 22 18 22 34 0 26-20 40-42 40S8 88 8 62c0-16 8-28 22-34z" fill="none" stroke="#C2643A" stroke-width="4"/>
+  <path d="M20 58c6 2 14 3 30 3s24-1 30-3" stroke="#C2643A" stroke-width="2" opacity=".5" fill="none"/>
+  <rect x="27" y="12" width="46" height="12" rx="6" fill="#E9EEF0" stroke="#9AAEB6" stroke-width="2"/><circle cx="64" cy="18" r="3" fill="${level<20?"#D9534F":"#22C55E"}"/></svg>`}
+function sceneSVG(){return `<svg viewBox="0 0 600 460" role="img" aria-label="A clay pot buried beside a young palm, releasing water to its roots">
+ <rect width="600" height="200" fill="#F3E3C8"/><circle cx="500" cy="80" r="46" fill="#F2B84B" opacity=".9"/>
+ <path d="M0 196 Q150 176 300 194 T600 190 V460 H0z" fill="#D9A86C"/><path d="M0 240 Q160 228 300 242 T600 236 V460 H0z" fill="#C9935A"/><path d="M0 330 Q180 318 320 332 T600 326 V460 H0z" fill="#B57F4A"/>
+ <g stroke="#7A4E2A" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"><path d="M420 200 C420 250 400 280 380 320"/><path d="M420 210 C440 260 470 290 500 330"/><path d="M415 230 C390 250 360 260 330 262"/><path d="M425 240 C455 250 480 270 520 272"/><path d="M400 290 C380 300 360 320 350 350"/></g>
+ <g transform="translate(420 196)"><path d="M0 0 C-4 -40 -2 -80 4 -110" stroke="#7A5232" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <g fill="#2F7A4A"><path d="M4 -110 C-40 -130 -80 -110 -100 -80 C-60 -100 -30 -104 4 -104z"/><path d="M4 -110 C40 -134 84 -120 104 -88 C62 -104 34 -106 4 -104z"/><path d="M4 -112 C-10 -150 -40 -170 -70 -172 C-40 -150 -20 -132 0 -108z"/><path d="M4 -112 C24 -150 54 -166 80 -164 C52 -146 30 -130 8 -108z"/></g></g>
+ <ellipse cx="250" cy="200" rx="70" ry="10" fill="#B88A55" opacity=".6"/>
+ <g transform="translate(160 186)"><defs><clipPath id="scp"><path d="M58 22h64v10c26 10 40 32 40 62 0 50-38 76-82 76S-2 144 -2 94c0-30 14-52 40-62z" transform="translate(10 0)"/></clipPath></defs>
+  <path d="M68 22h64v10c26 10 40 32 40 62 0 50-38 76-82 76S8 144 8 94c0-30 14-52 40-62z" fill="#C2643A"/>
+  <g clip-path="url(#scp)"><g class="wl"><rect x="0" y="70" width="200" height="140" fill="#46A3C8" opacity=".92"/><path d="M0 70 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 v8 H0z" fill="#fff" opacity=".35"/></g></g>
+  <path d="M68 22h64v10c26 10 40 32 40 62 0 50-38 76-82 76S8 144 8 94c0-30 14-52 40-62z" fill="none" stroke="#8E4424" stroke-width="5"/>
+  <path d="M30 98c20 5 40 7 60 7s40-2 60-7" stroke="#8E4424" stroke-width="3" fill="none" opacity=".45"/>
+  <rect x="60" y="4" width="80" height="22" rx="11" fill="#E9EEF0" stroke="#7F949C" stroke-width="3"/><circle class="led" cx="122" cy="15" r="5" fill="#22C55E"/>
+  ${[[170,110,60,-10],[170,140,70,10],[168,80,64,-24],[10,110,-60,-6],[16,140,-56,14],[150,160,40,30]].map(([x,y,dx,dy],i)=>`<circle class="drop" cx="${x}" cy="${y}" r="5" fill="#46A3C8" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${i*0.5}s"/>`).join("")}
+ </g>
+ <g fill="#8BA35A" opacity=".9"><path d="M170 196 l6 -12 l6 12z"/><path d="M196 197 l5 -10 l5 10z"/><path d="M318 196 l6 -12 l6 12z"/><path d="M300 198 l4 -8 l4 8z"/></g>
+</svg>`}
+
+/* ================= routing ================= */
+const ROUTES=[["home","n_home",ico.home],["pots","n_pots",ico.pot],["plan","n_plan",ico.plan],["save","n_save",ico.drop],["trial","n_trial",ico.flask],["help","n_help",ico.leaf],["about","n_about",ico.info]];
+const MROUTES=["home","pots","plan","save","help"];
+const cur=()=>{const h=(location.hash||"#home").slice(1);return ROUTES.some(r=>r[0]===h)?h:"home"};
+function shell(){const r=cur();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";document.documentElement.classList.toggle("big",!!S.big);
+  $("nav").innerHTML=ROUTES.map(([k,l])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${t(l)}</a>`).join("");
+  $("mnav").innerHTML=ROUTES.filter(x=>MROUTES.includes(x[0])).map(([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${i}${t(l)}</a>`).join("");
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
+  $("bigBtn").textContent=S.big?"A−":"A+";$("bigBtn").setAttribute("aria-pressed",!!S.big);$("bigBtn").setAttribute("aria-label",t(S.big?"big_off":"big_on"));$("bigF").textContent=t(S.big?"big_off":"big_on");
+  $("skipL").textContent=t("skip");$("ftxt").textContent=t("ftxt");$("fh1").textContent=t("f1");$("fh2").textContent=t("f2");
+  document.querySelectorAll("footer [data-i]").forEach(a=>a.textContent=t(a.dataset.i));
+  $("rolebar").innerHTML=`<b>${t("role_q")}</b><button data-role="g" aria-pressed="${S.role==="g"&&r==="pots"}">${ico.user} ${t("role_g")}</button><button data-role="c" aria-pressed="${S.role==="c"&&r==="plan"}">${ico.truck} ${t("role_c")}</button>`;
+  document.title=(S.lang==="ar"?"يحلة · ":"Yahla · ")+t(ROUTES.find(x=>x[0]===r)[1]);
 }
-function refill(id){const p=pots.find(x=>x.id===id);p.lvl=100;renderPots();renderPlan();toast(t("refilled"))}
-function renderPlan(){
- const h=heat();document.getElementById("heatLab").textContent=(h?"+"+num(h)+"°C":"±0°C");
- document.getElementById("wx").innerHTML=wx.map((w,i)=>`<div class="card"><div class="muted" style="font-weight:700">${T[lang].wd[i]}</div><svg width="38" height="38" style="margin:6px auto"><use href="#i-sun"/></svg><b>${num(w.t+h)}°</b><div class="muted" style="font-size:.8rem;font-weight:600">💧 ${num(w.h)}% · 💨 ${num(w.w)}</div></div>`).join("");
- const due=[...pots].map(p=>({p,d:daysLeft(p)})).sort((a,b)=>a.d-b.d).filter(x=>x.d<2.5);
- document.getElementById("route").innerHTML=due.length?due.map((x,i)=>`<li><span class="n">${num(i+1)}</span><div style="flex:1"><b>${nm(x.p)}</b><div class="muted" style="font-size:.88rem">${num(x.p.lvl)}% · ${t("runs")} ${num(x.d,1)} ${t("dayn")}</div></div><span class="status ${x.d<2?"s-now":"s-soon"}">${t(x.d<2?"now":"soon")}</span></li>`).join(""):`<li class="muted">${t("none")}</li>`;
- const fixed=pots.length*15;const ai=Math.round(pots.reduce((a,p)=>a+30/ (100/(p.rate*(1+h*.06))),0));
- document.getElementById("tripFixed").textContent=num(fixed)+" "+t("trips");document.getElementById("tripAi").textContent=num(ai)+" "+t("trips");
- document.getElementById("tripSave").innerHTML=`<svg width="22" height="22"><use href="#i-check"/></svg> ${num(Math.round((1-ai/fixed)*100))}% ${t("saved")}`;
+function route(keep){const y=scrollY;shell();PID=0;$("view").innerHTML=({home:vHome,pots:vPots,plan:vPlan,save:vSave,trial:vTrial,help:vHelp,about:vAbout}[cur()])();after();if(keep)scrollTo(0,y)}
+addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+
+/* ================= views ================= */
+function vHome(){return `<section class="hero"><div class="wrap hgrid"><div><span class="kick">${ico.drop} ${t("h_kick")}</span><h1>${t("h_h")}</h1><p class="lead">${t("h_p")}</p><div class="row"><a class="btn clay" href="#pots">${t("h_b1")}</a><a class="btn ghost" href="#save" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">${t("h_b2")}</a></div></div>
+  <div class="scene">${sceneSVG()}<div class="alert"><i>${ico.wa}</i><span>${t("h_alert")}</span></div></div></div></section>
+  <section class="sec" style="padding-top:44px"><div class="wrap"><div class="tframe"><div class="p"><small>${t("tf_p")}</small><h3>${t("tf_p_h")}</h3><p>${t("tf_p_p")}</p></div><div class="t"><small>${t("tf_t")}</small><h3>${t("tf_t_h")}</h3><p>${t("tf_t_p")}</p></div><div class="h"><small>${t("tf_h")}</small><h3>${t("tf_h_h")}</h3><p>${t("tf_h_p")}</p></div></div></div></section>
+  <section class="sec white"><div class="wrap"><div class="sh"><h2>${t("how_h")}</h2><p>${t("how_p")}</p></div><div class="steps">${t("how").map((s,i)=>`<div class="step"><i>${num(i+1)}</i><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}</div></div></section>
+  <section class="sec"><div class="wrap"><div class="sh"><h2>${t("st_h")}</h2></div><div class="stats">${t("st").map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span><em>${s[2]}</em></div>`).join("")}</div></div></section>
+  <section class="sec white"><div class="wrap heritage"><div class="card" style="background:#F3E3C8;border:0;display:grid;place-items:center;padding:30px">${potSVG(72,220)}</div><div><span class="eyebrow">${t("her_k")}</span><h2 style="font-size:clamp(26px,3vw,36px);margin:8px 0 12px">${t("her_h")}</h2><p class="mut" style="font-size:17px">${t("her_p")}</p></div></div></section>
+  <section class="sec"><div class="wrap"><div class="sh"><h2>${t("who_h")}</h2></div><div class="who">${t("who").map((w,i)=>`<div style="--c:${["#1D7FA6","#C2643A","#2F7A4A"][i]}"><span class="chip info">${[ico.drop,ico.pot,ico.user][i]}</span><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join("")}</div></div></section>`}
+
+function vPots(){const ps=S.pots,td=plan()[0],need=ps.filter(p=>td.includes(p.id)),avg=ps.length?ps.reduce((a,p)=>a+p.level,0)/ps.length:0,next=ps.length?Math.min(...ps.map(daysLeft)):0;
+  return `<div class="wrap ph"><span class="chip info">${ico.pot} ${t("p_site")} · ${t("demo")}</span><h1 style="margin-top:12px">${t("p_h")}</h1><p>${t("p_p")}</p>
+  <div class="sum"><div><b>${num(ps.length)}</b><span>${t("p_sum")[0]}</span></div><div><b style="color:${need.length?"var(--bad)":"var(--leaf)"}">${num(need.length)}</b><span>${t("p_sum")[1]}</span></div><div><b>${num(Math.round(avg))}%</b><span>${t("p_sum")[2]}</span></div><div><b>${num(next,1)}</b><span>${t("p_sum")[3]}</span></div></div></div>
+  <div class="wrap" style="padding-bottom:60px"><div class="pots">${ps.map(p=>{const st=status(p),dl=daysLeft(p);return `<article class="pot">${potSVG(p.level)}<div><h3>${esc(L(p.name))}</h3><div class="ty">${t("types")[p.type]} · ${num(p.size)} L</div><div class="lv">${num(Math.round(p.level))}%<small>${dl<1?t("p_left1"):f(t("p_left"),{d:num(dl,1)})}</small></div><span class="chip ${st}">${t("s_"+st)}</span><div class="acts"><button class="btn sm ${st==="ok"?"ghost":""}" data-refill="${p.id}">${ico.drop} ${t("refill")}</button><button class="lnk bad" data-rm="${p.id}">${t("remove")}</button></div></div></article>`}).join("")}</div>
+  <div class="grid g2" style="margin-top:28px;align-items:start"><form class="card pad" id="addForm" style="display:grid;gap:14px"><h2 style="font-size:22px">${t("add_h")}</h2>
+   <label class="f">${t("add_name")}<input class="inp" name="name" placeholder="${t("add_name_ph")}" maxlength="30"></label>
+   <div class="grid g2" style="gap:12px"><label class="f">${t("add_type")}<select class="inp" name="type">${Object.entries(t("types")).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></label><label class="f">${t("add_size")}<select class="inp" name="size">${[5,8,12].map(s=>`<option value="${s}" ${s===8?"selected":""}>${num(s)} L</option>`).join("")}</select></label></div>
+   <p id="addErr" class="note" role="alert" style="color:var(--bad)"></p><div class="row" style="justify-content:space-between"><button class="btn">${ico.plus} ${t("add_go")}</button><button type="button" class="lnk" data-act="reset">${t("reset")}</button></div></form>
+  <div class="card pad"><h2 style="font-size:22px">${t("wa_h")}</h2><p class="mut" style="margin:6px 0 14px">${t("wa_p")}</p><div class="wa">${need.length?need.slice(0,3).map(p=>`<div class="bub">💧 ${esc(f(t("wa_msg"),{n:L(p.name),l:num(Math.round(p.level))}))}<small>Yahla · 07:30</small></div>`).join(""):`<div class="bub">✅ ${t("wa_none")}<small>Yahla · 07:30</small></div>`}</div><a class="btn wa sm" style="margin-top:14px" target="_blank" rel="noopener" href="${waLink()}">${ico.wa} ${t("wa_send")}</a></div></div></div>`}
+function waLink(){const td=plan()[0],need=S.pots.filter(p=>td.includes(p.id));const txt=t("wa_list")+"\n"+(need.length?need.map((p,i)=>`${i+1}. ${L(p.name)} (${Math.round(p.level)}%)`).join("\n"):t("wa_none"));return "https://wa.me/?text="+encodeURIComponent(txt)}
+
+function vPlan(){const days=plan(),w=wx(),dk=new Date().toISOString().slice(0,10),dn0=S.done[dk]||[],today=[...new Set([...dn0,...days[0]])].map(id=>S.pots.find(p=>p.id===id)).filter(Boolean).sort((a,b)=>(dn0.includes(a.id)-dn0.includes(b.id))||daysLeft(a)-daysLeft(b));
+  const refills5=days.reduce((a,d)=>a+d.length,0),aiMonth=Math.round(refills5*6),fixedMonth=S.pots.length*15,cut=fixedMonth?Math.max(0,Math.round((1-aiMonth/fixedMonth)*100)):0;
+  const dn=i=>{if(i===0)return t("today");const d=new Date();d.setDate(d.getDate()+i);return d.toLocaleDateString(S.lang==="ar"?"ar-AE":"en-GB",{weekday:"short"})};
+  const doneK=new Date().toISOString().slice(0,10);const done=S.done[doneK]||[];
+  return `<div class="wrap ph"><h1>${t("pl_h")}</h1><p>${t("pl_p")}</p></div><div class="wrap" style="padding:20px 24px 60px;display:grid;gap:22px">
+  <div class="card pad"><div class="row" style="justify-content:space-between;margin-bottom:14px"><b>${ico.sun}</b><span class="chip ${w.live?"ok":"soon"}">${w.live?"● "+t("pl_live"):t("pl_demo")}</span></div>
+   <div class="fc">${w.days.map((d,i)=>`<div><span class="d">${dn(i)}</span><b>${num(d[1]+HEAT)}°</b><span class="et">${num(d[2]*(1+0.05*HEAT),1)} mm ${t("pl_et")}</span></div>`).join("")}</div>
+   <div style="margin-top:18px"><label class="f">${t("pl_heat")} <b id="heatV">+${num(HEAT)}°C</b></label><input class="rng" type="range" id="heat" min="0" max="8" value="${HEAT}"><p class="note">${t("pl_heat_p")}</p></div></div>
+  <div class="grid g2" style="align-items:start"><div class="card pad"><h2 style="font-size:22px;margin-bottom:14px">${t("pl_today")}</h2>${today.length?`<ol class="order">${today.map((p,i)=>`<li class="${done.includes(p.id)?"done":""}"><span class="n">${num(i+1)}</span>${potSVG(p.level,48)}<span><b>${esc(L(p.name))}</b><span class="note" style="display:block">${num(Math.round(p.level))}% · ${daysLeft(p)<1?t("p_left1"):f(t("p_left"),{d:num(daysLeft(p),1)})}</span></span>${done.includes(p.id)?`<span class="chip ok">${ico.check}${t("pl_done")}</span>`:`<button class="btn sm" data-crew="${p.id}">${ico.check} ${t("pl_done")}</button>`}</li>`).join("")}</ol><a class="btn wa sm" style="margin-top:14px" target="_blank" rel="noopener" href="${waLink()}">${ico.wa} ${t("wa_send")}</a>`:`<p class="mut">${t("pl_none")}</p>`}</div>
+  <div class="card pad"><h2 style="font-size:22px;margin-bottom:14px">${t("pl_vs")}</h2><div class="vs"><div class="a"><span>${t("pl_fixed")}</span><b>${num(fixedMonth)}</b></div><span class="mut">vs</span><div class="b"><span>${t("pl_ai")}</span><b>${num(aiMonth)}</b></div></div><p style="text-align:center;font-weight:800;color:var(--leaf);margin-top:12px;font-size:18px">${f(t("pl_cut"),{p:num(cut)})}</p><p class="note" style="margin-top:8px">${t("pl_model")}</p></div></div>
+  <div class="card pad"><h2 style="font-size:22px;margin-bottom:14px">${t("pl_week")}</h2><div class="sched">${days.map((d,i)=>`<div><b>${dn(i)}</b>${d.length?`<ul>${d.map(id=>`<li>${esc(L((S.pots.find(p=>p.id===id)||{}).name))}</li>`).join("")}</ul>`:`<p class="free">${t("pl_free")}</p>`}</div>`).join("")}</div></div></div>`}
+
+let SV={n:100,l:15,s:60};
+function vSave(){return `<div class="wrap ph"><h1>${t("sv_h")}</h1><p>${t("sv_p")}</p></div><div class="wrap calc" style="padding:20px 24px 60px">
+  <div class="card pad" style="display:grid;gap:22px">${[["n",1,500,1,"sv_n",""],["l",2,60,1,"sv_l"," L"],["s",40,90,5,"sv_s","%"]].map(([k,mn,mx,st,lab,u])=>`<label class="f">${t(lab)}<span style="font-size:28px;font-weight:800;color:var(--deep)" id="sv_${k}v">${num(SV[k])}${u}</span><input class="rng" type="range" data-sv="${k}" min="${mn}" max="${mx}" step="${st}" value="${SV[k]}"></label>`).join("")}<p class="note">${t("sv_s_n")}</p></div>
+  <div class="out" id="svOut">${svOut()}</div></div>`}
+function svOut(){const now=SV.n*SV.l*365,saved=now*SV.s/100,withY=now-saved;
+  return `<span>${t("sv_y")}</span><div class="big">${num(Math.round(saved))}</div>
+  <div class="bars"><div class="br"><span>${t("sv_now")}</span><div class="tr"><i style="width:100%;background:#F2A07B"></i></div><b>${num(Math.round(now/1000))}k L</b></div><div class="br"><span>${t("sv_with")}</span><div class="tr"><i style="width:${100-SV.s}%;background:#9FE0F5"></i></div><b>${num(Math.round(withY/1000))}k L</b></div></div>
+  <div class="eq"><div><b>${num(Math.round(saved/1.5))}</b><span>${t("sv_eq1")}</span></div><div><b>${num(saved/2500000,2)}</b><span>${t("sv_eq2")}</span></div><div><b>${num(Math.round(saved/SV.n))}</b><span>${t("sv_eq3")}</span></div><div><b>${num(Math.round(saved/(550*5)))}</b><span>${t("sv_eq4")}</span></div></div><p class="note">${t("sv_hh")}</p>`}
+
+const SAMPLE_TRIAL=[[1,1,.4,.3,.45],[2,1,.4,.3,.42],[3,1,.38,.3,.44],[4,1,.42,.31,.45],[5,1,.4,.29,.43],[6,1,.41,.3,.44],[7,1,.39,.3,.43],[8,1,.4,.3,.42],[9,1,.4,.3,.42]];
+function vTrial(){const real=S.trial.length>0,rows=real?S.trial:SAMPLE_TRIAL,tot=[1,2,3,4].map(i=>rows.reduce((a,r)=>a+(+r[i]||0),0)),mx=Math.max(...tot,0.01),pct=tot[0]?Math.round((1-tot[2]/tot[0])*100):0;
+  const cols=["#D9534F","#1D7FA6","#2F7A4A","#C2643A"];
+  return `<div class="wrap ph"><h1>${t("tr_h")}</h1><p>${t("tr_p")}</p></div><div class="wrap" style="padding:20px 24px 60px;display:grid;gap:22px">
+  <div class="grid g4">${t("tr_pots").map((p,i)=>`<div class="card pad" style="padding:18px"><span class="tag" style="background:${cols[i]}">${p[0]}</span><b>${p[1]}</b><p class="note" style="margin-top:6px">${p[2]}</p></div>`).join("")}</div>
+  <div class="card pad"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:22px">${t("tr_tot")}</h2><span class="chip ${real?"ok":"soon"}">${real?t("tr_real"):t("tr_sample")}</span></div>
+   <div class="tchart">${t("tr_pots").map((p,i)=>`<div class="br"><span><span class="tag" style="background:${cols[i]}">${p[0]}</span>${p[1]}</span><div class="tr"><i style="width:${tot[i]/mx*100}%;background:${cols[i]}"></i></div><b>${num(tot[i],1)} L</b></div>`).join("")}</div>
+   <p style="margin-top:16px;font-weight:800;color:var(--leaf);font-size:18px">${f(t("tr_res"),{p:num(pct)})}</p></div>
+  <div class="card pad" style="overflow-x:auto"><table class="tl"><thead><tr><th>${t("tr_day")}</th>${t("tr_pots").map((p,i)=>`<th><span class="tag" style="background:${cols[i]}">${p[0]}</span>L</th>`).join("")}</tr></thead><tbody>${(real?S.trial:[]).map((r,ri)=>`<tr><td><b>${num(r[0])}</b></td>${[1,2,3,4].map(i=>`<td><input type="number" step="0.05" min="0" data-tr="${ri}|${i}" value="${r[i]}"></td>`).join("")}</tr>`).join("")}
+   <tr><td><b>${num((real?S.trial.length:0)+1)}</b></td>${[1,2,3,4].map(i=>`<td><input type="number" step="0.05" min="0" id="nt${i}" placeholder="0.0"></td>`).join("")}</tr></tbody></table>
+   <div class="row" style="margin-top:14px"><button class="btn sm" data-act="trAdd">${ico.plus} ${t("tr_add")}</button><button class="btn ghost sm" data-act="trCsv">${ico.down} ${t("tr_csv")}</button>${real?`<button class="lnk bad" data-act="trClear">${t("tr_clear")}</button>`:""}</div></div></div>`}
+
+function vHelp(){return `<div class="wrap ph"><h1>${t("hp_h")}</h1><p>${t("hp_p")}</p></div><div class="wrap" style="padding:10px 24px 60px;max-width:860px">
+  <div class="sugs">${t("hp_sugs").map(s=>`<button data-sug="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+  <div class="chat"><div class="msgs" id="msgs"><div class="m">${t("hp_hi")}</div>${S.chat.map(m=>`<div class="m ${m.r==="u"?"me":m.r==="s"?"sys":""}">${m.img?`<img src="${m.img}" alt="">`:""}${esc(m.t)}</div>`).join("")}${BUSY?`<div class="m"><span class="typing"><i></i><i></i><i></i></span></div>`:""}</div>
+  <form class="cf" id="cform"><label class="btn ghost sm" style="cursor:pointer" title="${t("hp_photo")}">${ico.img}<input type="file" accept="image/*" id="cimg" hidden></label><input class="inp" id="cin" placeholder="${t("hp_ph")}" autocomplete="off" dir="auto"><button class="btn sm" aria-label="${t("hp_send")}">${ico.send}</button></form></div>
+  <div class="row" style="justify-content:space-between;margin-top:10px"><p class="note">${t("hp_note")}</p>${S.chat.length?`<button class="lnk" data-act="chatNew">${t("hp_new")}</button>`:""}</div></div>`}
+
+function vAbout(){return `<div class="wrap ph"><h1>${t("ab_h")}</h1><p>${t("ab_p")}</p></div><div class="wrap" style="padding:20px 24px 60px;display:grid;gap:22px">
+  <div class="tframe"><div class="p"><small>${t("tf_p")}</small><h3>${t("tf_p_h")}</h3><p>${t("tf_p_p")}</p></div><div class="t"><small>${t("tf_t")}</small><h3>${t("tf_t_h")}</h3><p>${t("tf_t_p")}</p></div><div class="h"><small>${t("tf_h")}</small><h3>${t("tf_h_h")}</h3><p>${t("tf_h_p")}</p></div></div>
+  <div class="card pad" style="overflow-x:auto"><h2 style="font-size:22px">${t("ab_test")}</h2><p class="mut" style="margin:6px 0 12px">${t("ab_test_p")}</p><table class="tl"><thead><tr>${t("ab_cols").map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${[1,2].map(()=>`<tr>${t("ab_cols").map(()=>"<td>&nbsp;</td>").join("")}</tr>`).join("")}</tbody></table></div>
+  <div><h2 style="font-size:22px;margin-bottom:12px">${t("ab_team")}</h2><div class="grid g2">${[["Z","Zayn","ab_z","var(--deep)"],["A","Arush","ab_a","var(--clay)"]].map(([i,n,r,c])=>`<div class="card pad row"><span style="width:52px;height:52px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px">${i}</span><div><b>${n}</b><div class="mut">${t(r)}</div></div></div>`).join("")}</div></div>
+  <div class="card pad"><h2 style="font-size:18px">${t("ab_src")}</h2><p class="note" style="margin-top:6px">${t("src")}</p></div></div>`}
+
+function after(){const m=$("msgs");if(m)m.scrollTop=m.scrollHeight}
+
+/* ================= plant help AI ================= */
+let BUSY=false,PIMG="";
+const TIPS={en:"Check the pot first: if it is empty, refill it, then cover the soil with chopped palm fronds. Yellow leaves with wet soil can mean too much water, so wait until the top few centimetres feel dry before refilling.",ar:"افحص الجرة أولًا: إذا كانت فارغة فعبّئها، ثم غطِّ التربة بسعف نخيل مقطّع. الأوراق الصفراء مع تربة رطبة قد تعني ماءً زائدًا، فانتظر حتى تجف السنتيمترات العليا قبل التعبئة."};
+async function ask(text){text=(text||"").trim();if(!text&&!PIMG)return;const img=PIMG;PIMG="";
+  S.chat.push({r:"u",t:text||"📷",img:img?img:undefined});if(img&&!text){S.chat.push({r:"s",t:t("hp_photo_note")});save();route(true);return}
+  BUSY=true;save();route(true);
+  const sys=`You are Yahla's plant helper, for growers in Al Dhafra and Liwa (UAE): hot, dry, sandy and sometimes salty soil. Yahla is a buried unglazed clay pot (olla) beside a young plant, refilled when its sensor says it is low, with chopped palm-frond mulch on the soil. Answer in ${S.lang==="ar"?"Arabic":"English"}, in 2 to 4 short sentences, with one practical tip a farm worker can do today. If the visitor mentions a photo, say you cannot see photos yet and ask them to describe it. Never invent numbers you are unsure of; if something sounds serious (disease spreading, a dying tree), suggest asking a local agricultural expert.`;
+  const msgs=[{role:"system",content:sys},...S.chat.filter(m=>m.r!=="s").slice(-8).map(m=>({role:m.r==="u"?"user":"assistant",content:m.t}))];
+  let ans="";
+  if(AI_URL){try{const r=await fetch(AI_URL+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:msgs,max_tokens:260,smart:S.lang==="ar"})});const j=await r.json();ans=(j.text||"").trim();if(!ans)throw 0}catch(e){ans=t("hp_err")}}
+  else ans=t("hp_offline")+"\n"+TIPS[S.lang];
+  BUSY=false;S.chat.push({r:"a",t:ans});save();if(cur()==="help")route(true);
 }
-function usePhoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById("photo").innerHTML=`<img src="${r.result}" alt="">`;runCheck(true)};r.readAsDataURL(f)}
-async function runCheck(own){
- if(!own)document.getElementById("photo").innerHTML=`<svg width="140" height="150"><use href="#i-palm"/></svg>`;
- const o=document.getElementById("chkOut");o.innerHTML=`<span class="ai-tag">✦ ${t("analysing")}</span>${'<div class="shimmer"></div>'.repeat(7)}`;
- await new Promise(r=>setTimeout(r,1800));
- o.innerHTML=`<span class="ai-tag">✦ AI</span><div class="prod-hero"><div class="prod-thumb" style="background:var(--gold-l)"><svg width="56" height="56" style="color:var(--gold)"><use href="#i-drop"/></svg></div><div><h2 style="font-size:1.5rem">${t("res_h")}</h2><span class="status s-soon">${t("conf")}: ${num(87)}%</span></div></div><p style="margin:10px 0 18px">${t("res_p")}</p><div class="card" style="background:var(--mint);box-shadow:none"><b style="color:var(--palm)">💡 ${t("tip")}</b><p style="color:var(--ink);margin-top:6px">${t("tip_p")}</p></div><div class="wa" style="margin-top:18px"><b style="color:#1d6b3a">Yahla 🌴</b><div class="bub ar">عطش خفيف. عبّئ اليحلة اليوم وأضف طبقة من سعف النخيل.</div></div>`;
+
+/* ================= events ================= */
+document.addEventListener("click",async e=>{
+  const el=e.target.closest("[data-lang],[data-role],[data-refill],[data-rm],[data-act],[data-crew],[data-sug],#bigBtn,#bigF,#skipL");if(!el)return;const d=el.dataset;
+  if(el.id==="skipL"){e.preventDefault();$("view").focus();return}
+  if(el.id==="bigBtn"||el.id==="bigF"){S.big=!S.big;save();shell();return}
+  if(d.lang){S.lang=d.lang;save();route(true);return}
+  if(d.role){S.role=d.role;save();const to=d.role==="g"?"#pots":"#plan";if(location.hash===to)route();else location.hash=to;toast(t(d.role==="g"?"role_g_t":"role_c_t"));return}
+  if(d.refill){const p=S.pots.find(x=>x.id===d.refill);if(p){p.level=100;save();route(true);toast(f(t("refilled"),{n:L(p.name)}))}return}
+  if(d.crew){const k=new Date().toISOString().slice(0,10);S.done[k]=[...(S.done[k]||[]),d.crew];const p=S.pots.find(x=>x.id===d.crew);if(p)p.level=100;save();route(true);toast(f(t("refilled"),{n:L(p.name)}));return}
+  if(d.rm){const p=S.pots.find(x=>x.id===d.rm);if(!p)return;modal(`${potSVG(p.level,80)}<h2 style="font-size:22px">${t("rm_h")}</h2><p class="mut">${esc(f(t("rm_p"),{n:L(p.name)}))}</p><div class="row" style="justify-content:center"><button class="btn" style="background:var(--bad)" data-act="rmgo" data-id="${p.id}">${t("rm_go")}</button><button class="btn ghost" data-act="close">${t("rm_no")}</button></div>`);$("dlg").querySelector("svg").style.margin="0 auto";return}
+  if(d.sug){ask(d.sug);return}
+  const a=d.act;if(!a)return;
+  if(a==="close"){closeModal();return}
+  if(a==="rmgo"){S.pots=S.pots.filter(x=>x.id!==d.id);save();closeModal();route(true);toast(t("rm_done"));return}
+  if(a==="reset"){S.pots=DEMO_POTS();S.done={};save();route(true);toast(t("reset_done"));return}
+  if(a==="trAdd"){const v=[1,2,3,4].map(i=>parseFloat(($("nt"+i)||{}).value));if(v.some(x=>isNaN(x)))return toast(S.lang==="ar"?"يرجى إدخال الأرقام الأربعة.":"Please enter all four numbers.");S.trial.push([S.trial.length+1,...v]);save();route(true);toast(t("tr_saved"));return}
+  if(a==="trClear"){S.trial=[];save();route(true);toast(t("tr_cleared"));return}
+  if(a==="trCsv"){const rows=S.trial.length?S.trial:SAMPLE_TRIAL;const csv="Day,A Normal watering (L),B Clay pot (L),C Clay pot + palm mulch (L),D Clay pot salty water (L)\n"+rows.map(r=>r.join(",")).join("\n");const u=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const l=document.createElement("a");l.href=u;l.download="Yahla-trial.csv";document.body.appendChild(l);l.click();l.remove();return}
+  if(a==="chatNew"){S.chat=[];save();route(true);return}
+});
+document.addEventListener("submit",e=>{
+  if(e.target.id==="addForm"){e.preventDefault();const u=Object.fromEntries(new FormData(e.target));if(!String(u.name||"").trim()){$("addErr").textContent=t("add_req");return}
+    const n=u.name.trim();S.pots.push({id:"p"+Date.now().toString(36),name:{en:n,ar:n},type:u.type,size:+u.size,level:100});save();route(true);toast(t("added"));return}
+  if(e.target.id==="cform"){e.preventDefault();const v=$("cin").value;$("cin").value="";ask(v)}
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="heat"){HEAT=+e.target.value;route(true);const h=$("heat");if(h)h.focus();return}
+  if(e.target.dataset.sv){const k=e.target.dataset.sv;SV[k]=+e.target.value;$("sv_"+k+"v").textContent=num(SV[k])+(k==="l"?" L":k==="s"?"%":"");$("svOut").innerHTML=svOut();return}
+});
+document.addEventListener("change",e=>{
+  if(e.target.dataset&&e.target.dataset.tr){const[ri,i]=e.target.dataset.tr.split("|").map(Number);const v=parseFloat(e.target.value);if(!isNaN(v)){S.trial[ri][i]=v;save();route(true)}return}
+  if(e.target.id==="cimg"&&e.target.files[0]){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,480/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);PIMG=c.toDataURL("image/jpeg",.8);ask($("cin")?$("cin").value:"")};im.src=fr.result};fr.readAsDataURL(e.target.files[0])}
+});
+$("layer").addEventListener("click",e=>{if(e.target.id==="layer")closeModal()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+route();loadWx();
 }
-function renderTrial(anim){
- const max=Math.max(...trial.map(x=>x.v));
- document.getElementById("hbars").innerHTML=trial.map(x=>`<div class="r"><b style="font-size:.9rem">${t("t"+x.k)}</b><div class="tr"><div class="fl" style="background:${x.c}" data-w="${x.v/max*100}"></div></div><b>${num(x.v,1)} L</b></div>`).join("");
- setTimeout(()=>document.querySelectorAll(".fl").forEach(b=>b.style.width=b.dataset.w+"%"),anim?80:0);
- document.getElementById("trSave").innerHTML=`<svg width="22" height="22"><use href="#i-check"/></svg> ${t("trs")} ${num(Math.round((1-trial[2].v/trial[0].v)*100))}% ${t("less")}`;
- document.getElementById("trCards").innerHTML=trial.map(x=>`<div class="card"><div class="step-n" style="background:${x.c};color:#fff">${x.k}</div><h3>${t("t"+x.k).split("· ")[1]}</h3><p>${t("d"+x.k)}</p></div>`).join("");
-}
-let tt;function toast(m){const el=document.getElementById("toast");document.getElementById("toastMsg").textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2400)}
-function renderAll(){renderPots();renderPlan();renderTrial(false);document.querySelectorAll("[data-count]").forEach(el=>el.textContent=num(+el.dataset.count))}
-setLang("en");go((location.hash||"#home").slice(1)||"home");
 </script>
-</body></html>
+</body>
+</html>
