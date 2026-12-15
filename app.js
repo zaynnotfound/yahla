@@ -658,8 +658,7 @@ function condCompare(){const tr=D().trial,res={};for(const c of CONDS){const r=t
 function vLanding(){const d=D(),cc=condCompare(),meas=d.measures.length+d.trial.length;
  return `<div class="wrap land">
  <section class="lhero"><div class="lcopy"><span class="lbrand">YAHLA <span>|</span> يحلة</span><h1>${t("h_h")}</h1><p>${t("ln_intro")}</p>
-  <div class="row"><a class="btn gold big" href="#learn">${t("ln_b1")}</a><a class="btn glass big" href="#impact">${t("ln_b2")}</a></div>
-  <button class="lnk lplay" data-act="tour">${ic.play} ${t("tour_b")}</button></div><div class="h4art">${heroSVG()}</div></section>
+  <div class="lbtns"><button class="btn demo60" data-act="tour"><span class="pl">${ic.play}</span><span><b>${t("tour_b")}</b><small>${t("ln_tour_s")}</small></span></button><div class="row"><a class="btn gold big" href="#learn">${t("ln_b1")}</a><a class="btn glass big" href="#impact">${t("ln_b2")}</a></div></div></div><div class="h4art">${heroSVG()}</div></section>
  <section class="lsteps"><ol class="steps3">${[["ls1",stepArt(1),"clay"],["ls2",stepArt(2),"gold"],["ls3",stepArt(3),"aqua"]].map(([k,a,c],i)=>`<li class="st3 ${c}"><div class="st3a">${a}<span class="st3n">${num(i+1)}</span></div><h3>${t(k)}</h3><p>${t(k+"_p")}</p></li>`).join("")}</ol></section>
  <section class="lprev"><div class="whd"><h2>${t("ln_prev")}</h2>${evChip()}</div>
   <div class="lgrid">${[[ic.drop,"aqua",num(meas),t("ln_p1")],[ic.tree,"leaf",num(d.pots.length),t("ln_p2")],[ic.flask,"gold",cc.ok?f(t("ln_p3v"),{p:num(cc.pct("C"))}):f(t("ln_p3d"),{n:num(cc.days)}),t("ln_p3")],[ic.hand,"clay",num(d.farms.length+S.potters.length),t("ln_p4")]].map(([i,c,b,l])=>`<div class="lp"><span class="k2c ${c}">${i}</span><b>${b}</b><span>${l}</span></div>`).join("")}</div>
