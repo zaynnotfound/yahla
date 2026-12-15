@@ -345,3 +345,4 @@ Object.assign(window.YT.en,{n_refill:"Water Guardian"});Object.assign(window.YT.
 Object.assign(window.YT.en,{cm_join:"Join as a potter",cm_potter:"Potter",tip_impact:"\"Verified\" numbers are the strongest evidence. Add one by measuring a normal row and a Yahla row for the same days."});
 Object.assign(window.YT.ar,{cm_join:"انضم كخزّاف",cm_potter:"خزّاف",tip_impact:"الأرقام \"الموثّقة\" أقوى دليل. أضف واحدًا بقياس صف عادي وصف بيحلة في الأيام نفسها."});
 Object.assign(window.YT.en,{ln_tour_s:"A guided tour of Yahla, no sign-up"});Object.assign(window.YT.ar,{ln_tour_s:"جولة موجّهة في يحلة، دون تسجيل"});
+Object.assign(window.YT.en,{set_h:"Settings"});Object.assign(window.YT.ar,{set_h:"الإعدادات"});

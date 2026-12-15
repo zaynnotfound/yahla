@@ -636,3 +636,27 @@ html[dir=rtl] .side nav a[aria-current=page]{background:linear-gradient(270deg,#
 .map svg{box-shadow:inset 0 0 0 1px rgba(0,0,0,.03),var(--sh1)}
 @media (prefers-reduced-motion:reduce){.demo60 .pl{animation:none}.st3:hover,.kcard:hover,.lp:hover{transform:none}}
 .lhero .h4art{display:flex;align-items:center;background:linear-gradient(180deg,#FFD9A8 0%,#FFE7C8 49.9%,#8A4E2A 50%,#6B3B21 100%)}
+
+/* ===== v11: iPad and phone ===== */
+html{overflow-x:clip}
+.dset{display:none}
+@media(max-width:960px){#demoL{display:none}.demo{padding:0 8px}.roleseg span{display:none}.roleseg button{padding:0 10px}}
+@media(max-width:760px){
+ .top .tools #roleSeg,.top .tools #demoBtn,.top .tools #bigBtn{display:none!important}
+ .tools{gap:8px}
+ .dset{display:grid;gap:10px;padding:4px 0 16px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+ .dset small{font-size:12px;font-weight:700;color:var(--mut)}
+ .roleseg2{display:grid;grid-template-columns:1fr 1fr;background:var(--sand);border-radius:12px;padding:3px}
+ .roleseg2 button{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:9px;font-weight:700;color:var(--mut)}
+ .roleseg2 button svg{width:18px;height:18px}.roleseg2 button[aria-pressed=true]{background:var(--palm);color:#fff}
+ .dsw{display:flex;align-items:center;gap:12px;height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;text-align:start}
+ .dsw .sw{width:38px;height:22px;border-radius:999px;background:#D9CDB8;position:relative;flex:none}
+ .dsw .sw i{position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+ .dsw[aria-pressed=true]{border-color:var(--palm)}.dsw[aria-pressed=true] .sw{background:var(--palm)}.dsw[aria-pressed=true] .sw i{inset-inline-start:19px}
+ .askfab{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%}.askfab span{display:none}
+ .dhd .row{width:100%}.dhd .row .btn{flex:1 1 auto;justify-content:center;min-height:44px;font-size:14.5px}
+ .lcopy{padding:28px 20px}.lcopy p{font-size:17px}.demo60{width:100%}.lhero .row .btn{flex:1 1 100%;justify-content:center}
+ .kgrid{gap:10px}.wcard{padding:14px}
+ .ph h1{font-size:30px}
+}
+@media(min-width:761px) and (max-width:1099px){.wrap{padding-inline:20px}.lcopy{padding:36px 30px}}

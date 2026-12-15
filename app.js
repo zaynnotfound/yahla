@@ -152,6 +152,7 @@ const cur=()=>{const h=(location.hash||"#home").slice(1).split("?")[0];return RO
 function shell(){const r=cur(),ar=S.lang==="ar";document.documentElement.lang=S.lang;document.documentElement.dir=ar?"rtl":"ltr";document.documentElement.classList.toggle("big",!!S.big);
   $("nav").innerHTML=ROUTES.filter(x=>NAVMAIN.includes(x[0])).map(([k,l])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${t(l)}</a>`).join("");
   $("dnav").innerHTML=ROUTES.filter(x=>x[3]==="main"||["start","ready","about"].includes(x[0])).map(([k,l,i])=>`<a href="#${k}" ${r===k||(k==="farm"&&FARM_TABS.includes(r))?'aria-current="page"':""}>${i}${t(l)}</a>`).join("");
+  $("dset").innerHTML=`<small>${t("set_h")}</small><div class="seg roleseg2">${["farmer","potter"].map(k=>`<button data-role="${k}" aria-pressed="${S.role===k}">${k==="farmer"?ic.tree:ic.pot}<span>${t(k==="farmer"?"role_f":"role_p")}</span></button>`).join("")}</div><button class="dsw" data-act="demoToggle" aria-pressed="${!!S.demo}"><span class="sw" aria-hidden="true"><i></i></span>${t("demo_mode")}</button><button class="dsw" data-act="bigToggle" aria-pressed="${!!S.big}"><span class="sw" aria-hidden="true"><i></i></span>${t("big_on")}</button>`;
   $("snav").innerHTML=ROUTES.filter(x=>x[3]==="main").map(([k,l,i])=>`<a href="#${k}" ${r===k||(k==="farm"&&FARM_TABS.includes(r))?'aria-current="page"':""}>${i}<span>${t(l)}</span></a>`).join("");$("sfoot").innerHTML=`<button class="btn sm gold" data-act="tour">${ic.play} ${t("tour_b")}</button><a href="#start" class="sabout">${ic.calc} ${t("n_start")}</a><a href="#ready" class="sabout">${ic.badge} ${t("n_ready")}</a><a href="#about" class="sabout">${ic.info} ${t("n_about")}</a><b>${t("side_k")}</b><span>${t("side_p")}</span>`;
   $("mnav").innerHTML=ROUTES.filter(x=>MNAV.includes(x[0])).map(([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${i}<span>${t(l)}</span></a>`).join("")+`<button data-act="drawer">${I('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span>${t("more")}</span></button>`;
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
@@ -742,8 +743,8 @@ document.addEventListener("click",e=>{
   if(d.deltrial){const x=D();x.trial=x.trial.filter(r=>r.id!==d.deltrial);save();route(true);toast(t("removed"));return}
   if(d.delart){const x=D();x.artisans=x.artisans.filter(r=>r.id!==d.delart);save();route(true);toast(t("removed"));return}
   const a=d.act;if(!a)return;const X=D();
-  ({close:closeModal,drawer:()=>{$("drawer").hidden=true;$("menuBtn").setAttribute("aria-expanded","false")},
-   demoOn:()=>{S.demo=true;save();route(true);toast(t("demo_on_t"))},demoOff:()=>{S.demo=false;save();route(true);toast(t("demo_off_t"))},
+  ({close:closeModal,drawer:()=>{const d=$("drawer"),o=d.hidden;d.hidden=!o;$("menuBtn").setAttribute("aria-expanded",String(o));if(o)setTimeout(()=>$("dset").querySelector("button")?.focus(),30)},
+   demoToggle:()=>{S.demo=!S.demo;save();route(true);toast(t(S.demo?"demo_on_t":"demo_off_t"))},bigToggle:()=>{S.big=!S.big;save();shell()},demoOn:()=>{S.demo=true;save();route(true);toast(t("demo_on_t"))},demoOff:()=>{S.demo=false;save();route(true);toast(t("demo_off_t"))},
    demoReset:()=>{S.demoData=makeDemo();S.demoData.orders=demoOrders();S.potters=makePotters();save();route(true);toast(t("demo_reset_t"))},
    tour:tourStart,tourEnd:()=>tourEnd(false),tourNext:()=>{if(TOUR.i<TOUR.steps.length-1){TOUR.i++;tourGo()}else tourEnd(true)},tourPrev:()=>{if(TOUR.i){TOUR.i--;tourGo()}},
    addFarm:farmForm,addPot:()=>X.farms.length?potForm():farmForm(),addMeas:measForm,addArt:artForm,
