@@ -660,3 +660,53 @@ html{overflow-x:clip}
  .ph h1{font-size:30px}
 }
 @media(min-width:761px) and (max-width:1099px){.wrap{padding-inline:20px}.lcopy{padding:36px 30px}}
+/* v12: credibility */
+.aimg{margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--sh2);background:#e9dcc6}
+.aimg img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.aimg figcaption{position:absolute;inset-inline-start:10px;bottom:10px;background:rgba(8,30,36,.72);color:#fff;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.lhero .h4art.lphoto{background:none;padding:0;display:block}
+.lhero .h4art.lphoto .aimg{height:100%;min-height:280px;border-radius:22px}
+.lhero .h4art.lphoto .aimg img{aspect-ratio:auto;height:100%;min-height:280px}
+.h4art.ldiag{border-radius:18px;overflow:hidden;background:linear-gradient(#cfe9ef,#f3e3c8 55%,#ddb27a)}
+.h4art.ldiag svg{display:block;width:100%;height:auto}
+.simban{display:flex;gap:9px;align-items:flex-start;background:#FFF4DB;border:1px solid #F2B33D;color:#5a3d00;border-radius:12px;padding:10px 13px;font-size:14px;font-weight:600;line-height:1.45;margin:10px 0}
+.simban svg{flex:none;width:18px;height:18px;margin-top:1px}
+.simban.sm{font-size:12.5px;padding:7px 10px;margin:6px 0}
+.who{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:center;background:var(--card,#fff);border-radius:22px;padding:22px;box-shadow:var(--sh1)}
+.who h2{font-size:24px;margin-bottom:6px}
+.wlist{list-style:none;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px}
+.wlist li{display:flex;align-items:center;gap:6px;background:#E6F4EC;color:#1d5e3a;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px}
+.wlist svg{width:16px;height:16px}
+.notfor{display:flex;gap:9px;background:#FDECE4;border:1px solid #E07B45;color:#6b2a0c;border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.5}
+.notfor svg{flex:none;width:18px;height:18px;margin-top:2px}
+.who-i{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp2{background:var(--card,#fff);border-radius:22px;padding:22px;box-shadow:var(--sh1);display:grid;gap:14px}
+.cmp2 h2{font-size:24px;margin-bottom:6px}
+.cmp2i{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp2i .aimg img{aspect-ratio:16/8}
+.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmpt{min-width:640px;font-size:14px}
+.cmpt th,.cmpt td{vertical-align:top;padding:10px 12px;text-align:start;line-height:1.45}
+.cmpt tbody th{width:17%;color:var(--ink2,#355)}
+.cmpt .hl{background:#FFF7EA}
+.cmpt thead .hl{color:#a2491b}
+.claims{display:grid;gap:18px}
+.cs{background:var(--card,#fff);border-radius:20px;padding:20px 22px;box-shadow:var(--sh1)}
+.cs h2{display:flex;align-items:center;gap:10px;font-size:21px;margin-bottom:12px}
+.csn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-size:15px;flex:none}
+.csn.g{background:#2E8B57}.csn.a{background:#E07B45}.csn.b{background:#12A39E}.csn.p{background:#C9921C}.csn.r{background:#0E4B5A}
+.cs ul,.cs ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.clm{border:1px solid #e7e1d6;border-radius:14px;padding:13px 15px}
+.clm>p{font-weight:600;margin-bottom:8px;line-height:1.45}
+.clm dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;margin:0;font-size:13px}
+.clm dl div:first-child{grid-column:span 2}
+.clm dt{color:#6b7a7f;font-weight:600;font-size:11.5px}
+.clm dd{margin:0;line-height:1.4;overflow-wrap:anywhere}
+.cbox{background:#F3F1EC;border-radius:12px;padding:13px 15px;line-height:1.5}
+.cbox.ok{background:#E6F4EC}
+.hyp li,.lim li{border-inline-start:4px solid #C9921C;background:#FFF9EC;border-radius:8px;padding:10px 13px;line-height:1.45}
+.lim li{border-color:#0E4B5A;background:#EEF4F5}
+.hyp b{margin-inline-end:6px;color:#8a6111}
+@media(max-width:900px){.who{grid-template-columns:1fr}.clm dl{grid-template-columns:1fr 1fr}.clm dl div:first-child{grid-column:span 2}}
+@media(max-width:520px){.who-i,.cmp2i{grid-template-columns:1fr}.who,.cmp2,.cs{padding:16px}.clm dl{grid-template-columns:1fr}.clm dl div:first-child{grid-column:auto}}
+.clm dl div:last-child{grid-column:1/-1}

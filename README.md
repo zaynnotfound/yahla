@@ -1,11 +1,30 @@
 # Yahla · يحلة
 
-**Every drop to the root.** Yahla brings back the Emirati clay water jar as a smart watering system for young palms and trees in Al Dhafra. An unglazed clay pot, made by local potters, is buried beside the plant and releases water slowly underground. Chopped palm-frond mulch cuts evaporation, and a forecast-based plan tells growers which pots to refill, and when.
+**Every drop to the root.** Yahla brings back the Emirati clay water jar as a simple watering system for young trees, new plantings, nurseries, school gardens and community gardens. An unglazed clay pot is buried beside the plant and releases water slowly underground. Chopped palm-frond mulch cuts evaporation, and a forecast-based plan tells growers which pots to refill, and when.
 
 **Tatweer Hackathon Edition 2 · Track 1: Environment ("Protecting Al Dhafra's water and nature")**
 Team: Zayn and Arush (Year 7)
 
 **Try it:** https://zaynnotfound.github.io/yahla/
+
+## Who Yahla is for (and who it is not for)
+
+Yahla is for **young trees, new plantings, nurseries, school gardens and community gardens**, which are often watered by hand or hose. **It is not designed for mature date palms.** A mature palm needs far more water than one clay pot holds, and large farms are better served by well-managed drip irrigation.
+
+**Yahla has not been field-tested in Liwa.** No farms, schools, nurseries or potters are partners. Places named in the app are possible future opportunities that still need to be checked.
+
+## Clay pot, drip or hand watering? (a fair comparison)
+
+| | Hand or hose | Drip irrigation | Buried clay pot |
+|---|---|---|---|
+| How water reaches the roots | On the surface, by hand | Pipes and emitters near the roots, usually on a timer | Seeps underground through the clay as the soil dries |
+| Installation | A hose or watering can | Pipes, emitters, a filter and water pressure; needs planning | Dig a hole and bury one pot per plant; no pipes or power |
+| Maintenance | Daily time and effort | Check for clogged emitters and leaks; clean the filter | Refill every few days; check for cracks and salt crust |
+| Best suited for | Very small or temporary plots | Farms, orchards, mature palms, large areas | Young trees and small plantings, especially without drip |
+| Water efficiency | Much can be lost to evaporation and drainage in hot sand | Highly efficient when designed and run well | Studies outside the UAE report large savings vs conventional watering, similar to well-run drip |
+| Salty water | Salt can build up at the surface | Works with care; emitters can clog | **Unknown for Liwa.** Salt may clog the clay. This is a hypothesis we are testing, not a benefit. |
+
+Drip is a proven method. Yahla is not a replacement for drip on farms.
 
 ## What we protect, what threatens it, and how Yahla helps
 
@@ -17,11 +36,17 @@ Team: Zayn and Arush (Year 7)
 
 ## How the app is organised
 
-Seven sections: **Home** (what Yahla is, in 3 steps), **How Yahla Works**, **My Farm** (Overview, Water Guardian, Pots, Plant check, Pots & orders), **Water Impact** (the four-pot trial compared over the same days, farm impact and a downloadable environmental report), **Trial Lab** (experiment design, daily records, CSV), **Community** (Al Dhafra map and Yahla 1,000 progress) and **Yahla AI**. Every figure is labelled **Verified**, **Estimated**, **Projected** or **Demonstration**. An **Impact & Readiness** page tracks milestones, user tests and evidence; only real records complete a milestone.
+Seven sections: **Home** (what Yahla is, in 3 steps), **How Yahla Works**, **My Farm** (Overview, Water Guardian, Pots, Plant check, Pots & orders), **Water Impact** (the four-pot trial compared over the same days, farm impact and a downloadable environmental report), **Trial Lab** (experiment design, daily records, CSV), **Claims & Evidence** and **Yahla AI**. Community, Plan my farm, Impact & Readiness and About are in the side menu. Every figure is labelled **Verified**, **Estimated**, **Projected** or **Simulated**.
+
+**Demo mode uses simulated data.** The sample farms, gardens, potters, orders and trial numbers are invented to show how the app works. They are clearly marked "Simulated" and are **not experimental results**. Turn Demo mode off to see only your own records.
+
+## Claims & Evidence
+
+The Claims & Evidence page separates: (1) established scientific research, (2) documented regional challenges, (3) Yahla's own experimental findings (shown only from real trial records; there are none yet), (4) hypotheses still being tested and (5) limitations and future research. Each claim shows its source, date and where the research was done. An **Impact & Readiness** page tracks milestones, user tests and evidence; only real records complete a milestone.
 
 ## How Yahla works as a service
 
-Yahla is a working model with two kinds of users. Use the **"Use Yahla as: Farmer | Potter"** bar at the top to switch.
+The ordering and potter screens are a **demonstration** of how a future service could work. The potters are samples; there are no real orders, payments or partnerships. Yahla is a working model with two kinds of users. Use the **"Use Yahla as: Farmer | Potter"** bar at the top to switch.
 
 | Step | Who | What happens in the app |
 |---|---|---|
@@ -81,24 +106,37 @@ Every figure is tagged **Measured** (recorded by a farmer with a meter or bucket
 
 ## Possible pottery partners (not yet contacted)
 
+These are possible future opportunities only. We have not contacted them and they are not partners.
+
 - **Al Qattara Arts Centre, Al Ain:** an arts centre in a restored fort with a fully equipped pottery studio and classes.
 - **Abu Dhabi Pottery, Al Khalidiyah:** a working pottery studio open since 1994.
 
-## Who in Al Dhafra benefits
+## Who in Al Dhafra could benefit (to be validated)
 
 | Who | What they gain |
 |---|---|
 | **Farms and families** | Less water and pumping, fewer young plants lost, and less daily watering work. |
-| **Local potters** | A steady new market for traditional clay pots. |
-| **Young people** | Paid work making mulch, installing pots and running refill rounds. |
+| **Local potters** | A possible new market for traditional clay pots (not yet tested). |
+| **Young people** | Possible work making mulch, installing pots and running refill rounds (not yet tested). |
 
 ## Sources
 
-University of Arizona Extension and EcoMENA (clay-pot watering savings of 60–97%); Gulf News (about 95% of Abu Dhabi's groundwater used by agriculture and forestry); ICBA (0.6 million tonnes of UAE date palm waste a year); The National and Abu Dhabi Culture (Emirati pottery); Open-Meteo (Liwa weather and evaporation forecast); Acacia Garden Center, ACE and Desertcart UAE (clay pot prices); Abu Dhabi Culture (Al Qattara Arts Centre). All farms, pots, artisans and results in Demo mode are sample data.
+- University of Arizona Cooperative Extension, *Irrigating with Ollas* (AZ1911), 2021, Arizona, USA: 60–70% water saving vs conventional watering; equal to or slightly better than drip; salts may clog the clay.
+- Vasudevan et al., *J. Scientific & Industrial Research* 70: 653–655, Aug 2011, India: buried clay pots tried with saline water; up to 70% saving vs buckets and sprinklers.
+- Woldu (2015), review citing Bainbridge (1986), Ethiopia and global drylands: firing affects how fast water passes through clay.
+- Environment Agency – Abu Dhabi, groundwater statement, Feb 2021: withdrawals about 20 times natural recharge.
+- Gulf News (quoting EAD), 2021, Abu Dhabi: groundwater supplies 91% of water for agriculture and forestry.
+- UNEP/GRID-Geneva, *Environmental Hotspots: Liwa*, n.d.: falling groundwater levels, rising salinity, some wells discontinued.
+- Al Muaini et al., *Acta Horticulturae* 1178, ISHS, 2017, UAE: date palms use about a third of groundwater for major crops.
+- ICBA, *Land Reclamation* project brief, n.d., Abu Dhabi: about 8,000 of 24,394 farms abandoned or nearly abandoned.
+- *Soils of Abu Dhabi Emirate* (secondary copy), n.d.: sandy soils have low water-holding capacity.
+- Open-Meteo (Liwa forecast); clay pot prices from UAE shops.
+
+All farms, pots, potters and results in Demo mode are simulated.
 
 ## How we used AI
 
-We used **Claude** to generate the code, design the app and troubleshoot problems. The Yahla AI page uses Cloudflare Workers AI (Llama models).
+We used **Claude** to generate the code, design the app and troubleshoot problems. The Yahla AI page uses Cloudflare Workers AI (Llama models). **Images:** the photo-style pictures in the app are AI-generated illustrations made with Figma AI, and are labelled as such. They are not photos of our trial.
 
 ## Milestone 3: User-test videos and screenshots
 
