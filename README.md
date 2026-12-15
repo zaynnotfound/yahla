@@ -17,16 +17,26 @@ Team: Zayn and Arush (Year 7)
 
 ## What the app does
 
-| Page | What it does |
+| Section | What it does |
 |---|---|
-| **My pots** | A dashboard of every pot's water level, with days left, status (healthy, refill soon, refill now), refill, add and remove. |
-| **Refill plan** | Uses the live evaporation forecast for Liwa (Open-Meteo) to plan today's refill order and the next 5 days. A slider shows what happens when it gets hotter. Compares visits with a fixed schedule. |
-| **Water saved** | A calculator: number of plants, water per plant and saving rate give litres saved per year. |
-| **Our trial** | A log for our home trial of four pots (normal watering, clay pot, clay pot + mulch, clay pot with salty water). Results and chart update as we enter each day, and can be downloaded as a spreadsheet. |
-| **Plant help** | An AI helper that gives one simple tip, in Arabic or English, when a grower describes a problem. |
-| **WhatsApp alerts** | Sends today's refill list to the farm team on WhatsApp. |
-| **Try it as** | A "Grower / Refill crew" bar on every page so testers can explore both sides straight away. |
-| **Arabic and English** | Every page works in both languages, with right-to-left layout and a larger-text option. |
+| **Dashboard** | Answers three questions at a glance: how much water is saved, which trees need attention, and the next action. Totals for trees, pots, farms, mulch and upcoming refill checks, plus a traditional-vs-Yahla comparison. |
+| **My pots** | Register pots (unique pot ID, tree, capacity, installation and last refill), log refills and level checks, see each pot's profile and history. Status is green, amber or red, with the reason shown. |
+| **Tree priority** | Ranks trees by time since refill, recorded level, tree type and age, tomorrow's heat and recent rain. Every rank lists its reasons. |
+| **Refill plan** | Live Liwa weather (temperature, humidity, wind, rain chance, evaporation) from Open-Meteo, today's checks, a 5-day schedule, weather alerts, and a WhatsApp share of the list. |
+| **Impact** | Traditional vs Yahla water by day, week or month, per farm and for the whole community, with weekly charts. Farmers add measured results. |
+| **Trial Lab** | Our four-condition trial: A traditional, B clay pot, C clay pot + palm mulch, D salinity. Comparison charts, plain-language findings (only after 3+ observations each), "What we learned", CSV download. |
+| **Plan my farm** | Enter a farm's details and get a plan card: pots, refill interval, mulch, water saving and next steps. Print or save as PDF, share on WhatsApp, or add the farm. |
+| **Farm passport** | A printable, shareable impact report for each farm. |
+| **Palm waste** | Calculates mulch from dry fronds, with every formula shown and editable. |
+| **Alerts** | Refill checks, heat and rain warnings, trial reminders and the weekly report, with "Mark done" and notification preferences. |
+| **Yahla AI** | Answers questions in Arabic or English using the farm's records (Cloudflare Workers AI). When it can't connect, a clearly labelled rule-based helper answers instead. |
+| **Pot network, Yahla 1,000, Learn** | Artisan profiles (sample profiles are labelled), the 1,000-tree campaign with targets kept separate from actual figures, and "From our heritage to our future". |
+| **Demo mode and 60-second demo** | A Demo mode switch loads clearly labelled sample data, kept separate from real records. The 60-second demo walks through the core journey with no sign-up. |
+| **Accessibility** | One-tap English/Arabic with full right-to-left layout, larger text (A+), skip link, keyboard support, phone layout, and an offline simulation that explains what still works. |
+
+## Honest numbers
+
+Every figure is tagged **Measured** (recorded by a farmer with a meter or bucket), **Calculated** (refill log vs the farm's usual watering) or **Projected** (a calculated rate extended to a year). Pot levels without a manual check are labelled estimates. Yahla has no sensors, and the app never claims to have measured soil moisture or plant health.
 
 ## Who in Al Dhafra benefits
 
@@ -38,11 +48,11 @@ Team: Zayn and Arush (Year 7)
 
 ## Sources
 
-University of Arizona Extension and EcoMENA (clay-pot watering savings of 60–97%); Gulf News (about 95% of Abu Dhabi's groundwater used by agriculture and forestry); ICBA (0.6 million tonnes of UAE date palm waste a year); The National and Abu Dhabi Culture (Emirati pottery); Open-Meteo (Liwa weather and evaporation forecast). Pot levels in the app are demo data.
+University of Arizona Extension and EcoMENA (clay-pot watering savings of 60–97%); Gulf News (about 95% of Abu Dhabi's groundwater used by agriculture and forestry); ICBA (0.6 million tonnes of UAE date palm waste a year); The National and Abu Dhabi Culture (Emirati pottery); Open-Meteo (Liwa weather and evaporation forecast). All farms, pots, artisans and results in Demo mode are sample data.
 
 ## How we used AI
 
-We used **Claude** to generate the code, design the app and troubleshoot problems. The Plant help page uses Cloudflare Workers AI (Llama models).
+We used **Claude** to generate the code, design the app and troubleshoot problems. The Yahla AI page uses Cloudflare Workers AI (Llama models).
 
 ## Milestone 3: User-test videos and screenshots
 

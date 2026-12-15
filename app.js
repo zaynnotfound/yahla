@@ -1,0 +1,502 @@
+{
+/* ================= helpers ================= */
+const KEY="yahla3";
+const $=id=>document.getElementById(id);
+const T=window.YT;
+let S={lang:"en",big:false,demo:true,simOff:false,data:null,demoData:null,chat:[],prefs:{pot:true,heat:true,rain:true,trial:true,week:true},done:{},tab:"pots",tourSeen:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s,prefs:{...S.prefs,...(s.prefs||{})}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast(t("err_store"))}};
+const t=k=>{const v=T[S.lang][k];return v===undefined?T.en[k]:v};
+const f=(s,o)=>String(s).replace(/\{(\w+)\}/g,(_,k)=>o[k]??"");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=(n,d=0)=>Number(n||0).toLocaleString(S.lang==="ar"?"ar-EG":"en-US",{maximumFractionDigits:d,minimumFractionDigits:0});
+const L=n=>num(Math.round(n))+" "+t("u_l");
+const isoD=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
+const TODAY=isoD(new Date());
+const addDays=(iso,n)=>{const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return isoD(d)};
+const daysBetween=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
+const fdate=(iso,o={day:"numeric",month:"short"})=>iso?new Date(iso+"T12:00:00").toLocaleDateString(S.lang==="ar"?"ar-AE":"en-GB",o):"–";
+const wday=iso=>new Date(iso+"T12:00:00").toLocaleDateString(S.lang==="ar"?"ar-AE":"en-GB",{weekday:"short"});
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+let tt;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2800)}
+function modal(h){$("dlg").innerHTML=`<button class="x" data-act="close" aria-label="${t("close")}">×</button>`+h;$("layer").classList.add("on");setTimeout(()=>$("dlg").querySelector("input,select,button.btn")?.focus(),40)}
+function closeModal(){$("layer").classList.remove("on")}
+const online=()=>navigator.onLine&&!S.simOff;
+const AI_URL=(typeof window.YAHLA_AI_URL==="string"?window.YAHLA_AI_URL:"").trim().replace(/\/+$/,"");
+
+/* ================= icons ================= */
+const I=(p,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ic={home:I('<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>'),pot:I('<path d="M8 4h8v3c3 1.5 5 4.5 5 8 0 4-4 6-9 6s-9-2-9-6c0-3.5 2-6.5 5-8z"/>'),tree:I('<path d="M12 22v-8"/><path d="M12 14c-4 0-7-3-7-6 3 0 5 1 7 3 2-2 4-3 7-3 0 3-3 6-7 6z"/>'),plan:I('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'),chart:I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),flask:I('<path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/>'),hand:I('<path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l1 1"/>'),leaf:I('<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l7-7"/>'),badge:I('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'),flag:I('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),chat:I('<path d="M4 5h16v11H9l-5 4z"/>'),bell:I('<path d="M6 9a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7"/><path d="M10 20a2 2 0 0 0 4 0"/>'),book:I('<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6v16"/>'),info:I('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),sun:I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),drop:I('<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>'),rain:I('<path d="M7 16a5 5 0 1 1 9-4 4 4 0 1 1 1 8H7a4 4 0 0 1 0-4"/><path d="M8 20l-1 2M12 20l-1 2M16 20l-1 2"/>'),wind:I('<path d="M3 8h12a3 3 0 1 0-3-3M3 12h17a3 3 0 1 1-3 3M3 16h8"/>'),hum:I('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14h6"/>'),plus:I('<path d="M12 5v14M5 12h14"/>',18),check:I('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16),wa:I('<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/>'),print:I('<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/>'),send:I('<path d="M4 12l16-8-6 16-3-7z"/>'),play:I('<path d="M7 4l13 8-13 8z"/>',16),down:I('<path d="M12 4v12M6 11l6 6 6-6M5 20h14"/>'),edit:I('<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',16),calc:I('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2"/>'),map:I('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',14),off:I('<path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M19 13a10 10 0 0 0-2.3-1.6M12 20h.01"/>',18)};
+
+/* ================= demo data (clearly labelled, never mixed with real records) ================= */
+function makeDemo(){
+  const farms=[{id:"F1",name:{en:"Al Wadi Farm",ar:"مزرعة الوادي"},loc:{en:"Liwa Oasis",ar:"واحة ليوا"},joined:addDays(TODAY,-42),trad:20,mulchKg:180},
+   {id:"F2",name:{en:"Mezaira'a Family Farm",ar:"مزرعة عائلية في مزيرعة"},loc:{en:"Mezaira'a, Liwa",ar:"مزيرعة، ليوا"},joined:addDays(TODAY,-35),trad:14,mulchKg:90},
+   {id:"F3",name:{en:"Ghayathi School Garden",ar:"حديقة مدرسة غياثي"},loc:{en:"Ghayathi",ar:"غياثي"},joined:addDays(TODAY,-28),trad:8,mulchKg:30}];
+  const trees=[["T-01","F1","palm",1],["T-02","F1","palm",2],["T-03","F1","palm",1],["T-04","F1","palm",3],["T-05","F1","ghaf",2],["T-06","F1","palm",1],
+   ["T-07","F2","ghaf",1],["T-08","F2","sidr",2],["T-09","F2","sidr",1],["T-10","F2","palm",2],["T-11","F3","veg",0],["T-12","F3","ghaf",1]].map(([id,farm,type,age])=>({id,farm,type,age}));
+  const caps={palm:12,ghaf:8,sidr:8,veg:8};
+  const lastAgo=[6,2,5,1,3,7,4,1,6,3,4,2];
+  const pots=trees.map((tr,i)=>({id:"YH-"+String(i+1).padStart(3,"0"),tree:tr.id,farm:tr.farm,cap:caps[tr.type],installed:addDays(TODAY,-(farms.find(x=>x.id===tr.farm).joined?daysBetween(farms.find(x=>x.id===tr.farm).joined,TODAY):30))}));
+  const refills=[];
+  pots.forEach((p,i)=>{const tr=trees[i];const per=useL(tr.type,tr.age,p.cap,1);const every=Math.max(2,Math.round(p.cap*0.85/per));let d=TODAY;d=addDays(d,-lastAgo[i]);
+    while(daysBetween(p.installed,d)>=0){refills.push({id:"R"+p.id+d,pot:p.id,date:d,litres:Math.round(p.cap*0.85*10)/10,check:null});d=addDays(d,-every)}});
+  const measures=[{id:"M1",farm:"F1",from:addDays(TODAY,-28),to:addDays(TODAY,-14),trees:6,trad:1680,yahla:620,how:{en:"Water meter on the farm tank, read daily",ar:"عدّاد ماء على خزان المزرعة، قراءة يومية"}},
+   {id:"M2",farm:"F2",from:addDays(TODAY,-21),to:addDays(TODAY,-7),trees:4,trad:784,yahla:300,how:{en:"Measuring bucket for every refill",ar:"دلو قياس لكل تعبئة"}}];
+  const trial=[];const base={A:[1.0,.05],B:[.42,.03],C:[.31,.02],D:[.45,.03]};
+  for(let dd=8;dd>=0;dd--){const date=addDays(TODAY,-dd);for(const c of ["A","B","C","D"]){const [m,j]=base[c];const used=+(m+((dd*7+c.charCodeAt(0))%5-2)*j/2).toFixed(2);trial.push({id:"TR"+c+dd,date,cond:c,init:c==="A"?0:1.5,added:c==="A"?used:used,remain:c==="A"?0:+(1.5-used).toFixed(2),moist:null,temp:26+((dd*3)%5),plant:dd%4===0&&c==="A"?"fair":"good",notes:""})}}
+  const artisans=[{id:"A1",name:{en:"Sample: Al Ain clay workshop",ar:"نموذج: ورشة فخار في العين"},loc:{en:"Al Ain",ar:"العين"},pots:8,farms:2,spec:{en:"Unglazed red clay, 8–12 L, fired at low temperature",ar:"فخار أحمر غير مزجج، ٨–١٢ لتر، يُحرق على حرارة منخفضة"},sample:true},
+   {id:"A2",name:{en:"Sample: Heritage pottery class",ar:"نموذج: صف الفخار التراثي"},loc:{en:"Madinat Zayed",ar:"مدينة زايد"},pots:4,farms:1,spec:{en:"Hand-built pots, 5–8 L, for school gardens",ar:"جرار مصنوعة يدويًا، ٥–٨ لتر، لحدائق المدارس"},sample:true}];
+  const learned=[{date:addDays(TODAY,-5),text:{en:"The salty-water pot (D) used a little more water; we will check the clay for white crust.",ar:"استهلكت جرة الماء المالح (D) ماءً أكثر قليلًا، وسنفحص الفخار بحثًا عن قشرة بيضاء."}},{date:addDays(TODAY,-2),text:{en:"Palm mulch kept the soil darker and cooler in the afternoon.",ar:"أبقى غطاء السعف التربة أغمق وأبرد بعد الظهر."}}];
+  return {farms,trees,pots,refills,measures,trial,artisans,learned};
+}
+const emptyData=()=>({farms:[],trees:[],pots:[],refills:[],measures:[],trial:[],artisans:[],learned:[]});
+const D=()=>S.demo?S.demoData:S.data;
+const Lx=o=>o==null?"":typeof o==="string"?o:(o[S.lang]??o.en);
+
+/* ================= water model (transparent) ================= */
+/* Estimated litres a young plant draws from its pot each day at an evaporation of 5 mm/day. Starting assumptions, editable later as trial data comes in. */
+const BASE_L={palm:1.6,ghaf:1.0,sidr:0.9,veg:2.2,other:1.2};
+const ageF=a=>a<1?0.8:a<=3?1:1.3;
+function useL(type,age,cap,wf){return (BASE_L[type]||1.2)*ageF(age||1)*(wf||1)}
+if(!S.data)S.data=emptyData();
+if(!S.demoData)S.demoData=makeDemo();
+let WX=null,WXSTATE="idle";
+const DEMO_WX=()=>{const days=[0,1,2,3,4].map(i=>({date:addDays(TODAY,i),tmax:[33,41,38,34,30][i],tmin:[21,25,24,22,20][i],rain:[0,0,0,1.2,0][i],pop:[0,5,10,45,10][i],wind:[16,22,18,14,12][i],et0:[4.6,6.4,5.8,4.9,4.1][i]}));return{live:false,cur:{temp:31,hum:38,wind:14,rain:0},days,pastRain:0}};
+const W=()=>WX||DEMO_WX();
+const wf=(d=0)=>{const w=W();const day=w.days[Math.min(d,w.days.length-1)];return Math.max(.4,(day.et0||5)/5)};
+async function loadWx(force){if(WXSTATE==="loading")return;if(!online()){WXSTATE="offline";return}
+  WXSTATE="loading";
+  try{const u="https://api.open-meteo.com/v1/forecast?latitude=23.13&longitude=53.77&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,et0_fao_evapotranspiration&past_days=1&forecast_days=5&timezone=Asia%2FDubai";
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),8000);
+    const r=await fetch(u,{signal:ctl.signal});clearTimeout(to);if(!r.ok)throw 0;const j=await r.json();const d=j.daily;
+    const days=d.time.map((tm,i)=>({date:tm,tmax:Math.round(d.temperature_2m_max[i]),tmin:Math.round(d.temperature_2m_min[i]),rain:+(d.precipitation_sum[i]||0),pop:d.precipitation_probability_max?.[i]??0,wind:Math.round(d.wind_speed_10m_max[i]),et0:+(d.et0_fao_evapotranspiration[i]||4.5)}));
+    const past=days.shift();
+    WX={live:true,cur:{temp:Math.round(j.current.temperature_2m),hum:Math.round(j.current.relative_humidity_2m),wind:Math.round(j.current.wind_speed_10m),rain:j.current.precipitation||0},days,pastRain:past?past.rain:0,at:new Date()};
+    WXSTATE="ok"}catch(e){WXSTATE="error"}
+  if(["home","refill","alerts"].includes(cur()))route(true)}
+
+/* pot state from records: measured check after last refill wins; otherwise an estimate */
+function potState(p){
+  const d=D(),tr=d.trees.find(x=>x.id===p.tree)||{type:"other",age:1};
+  const rs=d.refills.filter(r=>r.pot===p.id).sort((a,b)=>a.date<b.date?-1:1);
+  const last=rs[rs.length-1];
+  const perDay=useL(tr.type,tr.age,p.cap,wf(0));
+  if(!last)return{p,tr,last:null,perDay,remain:0,pct:0,days:0,status:"r",measured:false,since:null,why:"nolog"};
+  const since=Math.max(0,daysBetween(last.date,TODAY));
+  let remain,measured=false;
+  const chk=last.check&&last.check.date>=last.date?last.check:null;
+  if(chk){remain=p.cap*chk.pct/100;measured=true;const extra=Math.max(0,daysBetween(chk.date,TODAY));remain=Math.max(0,remain-extra*perDay)}
+  else{const start=Math.min(p.cap,last.litres);remain=Math.max(0,start-since*perDay)}
+  const pct=Math.round(remain/p.cap*100),days=remain/perDay;
+  const status=pct<25||days<1?"r":pct<50||days<2.5?"a":"g";
+  return{p,tr,last,perDay,remain,pct,days,status,measured,since,chk};
+}
+function allStates(){return D().pots.map(potState)}
+/* priority adds weather and age context, each with a stated reason */
+function priority(){
+  const w=W(),tomorrow=w.days[1]||w.days[0],rainRecent=(w.pastRain||0)+(w.days[0]?.rain||0);
+  return allStates().map(s=>{let score=s.status==="r"?100:s.status==="a"?60:10;const why=[];
+    why.push(s.last?(s.measured?f(t("why_meas"),{pct:num(s.pct),d:fdate(s.chk.date)}):f(t("why_est"),{d:num(s.since),pct:num(s.pct),l:num(s.perDay,1)})):t("why_nolog"));
+    if(tomorrow&&tomorrow.tmax>=38){score+=12;why.push(f(t("why_heat"),{c:num(tomorrow.tmax)}))}
+    if((s.tr.age||1)<1){score+=8;why.push(t("why_young"))}
+    if(rainRecent>=3){score-=15;why.push(f(t("why_rain"),{mm:num(rainRecent,1)}))}
+    const lvl=score>=90?"r":score>=50?"a":"g";
+    return{...s,score,lvl,why}}).sort((a,b)=>b.score-a.score);
+}
+/* impact: measured (farmer records), calculated (from refill log vs stated usual watering), projected (calculated rate x 365) */
+function impact(farmId,periodDays){
+  const d=D(),farms=farmId?d.farms.filter(x=>x.id===farmId):d.farms;let trad=0,yah=0,trees=0,days=0,pots=0,mulch=0;
+  for(const fm of farms){const fp=d.pots.filter(p=>p.farm===fm.id);const nTrees=d.trees.filter(x=>x.farm===fm.id&&fp.some(p=>p.tree===x.id)).length;
+    const start=fp.length?fp.map(p=>p.installed).sort()[0]:TODAY;const span=Math.max(1,Math.min(periodDays||9999,daysBetween(start,TODAY)));const from=addDays(TODAY,-span);
+    trad+=nTrees*(fm.trad||0)*span;yah+=d.refills.filter(r=>fp.some(p=>p.id===r.pot)&&r.date>from&&r.date<=TODAY).reduce((a,r)=>a+r.litres,0);trees+=nTrees;pots+=fp.length;days=Math.max(days,span);mulch+=fm.mulchKg||0}
+  const ms=d.measures.filter(m=>!farmId||m.farm===farmId);
+  const mT=ms.reduce((a,m)=>a+m.trad,0),mY=ms.reduce((a,m)=>a+m.yahla,0);
+  const calcSaved=Math.max(0,trad-yah),perDay=days?calcSaved/days:0;
+  return{trad,yah,calcSaved,calcPct:trad?Math.round(calcSaved/trad*100):0,trees,pots,days,mulch,measT:mT,measY:mY,measSaved:Math.max(0,mT-mY),measPct:mT?Math.round((mT-mY)/mT*100):0,measN:ms.length,measDays:ms.reduce((a,m)=>a+daysBetween(m.from,m.to),0),proj:perDay*365}
+}
+
+/* ================= illustrations ================= */
+let PID=0;
+function potSVG(pct,size=84,status){const id="pc"+(++PID),h=Math.max(0,Math.min(100,pct)),y=104-h*.74,col=status==="r"?"#D9534F":status==="a"?"#E0A021":"#2A9D8F";
+  return `<svg viewBox="0 0 100 112" width="${size}" height="${size*1.12}" role="img" aria-label="${num(Math.round(pct))}%"><defs><clipPath id="${id}"><path d="M30 22h40v6c14 6 22 18 22 34 0 26-20 40-42 40S8 88 8 62c0-16 8-28 22-34z"/></clipPath></defs>
+  <path d="M30 22h40v6c14 6 22 18 22 34 0 26-20 40-42 40S8 88 8 62c0-16 8-28 22-34z" fill="#EBC2A6"/>
+  <g clip-path="url(#${id})"><rect x="0" y="${y}" width="100" height="120" fill="${col}" opacity=".88"/><path d="M0 ${y} q12 -4 25 0 t25 0 t25 0 t25 0 v6 H0z" fill="#fff" opacity=".35"/></g>
+  <path d="M30 22h40v6c14 6 22 18 22 34 0 26-20 40-42 40S8 88 8 62c0-16 8-28 22-34z" fill="none" stroke="#B85C38" stroke-width="4"/>
+  <path d="M20 58c6 2 14 3 30 3s24-1 30-3" stroke="#B85C38" stroke-width="2" opacity=".45" fill="none"/><rect x="27" y="14" width="46" height="10" rx="5" fill="#B85C38"/></svg>`}
+function sceneSVG(){return `<svg viewBox="0 0 520 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(t("scene_alt"))}">
+ <rect width="520" height="170" fill="#F3E3C8"/><circle cx="440" cy="64" r="34" fill="#E9A23B" opacity=".85"/>
+ <path d="M0 164 Q130 148 260 162 T520 158 V360 H0z" fill="#DDB27A"/><path d="M0 206 Q150 196 270 208 T520 204 V360 H0z" fill="#CC9A62"/><path d="M0 286 Q160 276 290 288 T520 282 V360 H0z" fill="#B8834F"/>
+ <g stroke="#7A4E2A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".8"><path d="M360 168 C360 210 344 236 326 270"/><path d="M362 176 C380 216 404 240 430 274"/><path d="M356 196 C334 212 306 220 280 222"/><path d="M366 204 C392 214 414 230 446 232"/></g>
+ <g transform="translate(362 166)"><path d="M0 0 C-4 -34 -2 -70 4 -96" stroke="#7A5232" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#2F5D3A"><path d="M4 -96 C-36 -114 -70 -96 -88 -70 C-52 -88 -26 -90 4 -90z"/><path d="M4 -96 C36 -118 74 -106 92 -76 C56 -90 30 -92 4 -90z"/><path d="M4 -98 C-8 -132 -36 -150 -62 -152 C-36 -132 -18 -116 0 -94z"/><path d="M4 -98 C22 -132 48 -146 72 -144 C46 -128 26 -114 8 -94z"/></g></g>
+ <g transform="translate(120 150)"><path d="M58 22h64v10c26 10 40 32 40 62 0 50-38 76-82 76S-2 144 -2 94c0-30 14-52 40-62z" fill="#B85C38"/>
+  <path d="M8 104c22 14 122 14 144 0-4 34-34 60-72 60S12 138 8 104z" fill="#2A9D8F" opacity=".9"/>
+  <path d="M58 22h64v10c26 10 40 32 40 62 0 50-38 76-82 76S-2 144 -2 94c0-30 14-52 40-62z" fill="none" stroke="#8E4426" stroke-width="5"/>
+  <rect x="52" y="10" width="76" height="16" rx="8" fill="#8E4426"/>
+  <g fill="#2A9D8F">${[[168,112],[176,136],[170,88],[-10,112],[-16,138],[150,160]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${5-i%2}" opacity="${.9-i*.1}"/>`).join("")}</g></g>
+ <g fill="#C9B27E" opacity=".9"><path d="M60 168 l40 -10 l40 8 l30 -6 l40 10 z"/></g>
+</svg>`}
+function claySVG(){return `<svg viewBox="0 0 520 300" role="img" aria-label="${esc(t("learn_alt"))}"><rect width="520" height="300" rx="20" fill="#F3E3C8"/><rect y="90" width="520" height="210" fill="#DDB27A"/>
+ <g transform="translate(180 60)"><path d="M40 18h80v10c30 12 46 36 46 70 0 56-44 86-86 86S-6 154-6 98c0-34 16-58 46-70z" fill="#B85C38"/><path d="M2 110c24 18 132 18 156 0-4 40-38 68-78 68S6 150 2 110z" fill="#2A9D8F"/><path d="M40 18h80v10c30 12 46 36 46 70 0 56-44 86-86 86S-6 154-6 98c0-34 16-58 46-70z" fill="none" stroke="#8E4426" stroke-width="5"/></g>
+ <g stroke="#2A9D8F" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#ar)"><path d="M352 170 h60"/><path d="M168 170 h-60"/><path d="M340 220 l46 26"/><path d="M180 220 l-46 26"/></g>
+ <defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2A9D8F"/></marker></defs>
+ <g font-family="inherit" font-size="15" font-weight="700" fill="#2B2420"><text x="418" y="166">${esc(t("lc_dry"))}</text><text x="10" y="166">${esc(t("lc_dry"))}</text><text x="214" y="44">${esc(t("lc_pot"))}</text></g></svg>`}
+
+/* ================= routing ================= */
+const ROUTES=[["home","n_home",ic.home,"main"],["pots","n_pots",ic.pot,"main"],["priority","n_priority",ic.tree,"main"],["refill","n_refill",ic.plan,"main"],["impact","n_impact",ic.chart,"main"],["trial","n_trial",ic.flask,"main"],
+ ["start","n_start",ic.calc,"tools"],["passport","n_passport",ic.badge,"tools"],["mulch","n_mulch",ic.leaf,"tools"],["alerts","n_alerts",ic.bell,"tools"],["ai","n_ai",ic.chat,"tools"],
+ ["network","n_network",ic.hand,"community"],["y1000","n_y1000",ic.flag,"community"],["learn","n_learn",ic.book,"community"],["about","n_about",ic.info,"community"]];
+const NAVMAIN=["home","pots","refill","impact","trial","start","learn"];
+const MNAV=["home","pots","refill","impact"];
+const cur=()=>{const h=(location.hash||"#home").slice(1).split("?")[0];return ROUTES.some(r=>r[0]===h)?h:"home"};
+function shell(){const r=cur(),ar=S.lang==="ar";document.documentElement.lang=S.lang;document.documentElement.dir=ar?"rtl":"ltr";document.documentElement.classList.toggle("big",!!S.big);
+  $("nav").innerHTML=ROUTES.filter(x=>NAVMAIN.includes(x[0])).map(([k,l])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${t(l)}</a>`).join("");
+  $("dnav").innerHTML=["main","tools","community"].map(g=>`<small>${t("g_"+g)}</small>`+ROUTES.filter(x=>x[3]===g).map(([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${i}${t(l)}</a>`).join("")).join("");
+  $("mnav").innerHTML=ROUTES.filter(x=>MNAV.includes(x[0])).map(([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${i}<span>${t(l)}</span></a>`).join("")+`<button data-act="drawer">${I('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span>${t("more")}</span></button>`;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
+  $("bigBtn").textContent=S.big?"A−":"A+";$("bigBtn").setAttribute("aria-pressed",!!S.big);$("bigBtn").setAttribute("aria-label",t(S.big?"big_off":"big_on"));$("bigBtn").title=t(S.big?"big_off":"big_on");
+  $("demoBtn").setAttribute("aria-pressed",!!S.demo);$("demoL").textContent=t("demo_mode");$("demoBtn").title=t(S.demo?"demo_on_t":"demo_off_t");
+  $("tourBtn").innerHTML=ic.play+" "+t("tour_b");$("menuBtn").setAttribute("aria-label",t("more"));$("drawerH").textContent=t("all_sections");
+  $("skipL").textContent=t("skip");
+  $("demobar").hidden=!S.demo;$("demobar").innerHTML=`<div class="wrap">${ic.info}<span>${t("demo_bar")}</span><button data-act="demoOff">${t("demo_off_b")}</button><button data-act="demoReset">${t("demo_reset")}</button></div>`;
+  netUI();
+  $("foot").innerHTML=`<div><h4>Yahla · يحلة</h4><p>${t("foot_p")}</p></div>`+["main","tools","community"].map(g=>`<div><h4>${t("g_"+g)}</h4>${ROUTES.filter(x=>x[3]===g).map(([k,l])=>`<a href="#${k}">${t(l)}</a>`).join("")}</div>`).join("");
+  document.title=(ar?"يحلة · ":"Yahla · ")+t(ROUTES.find(x=>x[0]===r)[1]);
+}
+function netUI(){const b=$("netbar");if(!online()){b.hidden=false;b.className="netbar";b.innerHTML=`${t(S.simOff?"net_sim":"net_off")} ${S.simOff?`<button class="lnk" style="color:#fff" data-act="simOn">${t("net_back")}</button>`:""}`}else b.hidden=true}
+let RENDERING=false;
+function route(keep){const y=scrollY;shell();PID=0;const v=({home:vHome,pots:vPots,priority:vPriority,refill:vRefill,impact:vImpact,trial:vTrial,start:vStart,passport:vPassport,mulch:vMulch,alerts:vAlerts,ai:vAI,network:vNetwork,y1000:vY1000,learn:vLearn,about:vAbout}[cur()]);
+  try{$("view").innerHTML=v()}catch(e){console.error(e);$("view").innerHTML=`<div class="wrap ph"><div class="empty"><b>${t("err_view")}</b><button class="btn" data-act="reload">${t("retry")}</button></div></div>`}
+  const m=$("msgs");if(m)m.scrollTop=m.scrollHeight;if(keep)scrollTo(0,y)}
+addEventListener("hashchange",()=>{route();scrollTo(0,0);$("drawer").hidden=true;if(TOUR.on)tourSpot()});
+
+/* ================= small components ================= */
+const statusChip=s=>`<span class="chip ${s}"><span class="dot ${s}"></span>${t("st_"+s)}</span>`;
+const kindChip=k=>`<span class="chip ${k}" title="${esc(t("k_"+k+"_t"))}">${t("k_"+k)}</span>`;
+const demoChip=()=>S.demo?`<span class="chip d">${t("demo_data")}</span>`:"";
+const farmName=id=>Lx((D().farms.find(x=>x.id===id)||{}).name)||"–";
+const treeLabel=tr=>tr?`${tr.id} · ${t("ty_"+tr.type)}`:"–";
+function emptyBox(msg,cta){return `<div class="empty">${ic.pot}<b>${msg}</b><p>${t("empty_p")}</p><div class="row" style="justify-content:center">${cta||""}<button class="btn ghost sm" data-act="demoOn">${t("demo_on_b")}</button></div></div>`}
+
+/* ================= views ================= */
+function vHome(){const d=D(),st=allStates(),pr=priority(),im=impact(null,30),need=pr.filter(x=>x.lvl==="r"),next=pr[0];
+  const savedShown=im.measN?im.measSaved:im.calcSaved,savedKind=im.measN?"m":"c";
+  const w=W();
+  if(!d.pots.length&&!S.demo)return `<div class="wrap">${heroBlock(null)}<div style="margin-top:22px">${emptyBox(t("empty_home"),`<a class="btn" href="#start">${ic.calc} ${t("start_b")}</a>`)}</div>${strip()}</div>`;
+  return `<div class="wrap">${heroBlock({savedShown,savedKind,need,next,im})}
+  <section class="sec" id="kpis" style="padding-top:26px"><div class="sh"><div><h2>${t("dash_h")}</h2><p>${t("dash_p")}</p></div>${demoChip()}</div>
+  <div class="kpis">${[[num(d.trees.length),t("kp_trees")],[num(d.pots.length),t("kp_pots")],[L(im.calcSaved),t("kp_est"),"c"],[im.measN?L(im.measSaved):"–",t("kp_ver"),"m"],[num(d.farms.length),t("kp_farms")],[num(d.farms.reduce((a,x)=>a+(x.mulchKg||0),0))+" "+t("u_kg"),t("kp_mulch")]].map(([b,s,k])=>`<div class="kpi"><b>${b}</b><span>${s}</span>${k?kindChip(k):""}</div>`).join("")}</div>
+  <div class="card pad" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2 class="ct" style="margin:0">${t("up_h")}</h2><a class="lnk" href="#refill">${t("open_plan")}</a></div><div class="row" style="margin-top:10px;gap:8px">${upcoming().map(x=>`<span class="chip ${x.n?"a":"g"}">${x.label}: ${x.n?f(t("up_n"),{n:num(x.n)}):t("up_0")}</span>`).join("")}</div></div></section>
+  <section class="sec" id="compare" style="padding-top:8px"><div class="card pad"><div class="sh"><div><h2>${t("cmp_h")}</h2><p>${f(t("cmp_p"),{d:num(im.days),n:num(im.trees)})}</p></div>${kindChip("c")}</div>
+   <div class="cmp"><div class="vsbars">${vsb(t("cmp_trad"),im.trad,im.trad,"#D9824F")}${vsb(t("cmp_yahla"),im.yah,im.trad,"#2A9D8F")}<p class="note">${t("cmp_how")}</p></div>
+   <div style="display:grid;gap:8px"><span class="eyebrow">${t("cmp_saved")}</span><div class="bigsave">${L(im.calcSaved)}</div><b style="font-size:20px;color:var(--palm)">${f(t("cmp_pct"),{p:num(im.calcPct)})}</b>
+   <div class="row">${im.measN?`${kindChip("m")}<span class="note">${f(t("cmp_meas"),{s:L(im.measSaved),p:num(im.measPct),n:num(im.measN)})}</span>`:`<span class="note">${t("cmp_nomeas")}</span>`}</div>
+   <div class="row">${kindChip("p")}<span class="note">${f(t("cmp_proj"),{l:L(im.proj)})}</span></div></div></div></div></section>
+  <section class="sec" style="padding-top:8px"><div class="sh"><div><h2>${t("pr_h")}</h2><p>${t("pr_p")}</p></div><a class="lnk" href="#priority">${t("see_all")}</a></div><ol class="plist">${pr.slice(0,3).map((x,i)=>pItem(x,i)).join("")}</ol></section>
+  ${strip()}</div>`}
+function heroBlock(o){const w=W();return `<section class="hero" id="hero"><div class="hcopy"><span class="eyebrow" style="color:#F2C9A8">${t("h_kick")}</span><h1>${t("h_h")}</h1><p>${t("h_p")}</p><div class="row"><a class="btn terra" href="#start">${ic.calc} ${t("start_b")}</a><button class="btn ghost" data-act="tour">${ic.play} ${t("tour_b")}</button></div></div>
+ <div style="display:grid;gap:14px">${o?`<div class="three" id="three"><div class="q"><small>${t("q1")}</small><b>${L(o.savedShown)}</b>${kindChip(o.savedKind)}</div><div class="q"><small>${t("q2")}</small><b style="color:${o.need.length?"var(--red)":"var(--ok)"}">${num(o.need.length)}</b><span class="note">${o.need.length?o.need.slice(0,2).map(x=>x.tr.id).join(", "):t("q2_none")}</span></div><div class="q"><small>${t("q3")}</small><span style="font-weight:700">${o.next?nextAction(o.next):t("q3_none")}</span>${o.next?`<button class="btn sm act" data-refill="${o.next.p.id}">${ic.drop} ${t("log_refill")}</button>`:""}</div></div>`:""}
+ <div class="scene">${sceneSVG()}</div></div></section>`}
+function nextAction(x){return x.lvl==="r"?f(t("na_r"),{tr:x.tr.id,pot:x.p.id}):x.lvl==="a"?f(t("na_a"),{tr:x.tr.id}):t("na_g")}
+function vsb(lab,v,mx,c){return `<div class="vsb"><div class="lab"><span>${lab}</span><span>${L(v)}</span></div><div class="tr"><i style="width:${mx?Math.max(2,v/mx*100):0}%;background:${c}"></i></div></div>`}
+function upcoming(){const pots=allStates().map(s=>({...s}));const out=[];for(let i=0;i<3;i++){let n=0;for(const s of pots){const usedBy=s.remain-(i)*s.perDay*wf(i)/wf(0);if(usedBy/s.p.cap<.25)n++}out.push({label:i===0?t("today"):i===1?t("tomorrow"):wday(addDays(TODAY,i)),n})}return out}
+function strip(){const d=D();return `<section class="sec" id="feas" style="padding-top:8px"><div class="sh"><h2>${t("fe_h")}</h2></div><div class="strip"><div><small>${t("fe_reach")}</small><b>${f(t("fe_reach_b"),{f:num(d.farms.length),t:num(d.trees.length),a:num(d.artisans.length)})}</b><p>${t("fe_reach_p")}</p></div><div><small>${t("fe_time")}</small><b>${t("fe_time_b")}</b><p>${t("fe_time_p")}</p></div><div><small>${t("fe_fit")}</small><b>${t("fe_fit_b")}</b><p>${t("fe_fit_p")}</p></div></div></section>`}
+function pItem(x,i){return `<li class="pitem ${x.lvl}"><span class="pnum">${num(i+1)}</span><div><div class="row" style="gap:8px"><h3>${esc(x.tr.id)} · ${t("ty_"+x.tr.type)}</h3>${statusChip(x.lvl)}<span class="note">${esc(x.p.id)} · ${esc(farmName(x.p.farm))}</span></div><ul>${x.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div><div class="row" style="gap:6px"><button class="btn sm ${x.lvl==="g"?"ghost":""}" data-refill="${x.p.id}">${ic.drop} ${t("log_refill")}</button><button class="lnk" data-check="${x.p.id}">${t("log_check")}</button></div></li>`}
+
+function vPriority(){const pr=priority();return `<div class="wrap ph"><h1>${t("pr_h")}</h1><p>${t("pr_long")}</p><div class="legend" style="margin-top:12px"><span><i class="dot r"></i>${t("pl_r")}</span><span><i class="dot a"></i>${t("pl_a")}</span><span><i class="dot g"></i>${t("pl_g")}</span></div></div>
+  <div class="wrap" style="padding:16px 22px 20px">${pr.length?`<ol class="plist">${pr.map(pItem).join("")}</ol>`:emptyBox(t("empty_pots"),`<button class="btn" data-act="addPot">${ic.plus} ${t("reg_pot")}</button>`)}<p class="note" style="margin-top:14px">${t("pr_note")}</p></div>`}
+
+function vPots(){const d=D(),st=allStates();const tab=S.tab||"pots";
+  return `<div class="wrap ph"><div class="row" style="justify-content:space-between"><h1>${t("n_pots")}</h1>${demoChip()}</div><p>${t("pots_p")}</p>
+  <div class="tabs" role="tablist">${[["pots","tab_pots"],["farms","tab_farms"],["history","tab_hist"]].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${t(l)}</button>`).join("")}</div></div>
+  <div class="wrap" style="padding-bottom:30px">${tab==="pots"?potsTab(st):tab==="farms"?farmsTab():histTab()}</div>`}
+function potsTab(st){return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><div class="legend"><span><i class="dot g"></i>${t("lg_g")}</span><span><i class="dot a"></i>${t("lg_a")}</span><span><i class="dot r"></i>${t("lg_r")}</span></div><button class="btn" data-act="addPot" ${D().farms.length?"":"disabled"}>${ic.plus} ${t("reg_pot")}</button></div>
+ ${!D().farms.length?emptyBox(t("empty_farm"),`<button class="btn" data-act="addFarm">${ic.plus} ${t("add_farm")}</button>`):st.length?`<div class="pots">${st.map(s=>`<article class="pot ${s.status}">${potSVG(s.pct,76,s.status)}<div><span class="id">${esc(s.p.id)}</span><h3>${esc(s.tr.id)} · ${t("ty_"+s.tr.type)}</h3><span class="note">${esc(farmName(s.p.farm))} · ${num(s.p.cap)} ${t("u_l")}</span>
+  <div class="lv">${s.last?`≈ ${num(s.pct)}%`:"–"} ${statusChip(s.status)}</div><div class="why">${s.last?(s.measured?f(t("pc_meas"),{d:fdate(s.chk.date)}):f(t("pc_est"),{d:fdate(s.last.date),l:num(s.last.litres,1)})):t("why_nolog")}</div>
+  <div class="acts"><button class="btn sm ${s.status==="g"?"ghost":""}" data-refill="${s.p.id}">${ic.drop} ${t("log_refill")}</button><button class="lnk" data-check="${s.p.id}">${t("log_check")}</button><button class="lnk" data-profile="${s.p.id}">${t("profile")}</button></div></div></article>`).join("")}</div>`:emptyBox(t("empty_pots"),`<button class="btn" data-act="addPot">${ic.plus} ${t("reg_pot")}</button>`)}
+ <p class="note" style="margin-top:14px">${t("pots_how")}</p>`}
+function farmsTab(){const d=D();return `<div class="row" style="justify-content:flex-end;margin-bottom:14px"><button class="btn" data-act="addFarm">${ic.plus} ${t("add_farm")}</button></div>${d.farms.length?`<div class="grid g3">${d.farms.map(fm=>{const im=impact(fm.id,30);return `<div class="card pad" style="display:grid;gap:8px"><h3>${esc(Lx(fm.name))}</h3><span class="note">${ic.map} ${esc(Lx(fm.loc))} · ${f(t("since"),{d:fdate(fm.joined)})}</span><div class="row" style="gap:6px"><span class="chip w">${f(t("n_trees"),{n:num(im.trees)})}</span><span class="chip w">${f(t("n_pots_c"),{n:num(im.pots)})}</span></div><span class="note">${f(t("usual"),{l:num(fm.trad)})}</span><div class="row"><a class="btn sm ghost" href="#passport?${fm.id}">${ic.badge} ${t("n_passport")}</a><button class="lnk red" data-delfarm="${fm.id}">${t("remove")}</button></div></div>`}).join("")}</div>`:emptyBox(t("empty_farm"),`<button class="btn" data-act="addFarm">${ic.plus} ${t("add_farm")}</button>`)}`}
+function histTab(){const d=D(),rs=d.refills.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,60);return rs.length?`<div class="card pad tblw"><table class="tbl"><thead><tr><th>${t("h_date")}</th><th>${t("h_pot")}</th><th>${t("h_tree")}</th><th>${t("h_added")}</th><th>${t("h_check")}</th></tr></thead><tbody>${rs.map(r=>{const p=d.pots.find(x=>x.id===r.pot)||{};return `<tr><td>${fdate(r.date)}</td><td><b>${esc(r.pot)}</b></td><td>${esc(p.tree||"–")}</td><td>${num(r.litres,1)} ${t("u_l")}</td><td>${r.check?`${num(r.check.pct)}% · ${fdate(r.check.date)}`:"–"}</td></tr>`}).join("")}</tbody></table></div>`:emptyBox(t("empty_hist"),"")}
+
+function profileHTML(id){const d=D(),p=d.pots.find(x=>x.id===id);if(!p)return"";const s=potState(p),rs=d.refills.filter(r=>r.pot===id).sort((a,b)=>a.date<b.date?-1:1);
+  const gaps=rs.slice(1).map((r,i)=>daysBetween(rs[i].date,r.date)),avgGap=gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:0,tot=rs.reduce((a,r)=>a+r.litres,0),span=rs.length?Math.max(1,daysBetween(rs[0].date,TODAY)):0;
+  const nextChk=s.last?addDays(TODAY,Math.max(0,Math.floor(s.days-0.5))):TODAY,mx=Math.max(...rs.map(r=>r.litres),1);
+  return `<div style="display:flex;gap:14px;align-items:center">${potSVG(s.pct,70,s.status)}<div><span class="eyebrow">${esc(p.id)}</span><h2 style="font-size:22px">${esc(s.tr.id)} · ${t("ty_"+s.tr.type)}</h2>${statusChip(s.status)}</div></div>
+  <table class="tbl"><tbody>${[[t("pf_tree"),`${esc(s.tr.id)} (${t("ty_"+s.tr.type)}, ${f(t("age_y"),{n:num(s.tr.age)})})`],[t("pf_loc"),esc(farmName(p.farm))],[t("pf_cap"),num(p.cap)+" "+t("u_l")],[t("pf_inst"),fdate(p.installed,{day:"numeric",month:"short",year:"numeric"})],[t("pf_last"),s.last?fdate(s.last.date)+` (${num(s.last.litres,1)} ${t("u_l")})`:"–"],[t("pf_next"),fdate(nextChk)],[t("pf_rate"),`${num(s.perDay,1)} ${t("u_lday")} (${t("k_c")})`],[t("pf_avg"),avgGap?f(t("every_d"),{n:num(avgGap,1)}):"–"],[t("pf_tot"),`${num(tot,1)} ${t("u_l")} · ${f(t("in_d"),{n:num(span)})}`]].map(([a,b])=>`<tr><th style="width:44%">${a}</th><td>${b}</td></tr>`).join("")}</tbody></table>
+  ${rs.length?`<div><b style="font-size:14px">${t("pf_hist")}</b><div class="spark" aria-hidden="true">${rs.slice(-20).map(r=>`<i style="height:${r.litres/mx*100}%" title="${fdate(r.date)}: ${num(r.litres,1)} L"></i>`).join("")}</div></div>`:""}
+  <div class="row" style="justify-content:center"><button class="btn" data-refill="${p.id}">${ic.drop} ${t("log_refill")}</button><button class="btn ghost" data-check="${p.id}">${t("log_check")}</button><button class="lnk red" data-delpot="${p.id}">${t("remove")}</button></div>`}
+
+function vRefill(){const w=W(),pr=priority(),today=pr.filter(x=>x.lvl!=="g"),tom=upcoming()[1];
+  const alerts=wxAlerts();
+  return `<div class="wrap ph"><h1>${t("n_refill")}</h1><p>${t("rf_p")}</p></div><div class="wrap" style="display:grid;gap:18px;padding-top:14px">
+  <div class="card pad" id="wxcard"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 class="ct" style="margin:0">${t("wx_h")}</h2>${wxChip()}</div>
+   ${WXSTATE==="loading"&&!WX?`<div style="display:grid;gap:10px"><div class="sk" style="width:40%"></div><div class="sk"></div><div class="sk" style="width:70%"></div></div>`:`
+   <div class="now"><div class="tmp">${num(w.cur.temp)}°</div><div class="wx"><div><span>${ic.hum} ${t("wx_hum")}</span><b>${num(w.cur.hum)}%</b></div><div><span>${ic.wind} ${t("wx_wind")}</span><b>${num(w.cur.wind)} ${t("u_kmh")}</b></div><div><span>${ic.rain} ${t("wx_rain")}</span><b>${num(w.days[0]?.pop||0)}%</b></div><div><span>${ic.sun} ${t("wx_et")}</span><b>${num(w.days[0]?.et0||0,1)} ${t("u_mm")}</b></div></div></div>
+   <div class="fc" style="margin-top:14px">${w.days.map((d,i)=>`<div class="${d.tmax>=38?"hot":""}"><span class="d">${i===0?t("today"):i===1?t("tomorrow"):wday(d.date)}</span><b>${num(d.tmax)}°</b><span>${num(d.tmin)}° · ${ic.rain.replace('width="20" height="20"','width="12" height="12"')} ${num(d.pop)}%</span><span>${num(d.et0,1)} ${t("u_mm")} ${t("wx_et_s")}</span></div>`).join("")}</div>`}
+   <p class="note" style="margin-top:10px">${t("wx_note")}</p></div>
+  ${alerts.length?`<ul class="alertl">${alerts.map(a=>alItem(a)).join("")}</ul>`:""}
+  <div class="grid g2" style="align-items:start"><div class="card pad"><h2 class="ct">${t("rf_today")}</h2>${today.length?`<ol class="plist">${today.map(pItem).join("")}</ol>`:`<p class="mut">${t("rf_none")}</p>`}</div>
+   <div class="card pad"><h2 class="ct">${t("rf_sched")}</h2>${schedule()}<a class="btn wa sm" style="margin-top:14px" target="_blank" rel="noopener" href="${waList()}">${ic.wa} ${t("wa_share")}</a><p class="note" style="margin-top:8px">${t("wa_note")}</p></div></div></div>`}
+function wxChip(){return WXSTATE==="loading"?`<span class="chip w"><span class="spin"></span> ${t("wx_loading")}</span>`:WX&&WX.live?`<span class="chip g">● ${t("wx_live")}</span>`:`<span class="chip a">${t(WXSTATE==="offline"?"wx_off":WXSTATE==="error"?"wx_err":"wx_demo")}</span> ${WXSTATE!=="loading"&&online()?`<button class="lnk" data-act="wxRetry">${t("retry")}</button>`:""}`}
+function schedule(){const st=allStates().map(s=>({...s,r:s.remain}));const rows=[];
+  for(let i=0;i<5;i++){const due=[];for(const s of st){if(i>0)s.r-=s.perDay*wf(i)/wf(0);if(s.r/s.p.cap<.25||!s.last){due.push(s);s.r=s.p.cap*.85}}rows.push({date:addDays(TODAY,i),due})}
+  return `<table class="tbl"><tbody>${rows.map((r,i)=>`<tr><th style="width:30%">${i===0?t("today"):i===1?t("tomorrow"):wday(r.date)} <span class="note">${fdate(r.date)}</span></th><td>${r.due.length?r.due.map(s=>`<span class="chip a" style="margin:2px">${esc(s.tr.id)}</span>`).join(""):`<span class="chip g">${t("rf_free")}</span>`}</td></tr>`).join("")}</tbody></table><p class="note" style="margin-top:8px">${t("rf_sched_n")}</p>`}
+function waList(){const pr=priority().filter(x=>x.lvl!=="g");const txt=t("wa_title")+"\n"+(pr.length?pr.map((x,i)=>`${i+1}. ${x.tr.id} (${x.p.id}) – ${t("st_"+x.lvl)}`).join("\n"):t("rf_none"))+"\n— Yahla";return "https://wa.me/?text="+encodeURIComponent(txt)}
+
+/* alerts generated from records and forecast */
+function wxAlerts(){const w=W(),out=[];const tom=w.days[1];if(tom&&tom.tmax>=38)out.push({k:"heat"+tom.date,type:"heat",h:f(t("al_heat"),{c:num(tom.tmax)}),p:t("al_heat_p")});
+  const rain=w.days.slice(0,3).find(d=>d.pop>=40);if(rain)out.push({k:"rain"+rain.date,type:"rain",h:f(t("al_rain"),{d:wday(rain.date),p:num(rain.pop)}),p:t("al_rain_p")});return out}
+function allAlerts(){const out=[];const pr=priority();
+  if(S.prefs.pot)pr.filter(x=>x.lvl==="r").forEach(x=>out.push({k:"pot"+x.p.id+TODAY,type:"pot",h:f(t("al_pot"),{tr:x.tr.id,pot:x.p.id}),p:x.why[0],pot:x.p.id}));
+  wxAlerts().forEach(a=>{if((a.type==="heat"&&S.prefs.heat)||(a.type==="rain"&&S.prefs.rain))out.push(a)});
+  if(S.prefs.trial&&D().trial.length&&!D().trial.some(x=>x.date===TODAY))out.push({k:"trial"+TODAY,type:"trial",h:t("al_trial"),p:t("al_trial_p"),go:"#trial"});
+  const wk=isoD(new Date(Date.now()-new Date().getDay()*864e5));if(S.prefs.week&&D().pots.length)out.push({k:"week"+wk,type:"week",h:t("al_week"),p:t("al_week_p"),go:"#passport"});
+  return out}
+function alItem(a){const done=S.done[a.k];return `<li class="al ${a.type} ${done?"done":""}"><span class="ic">${{heat:ic.sun,pot:ic.pot,trial:ic.flask,week:ic.badge,rain:ic.rain}[a.type]}</span><div><h3>${esc(a.h)}</h3><p>${esc(a.p||"")}</p></div><div class="row" style="gap:6px">${a.go?`<a class="lnk" href="${a.go}">${t("open")}</a>`:""}${a.pot&&!done?`<button class="btn sm" data-refill="${a.pot}">${t("log_refill")}</button>`:""}<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Yahla: "+a.h+(a.p?" – "+a.p:""))}" aria-label="${t("wa_share")}">${ic.wa}</a><button class="btn sm ${done?"":"ghost"}" data-done="${esc(a.k)}" aria-pressed="${!!done}">${done?ic.check+t("al_done"):t("al_mark")}</button></div></li>`}
+function vAlerts(){const al=allAlerts();return `<div class="wrap ph"><h1>${t("n_alerts")}</h1><p>${t("al_p")}</p></div><div class="wrap grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;padding-top:14px;align-items:start">
+ <div>${al.length?`<ul class="alertl">${al.map(alItem).join("")}</ul>`:`<div class="empty">${ic.bell}<b>${t("al_none")}</b></div>`}</div>
+ <div class="card pad"><h2 class="ct">${t("al_prefs")}</h2>${["pot","heat","rain","trial","week"].map(k=>`<label class="tog">${t("pf_"+k)}<input type="checkbox" data-pref="${k}" ${S.prefs[k]?"checked":""}></label>`).join("")}<p class="note" style="margin-top:12px">${t("al_wa_note")}</p>
+ <h2 class="ct" style="margin-top:18px">${t("net_h")}</h2><label class="tog">${t("net_sim_l")}<input type="checkbox" data-act="simToggle" ${S.simOff?"checked":""}></label><p class="note">${t("net_sim_p")}</p></div></div>`}
+
+/* impact */
+let IMP={p:30,farm:""};
+function vImpact(){const d=D(),im=impact(IMP.farm||null,IMP.p),weeks=weekly(IMP.farm||null);
+  const mx=Math.max(1,...weeks.map(w=>Math.max(w.t,w.y)));
+  return `<div class="wrap ph"><div class="row" style="justify-content:space-between"><h1>${t("n_impact")}</h1>${demoChip()}</div><p>${t("im_p")}</p>
+  <div class="legend" style="margin-top:10px">${["m","c","p"].map(k=>`<span>${kindChip(k)} ${t("k_"+k+"_t")}</span>`).join("")}</div></div>
+  <div class="wrap" style="display:grid;gap:18px;padding-top:12px">
+  <div class="row"><div class="seg" role="group" style="background:#fff;border:1px solid var(--line)">${[[1,"pd_day"],[7,"pd_week"],[30,"pd_month"]].map(([p,l])=>`<button data-period="${p}" aria-pressed="${IMP.p===p}">${t(l)}</button>`).join("")}</div>
+   <select class="inp" style="width:auto;min-width:220px" id="impFarm"><option value="">${t("all_farms")}</option>${d.farms.map(fm=>`<option value="${fm.id}" ${IMP.farm===fm.id?"selected":""}>${esc(Lx(fm.name))}</option>`).join("")}</select></div>
+  <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[[L(im.trad),t("im_trad"),"c"],[L(im.yah),t("im_yah"),"c"],[L(im.calcSaved),f(t("im_saved"),{p:num(im.calcPct)}),"c"],[im.measN?L(im.measSaved):"–",im.measN?f(t("im_meas"),{p:num(im.measPct),d:num(im.measDays)}):t("im_meas_none"),"m"]].map(([b,s,k])=>`<div class="kpi"><b>${b}</b><span>${s}</span>${kindChip(k)}</div>`).join("")}</div>
+  <p class="note">${f(t("im_period"),{d:num(im.days),n:num(im.trees),p:num(im.pots)})}</p>
+  <div class="grid g2" style="align-items:start"><div class="card pad"><h2 class="ct">${t("im_weekly")}</h2><div class="chart"><div class="cbars">${weeks.map(w=>`<div class="cgrp" title="${w.label}"><i style="height:${w.t/mx*100}%;background:#D9824F"></i><i style="height:${w.y/mx*100}%;background:#2A9D8F"></i></div>`).join("")}</div><div class="cx">${weeks.map(w=>`<span>${w.label}</span>`).join("")}</div></div>
+    <div class="legend" style="margin-top:8px"><span><i class="dot" style="background:#D9824F"></i>${t("cmp_trad")}</span><span><i class="dot" style="background:#2A9D8F"></i>${t("cmp_yahla")}</span>${kindChip("c")}</div></div>
+   <div class="card pad"><h2 class="ct">${t("im_farms")}</h2><div class="tblw"><table class="tbl"><thead><tr><th>${t("h_farm")}</th><th>${t("im_trees")}</th><th>${t("im_saved_s")}</th><th>${t("k_m")}</th></tr></thead><tbody>${d.farms.map(fm=>{const x=impact(fm.id,IMP.p);return `<tr><td><b>${esc(Lx(fm.name))}</b></td><td>${num(x.trees)}</td><td>${L(x.calcSaved)} <span class="note">(${num(x.calcPct)}%)</span></td><td>${x.measN?`${L(x.measSaved)} <span class="note">(${num(x.measPct)}%)</span>`:"–"}</td></tr>`}).join("")}<tr><td><b>${t("im_comm")}</b></td><td><b>${num(impact(null,IMP.p).trees)}</b></td><td><b>${L(impact(null,IMP.p).calcSaved)}</b></td><td><b>${impact(null,IMP.p).measN?L(impact(null,IMP.p).measSaved):"–"}</b></td></tr></tbody></table></div></div></div>
+  <div class="card pad"><div class="row" style="justify-content:space-between"><h2 class="ct" style="margin:0">${t("im_meas_h")}</h2><button class="btn sm" data-act="addMeas" ${d.farms.length?"":"disabled"}>${ic.plus} ${t("im_add")}</button></div><p class="note" style="margin:6px 0 10px">${t("im_meas_p")}</p>
+   ${d.measures.length?`<div class="tblw"><table class="tbl"><thead><tr><th>${t("h_farm")}</th><th>${t("h_period")}</th><th>${t("im_trees")}</th><th>${t("cmp_trad")}</th><th>${t("cmp_yahla")}</th><th>${t("im_saved_s")}</th><th>${t("h_how")}</th><th></th></tr></thead><tbody>${d.measures.map(m=>`<tr><td>${esc(farmName(m.farm))}</td><td>${fdate(m.from)} – ${fdate(m.to)}</td><td>${num(m.trees)}</td><td>${L(m.trad)}</td><td>${L(m.yahla)}</td><td><b>${L(m.trad-m.yahla)}</b> (${num(Math.round((m.trad-m.yahla)/m.trad*100))}%)</td><td class="note">${esc(Lx(m.how))}</td><td><button class="lnk red" data-delmeas="${m.id}">${t("remove")}</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="mut">${t("im_meas_empty")}</p>`}</div>
+  <div class="card pad" style="background:var(--amb2);border-color:#EED7A8"><div class="row">${kindChip("p")}<b>${f(t("im_proj"),{l:L(im.proj)})}</b></div><p class="note" style="margin-top:6px">${t("im_proj_n")}</p></div></div>`}
+function weekly(farmId){const d=D(),out=[];const farms=farmId?d.farms.filter(x=>x.id===farmId):d.farms;
+  for(let k=5;k>=0;k--){const to=addDays(TODAY,-7*k),from=addDays(to,-7);let tv=0,yv=0;
+    for(const fm of farms){const fp=d.pots.filter(p=>p.farm===fm.id&&p.installed<=to);const n=new Set(fp.map(p=>p.tree)).size;const act=fp.length?Math.min(7,Math.max(0,daysBetween(fp.map(p=>p.installed).sort()[0],to))):0;tv+=n*(fm.trad||0)*act;yv+=d.refills.filter(r=>fp.some(p=>p.id===r.pot)&&r.date>from&&r.date<=to).reduce((a,r)=>a+r.litres,0)}
+    out.push({label:fdate(to),t:tv,y:yv})}return out}
+
+/* trial lab */
+const CONDS=["A","B","C","D"],CCOL={A:"#D9824F",B:"#2F6FA8",C:"#2F7A4A",D:"#B85C38"};
+function vTrial(){const d=D(),tr=d.trial,by=c=>tr.filter(x=>x.cond===c),used=x=>+x.added||0,tot=CONDS.map(c=>by(c).reduce((a,x)=>a+used(x),0)),n=CONDS.map(c=>by(c).length),avg=CONDS.map((c,i)=>n[i]?tot[i]/n[i]:0),mx=Math.max(...avg,.01);
+  const enough=n.every(x=>x>=3),best=enough?CONDS[avg.indexOf(Math.min(...avg.slice(1)))]:null,cut=enough&&avg[0]?Math.round((1-avg[2]/avg[0])*100):0;
+  const dates=[...new Set(tr.map(x=>x.date))].sort();
+  return `<div class="wrap ph"><div class="row" style="justify-content:space-between"><h1>${t("tl_h")}</h1>${demoChip()}</div><p>${t("tl_p")}</p></div>
+  <div class="wrap" style="display:grid;gap:18px;padding-top:12px">
+  <div class="grid g4">${CONDS.map((c,i)=>`<div class="card pad" style="padding:16px;border-top:4px solid ${CCOL[c]}"><span class="tagc" style="background:${CCOL[c]}">${c}</span><b>${t("c_"+c)}</b><p class="note" style="margin-top:4px">${t("c_"+c+"_p")}</p><p class="note" style="margin-top:6px"><b>${f(t("tl_obs"),{n:num(n[i])})}</b></p></div>`).join("")}</div>
+  <div class="grid g2" style="align-items:start"><div class="card pad"><h2 class="ct">${t("tl_avg")}</h2>${tr.length?`<div style="display:grid;gap:10px">${CONDS.map((c,i)=>`<div class="hbar"><span><span class="tagc" style="background:${CCOL[c]}">${c}</span>${t("c_"+c)}</span><div class="tr"><i style="width:${avg[i]/mx*100}%;background:${CCOL[c]}"></i></div><b>${num(avg[i],2)} ${t("u_lday")}</b></div>`).join("")}</div>
+    <div style="margin-top:14px;padding:14px;border-radius:14px;background:${enough?"var(--ok2)":"var(--amb2)"}"><b>${t("tl_find")}</b><p style="margin-top:4px">${enough?f(t("tl_find_ok"),{c:t("c_"+best),cut:num(cut),n:num(Math.min(...n))}):f(t("tl_find_wait"),{n:num(Math.min(...n))})}</p></div>`:`<p class="mut">${t("tl_empty")}</p>`}
+    ${dates.length?`<h3 style="font-size:15px;margin-top:16px">${t("tl_daily")}</h3><div class="cbars" style="height:150px">${dates.slice(-10).map(dt=>`<div class="cgrp" title="${fdate(dt)}">${CONDS.map(c=>{const o=tr.find(x=>x.date===dt&&x.cond===c);return `<i style="height:${o?used(o)/Math.max(...tr.map(used),.01)*100:0}%;background:${CCOL[c]}"></i>`}).join("")}</div>`).join("")}</div><div class="cx">${dates.slice(-10).map(dt=>`<span>${fdate(dt,{day:"numeric"})}</span>`).join("")}</div>`:""}</div>
+   <form class="card pad form" id="trialForm" novalidate><h2 class="ct" style="margin:0">${t("tl_add")}</h2>
+    <div class="fr"><label class="f">${t("tl_date")}<input class="inp" type="date" name="date" value="${TODAY}" max="${TODAY}" required></label><label class="f">${t("tl_cond")}<select class="inp" name="cond">${CONDS.map(c=>`<option value="${c}">${c} · ${t("c_"+c)}</option>`).join("")}</select></label></div>
+    <div class="fr"><label class="f">${t("tl_init")}<small>${t("u_l")}</small><input class="inp" type="number" step="0.01" min="0" name="init" inputmode="decimal"></label><label class="f">${t("tl_added")}<small>${t("tl_added_s")}</small><input class="inp" type="number" step="0.01" min="0" name="added" inputmode="decimal" required></label></div>
+    <div class="fr"><label class="f">${t("tl_remain")}<small>${t("u_l")}</small><input class="inp" type="number" step="0.01" min="0" name="remain" inputmode="decimal"></label><label class="f">${t("tl_moist")}<small>${t("tl_moist_s")}</small><input class="inp" type="number" step="1" min="0" max="100" name="moist" inputmode="numeric"></label></div>
+    <div class="fr"><label class="f">${t("tl_temp")}<small>°C</small><input class="inp" type="number" step="0.5" name="temp" inputmode="decimal"></label><label class="f">${t("tl_plant")}<select class="inp" name="plant">${["good","fair","poor"].map(k=>`<option value="${k}">${t("pl_"+k)}</option>`).join("")}</select></label></div>
+    <label class="f">${t("tl_notes")}<textarea class="inp" name="notes" maxlength="300" dir="auto"></textarea></label><p class="err" id="trialErr" role="alert"></p><button class="btn">${ic.plus} ${t("tl_save")}</button></form></div>
+  ${tr.length?`<div class="card pad"><div class="row" style="justify-content:space-between"><h2 class="ct" style="margin:0">${t("tl_records")}</h2><button class="btn ghost sm" data-act="trialCsv">${ic.down} ${t("tl_csv")}</button></div><div class="tblw" style="margin-top:10px"><table class="tbl"><thead><tr><th>${t("h_date")}</th><th>${t("tl_cond")}</th><th>${t("tl_init")}</th><th>${t("tl_added")}</th><th>${t("tl_remain")}</th><th>${t("tl_moist")}</th><th>${t("tl_temp")}</th><th>${t("tl_plant")}</th><th>${t("tl_notes")}</th><th></th></tr></thead><tbody>${tr.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,40).map(x=>`<tr><td>${fdate(x.date)}</td><td><span class="tagc" style="background:${CCOL[x.cond]}">${x.cond}</span></td><td>${x.init??"–"}</td><td><b>${x.added}</b></td><td>${x.remain??"–"}</td><td>${x.moist??"–"}</td><td>${x.temp??"–"}</td><td>${t("pl_"+x.plant)}</td><td class="note">${esc(x.notes||"")}</td><td><button class="lnk red" data-deltrial="${x.id}">${t("remove")}</button></td></tr>`).join("")}</tbody></table></div></div>`:""}
+  <div class="card pad"><h2 class="ct">${t("tl_learned")}</h2>${d.learned.length?`<ul class="timeline">${d.learned.slice().reverse().map((l,i)=>`<li style="--c:${i%2?"var(--aqua)":"var(--terra)"}"><b>${fdate(l.date)}</b><span>${esc(Lx(l.text))}</span></li>`).join("")}</ul>`:`<p class="mut">${t("tl_learned_e")}</p>`}
+   <form class="row" id="learnForm" style="margin-top:12px;flex-wrap:nowrap"><input class="inp" name="text" maxlength="240" placeholder="${t("tl_learned_ph")}" dir="auto"><button class="btn sm">${t("add")}</button></form></div></div>`}
+
+/* plan my farm: input -> processing -> shareable card */
+let PLAN={step:1,name:"",loc:"Liwa",trees:20,type:"palm",age:1,trad:20,fronds:200,out:null};
+function vStart(){return `<div class="wrap ph"><h1>${t("st_h")}</h1><p>${t("st_p")}</p><div class="row" style="margin-top:12px;gap:6px">${[1,2,3].map(i=>`<span class="chip ${PLAN.step>=i?"g":"d"}">${num(i)} · ${t("st_s"+i)}</span>`).join("")}</div></div>
+ <div class="wrap" style="padding-top:14px">${PLAN.step===1?startForm():PLAN.step===2?`<div class="card pad" style="display:grid;gap:12px;justify-items:center;text-align:center;padding:40px"><span class="spin" style="width:34px;height:34px;color:var(--aqua)"></span><b>${t("st_proc")}</b><div style="display:grid;gap:6px;width:min(420px,100%)">${["st_p1","st_p2","st_p3"].map((k,i)=>`<span class="note" style="opacity:${PROC>=i?1:.35}">${PROC>i?ic.check:""} ${t(k)}</span>`).join("")}</div></div>`:planCard()}</div>`}
+function startForm(){const P=PLAN;return `<form class="card pad form" id="startForm" novalidate style="max-width:760px">
+ <div class="fr"><label class="f">${t("sf_name")}<input class="inp" name="name" value="${esc(P.name)}" placeholder="${t("sf_name_ph")}" required maxlength="40"></label><label class="f">${t("sf_loc")}<select class="inp" name="loc">${["Liwa","Mezaira'a","Madinat Zayed","Ghayathi","Ruwais","Sila"].map(x=>`<option ${P.loc===x?"selected":""}>${x}</option>`).join("")}</select></label></div>
+ <div class="fr"><label class="f">${t("sf_trees")}<small>${t("sf_trees_s")}</small><input class="inp" type="number" name="trees" min="1" max="5000" value="${P.trees}" required inputmode="numeric"></label><label class="f">${t("sf_type")}<select class="inp" name="type">${["palm","ghaf","sidr","veg"].map(x=>`<option value="${x}" ${P.type===x?"selected":""}>${t("ty_"+x)}</option>`).join("")}</select></label></div>
+ <div class="fr"><label class="f">${t("sf_age")}<small>${t("sf_age_s")}</small><input class="inp" type="number" name="age" min="0" max="20" step="1" value="${P.age}" inputmode="numeric"></label><label class="f">${t("sf_trad")}<small>${t("sf_trad_s")}</small><input class="inp" type="number" name="trad" min="1" max="200" value="${P.trad}" required inputmode="numeric"></label></div>
+ <label class="f">${t("sf_fronds")}<small>${t("sf_fronds_s")}</small><input class="inp" type="number" name="fronds" min="0" max="100000" value="${P.fronds}" inputmode="numeric"></label>
+ <p class="err" id="startErr" role="alert"></p><button class="btn terra">${ic.calc} ${t("sf_go")}</button></form>`}
+let PROC=0;
+function computePlan(){const P=PLAN,cap=P.type==="palm"?12:8,per=useL(P.type,P.age,cap,wf(0)),every=Math.max(2,Math.floor(cap*.85/per)),yahDay=per*P.trees,tradDay=P.trad*P.trees,save=Math.max(0,tradDay-yahDay),pct=tradDay?Math.round(save/tradDay*100):0,mulchPer=MUL.per,canCover=Math.floor((P.fronds*MUL.yield)/mulchPer);
+  P.out={cap,per,every,yahDay,tradDay,save,pct,pots:P.trees,mulchNeed:P.trees*mulchPer,canCover:Math.min(canCover,P.trees),refillsMonth:Math.ceil(30/every)*P.trees,date:TODAY}}
+function planCard(){const P=PLAN,o=P.out;return `<div class="printarea"><article class="passport" id="planCard"><div class="pp-h"><div><small>${t("pc_k")}</small><h2>${esc(P.name)}</h2><small>${ic.map} ${esc(P.loc)}, ${t("al_dhafra")} · ${fdate(o.date,{day:"numeric",month:"long",year:"numeric"})}</small></div>${sealSVG()}</div>
+ <div class="pp-b"><div class="pp-grid"><div><b>${num(o.pots)}</b><span>${f(t("pc_pots"),{c:num(o.cap)})}</span></div><div><b>${L(o.save)}</b><span>${t("pc_save_day")}</span>${kindChip("c")}</div><div><b>${num(o.pct)}%</b><span>${t("pc_less")}</span>${kindChip("c")}</div><div><b>${f(t("every_d"),{n:num(o.every)})}</b><span>${t("pc_every")}</span></div><div><b>${num(o.mulchNeed)} ${t("u_kg")}</b><span>${f(t("pc_mulch"),{n:num(o.canCover)})}</span></div><div><b>${L(o.save*365)}</b><span>${t("pc_year")}</span>${kindChip("p")}</div></div>
+ <div><h3 style="font-size:17px;margin-bottom:8px">${t("pc_steps")}</h3><ol class="pp-steps">${[f(t("ns1"),{n:num(o.pots)}),t("ns2"),f(t("ns3"),{n:num(o.mulchNeed)}),f(t("ns4"),{d:num(o.every)}),t("ns5")].map(s=>`<li><span>${esc(s)}</span></li>`).join("")}</ol></div>
+ <p class="note">${f(t("pc_note"),{l:num(o.per,1)})}</p></div></article>
+ <div class="row noprint" style="justify-content:center;margin-top:16px"><button class="btn" data-act="planSave">${ic.plus} ${t("pc_add")}</button><button class="btn ghost" data-act="print">${ic.print} ${t("pc_print")}</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(f(t("pc_wa"),{n:P.name,p:o.pots,s:Math.round(o.save*365),pc:o.pct}))}">${ic.wa} ${t("wa_share")}</a><button class="lnk" data-act="planEdit">${t("pc_edit")}</button></div></div>`}
+function sealSVG(){return `<svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#FFFDF8" stroke="#D9B27C" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="none" stroke="#D9B27C" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M40 28h20v5c8 3 12 10 12 18 0 10-9 17-22 17s-22-7-22-17c0-8 4-15 12-18z" fill="#B85C38"/><path d="M30 54c6 5 34 5 40 0-2 8-10 14-20 14s-18-6-20-14z" fill="#2A9D8F"/></svg>`}
+
+/* passport */
+function vPassport(){const d=D(),q=(location.hash.split("?")[1]||""),fm=d.farms.find(x=>x.id===q)||d.farms[0];
+  if(!fm)return `<div class="wrap ph"><h1>${t("n_passport")}</h1><p>${t("pp_p")}</p><div style="margin-top:16px">${emptyBox(t("empty_farm"),`<a class="btn" href="#start">${t("start_b")}</a>`)}</div></div>`;
+  const im=impact(fm.id,9999),since=daysBetween(fm.joined,TODAY),st=allStates().filter(s=>s.p.farm===fm.id);
+  return `<div class="wrap ph noprint"><h1>${t("n_passport")}</h1><p>${t("pp_p")}</p><div class="row" style="margin-top:12px"><select class="inp" style="width:auto;min-width:240px" id="ppFarm">${d.farms.map(x=>`<option value="${x.id}" ${x.id===fm.id?"selected":""}>${esc(Lx(x.name))}</option>`).join("")}</select><button class="btn" data-act="print">${ic.print} ${t("pp_print")}</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(f(t("pp_wa"),{n:Lx(fm.name),t:im.trees,c:Math.round(im.calcSaved),m:im.measN?Math.round(im.measSaved):0}))}">${ic.wa} ${t("wa_share")}</a></div></div>
+  <div class="wrap printarea" style="padding-top:16px"><article class="passport" id="passport"><div class="pp-h"><div><small>${t("pp_k")}</small><h2>${esc(Lx(fm.name))}</h2><small>${ic.map} ${esc(Lx(fm.loc))}, ${t("al_dhafra")}</small></div>${sealSVG()}</div>
+  <div class="pp-b">${S.demo?`<span class="chip d" style="justify-self:start">${t("demo_data")}</span>`:""}
+   <div class="pp-grid"><div><b>${num(im.trees)}</b><span>${t("kp_trees")}</span></div><div><b>${num(im.pots)}</b><span>${t("kp_pots")}</span></div><div><b>${num(fm.mulchKg||0)} ${t("u_kg")}</b><span>${t("kp_mulch")}</span></div>
+    <div style="background:var(--ok2)"><b>${im.measN?L(im.measSaved):"–"}</b><span>${im.measN?f(t("pp_meas"),{d:num(im.measDays)}):t("im_meas_none")}</span>${kindChip("m")}</div><div style="background:var(--blue2)"><b>${L(im.calcSaved)}</b><span>${f(t("pp_calc"),{d:num(im.days)})}</span>${kindChip("c")}</div><div style="background:var(--amb2)"><b>${L(im.proj)}</b><span>${t("pp_proj")}</span>${kindChip("p")}</div></div>
+   <div class="row" style="justify-content:space-between"><span><b>${t("pp_period")}</b> ${fdate(fm.joined,{day:"numeric",month:"short",year:"numeric"})} – ${fdate(TODAY,{day:"numeric",month:"short",year:"numeric"})} (${f(t("in_d"),{n:num(since)})})</span><span class="legend">${["g","a","r"].map(k=>`<span><i class="dot ${k}"></i>${num(st.filter(s=>s.status===k).length)}</span>`).join("")}</span></div>
+   <div><h3 style="font-size:17px;margin-bottom:6px">${t("pp_sum")}</h3><p>${f(t("pp_sum_p"),{n:Lx(fm.name),t:num(im.trees),c:L(im.calcSaved),pc:num(im.calcPct),m:num(fm.mulchKg||0)})}</p></div>
+   <div><h3 style="font-size:17px;margin-bottom:8px">${t("pc_steps")}</h3><ol class="pp-steps">${[t("pp_n1"),t("pp_n2"),t("pp_n3")].map(s=>`<li><span>${s}</span></li>`).join("")}</ol></div>
+   <p class="note">${t("pp_note")}</p></div></article></div>`}
+
+/* palm waste */
+let MUL={fronds:300,trees:20,per:8,yield:0.7};
+function vMulch(){return `<div class="wrap ph"><h1>${t("n_mulch")}</h1><p>${t("mu_p")}</p></div><div class="wrap grid g2" style="padding-top:14px;align-items:start">
+ <div class="card pad form">${[["fronds","mu_fronds","mu_fronds_s",0,100000,1],["trees","mu_trees","",1,5000,1],["per","mu_per","mu_per_s",1,50,0.5],["yield","mu_yield","mu_yield_s",0.3,1,0.05]].map(([k,l,s,mn,mx,st])=>`<label class="f">${t(l)}${s?`<small>${t(s)}</small>`:""}<input class="inp" type="number" data-mul="${k}" min="${mn}" max="${mx}" step="${st}" value="${MUL[k]}" inputmode="decimal"></label>`).join("")}</div>
+ <div id="mulOut">${mulOut()}</div></div>
+ <div class="wrap" style="padding-top:18px"><div class="card pad learn"><div><span class="eyebrow">${t("mu_why_k")}</span><h2 style="font-size:24px;margin:6px 0 10px">${t("mu_why_h")}</h2><p class="mut">${t("mu_why_p")}</p></div><div class="grid g2"><div class="q"><small>${t("mu_c1")}</small><span>${t("mu_c1_p")}</span></div><div class="q"><small>${t("mu_c2")}</small><span>${t("mu_c2_p")}</span></div></div></div></div>`}
+function mulOut(){const m=MUL,mulch=m.fronds*m.yield,cover=Math.floor(mulch/m.per),pct=m.trees?Math.min(100,Math.round(cover/m.trees*100)):0,need=Math.max(0,m.trees*m.per-mulch);
+ return `<div class="card pad" style="background:var(--palm);color:#fff;display:grid;gap:12px"><span style="color:#CFE3CF;font-weight:700">${t("mu_out")}</span><b style="font-size:44px;line-height:1">${num(mulch)} ${t("u_kg")}</b><span>${f(t("mu_cover"),{n:num(cover)})}</span>
+  <div class="prog" style="background:rgba(255,255,255,.15)"><i style="width:${pct}%"></i><em>${f(t("mu_pct"),{p:num(pct),n:num(m.trees)})}</em></div>${need>0?`<span style="color:#F2C9A8">${f(t("mu_need"),{n:num(Math.ceil(need/m.yield))})}</span>`:`<span style="color:#BFE8D9">${t("mu_enough")}</span>`}
+  <p style="font-size:13.5px;color:#CFE3CF">${f(t("mu_formula"),{a:num(m.fronds),y:num(m.yield,2),m:num(mulch),p:num(m.per,1),c:num(cover)})}</p></div>`}
+
+/* network */
+function vNetwork(){const d=D();return `<div class="wrap ph"><div class="row" style="justify-content:space-between"><h1>${t("n_network")}</h1>${demoChip()}</div><p>${t("nw_p")}</p></div>
+ <div class="wrap" style="display:grid;gap:18px;padding-top:14px"><div class="card pad learn"><div>${claySVG()}</div><div><span class="eyebrow">${t("nw_how_k")}</span><h2 style="font-size:24px;margin:6px 0 10px">${t("nw_how_h")}</h2><p class="mut">${t("nw_how_p")}</p></div></div>
+ <div class="row" style="justify-content:space-between"><h2 style="font-size:24px">${t("nw_art")}</h2><button class="btn" data-act="addArt">${ic.plus} ${t("nw_add")}</button></div>
+ ${d.artisans.length?`<div class="grid g3">${d.artisans.map(a=>`<div class="card pad" style="display:grid;gap:8px">${a.sample?`<span class="chip d" style="justify-self:start">${t("nw_sample")}</span>`:""}<h3>${esc(Lx(a.name))}</h3><span class="note">${ic.map} ${esc(Lx(a.loc))}</span><div class="row" style="gap:6px"><span class="chip w">${f(t("nw_pots"),{n:num(a.pots)})}</span><span class="chip w">${f(t("nw_farms"),{n:num(a.farms)})}</span></div><p class="note">${esc(Lx(a.spec))}</p>${a.sample?"":`<button class="lnk red" data-delart="${a.id}" style="justify-self:start">${t("remove")}</button>`}</div>`).join("")}</div>`:`<div class="empty">${ic.hand}<b>${t("nw_empty")}</b></div>`}
+ <div class="strip"><div><small>${t("nw_b1")}</small><p>${t("nw_b1_p")}</p></div><div><small>${t("nw_b2")}</small><p>${t("nw_b2_p")}</p></div><div><small>${t("nw_b3")}</small><p>${t("nw_b3_p")}</p></div></div></div>`}
+
+/* yahla 1000 */
+function vY1000(){const d=D(),en=d.trees.length,eq=new Set(d.pots.map(p=>p.tree)).size,im=impact(null,9999),pct=Math.min(100,eq/10);
+ return `<div class="wrap ph"><div class="row" style="justify-content:space-between"><h1>${t("n_y1000")}</h1>${demoChip()}</div><p>${t("y_p")}</p></div>
+ <div class="wrap" style="display:grid;gap:18px;padding-top:14px"><div class="card pad" style="display:grid;gap:12px"><div class="row" style="justify-content:space-between"><b>${t("y_target")}: ${num(1000)} ${t("y_trees")}</b><span class="chip p">${t("y_target_t")}</span></div><div class="prog"><i style="width:${pct}%"></i><em>${f(t("y_prog"),{n:num(eq),p:num(pct,1)})}</em></div><p class="note">${t("y_prog_n")}</p></div>
+ <div class="kpis">${[[num(en),t("y_enrolled")],[num(eq),t("y_equipped")],[num(d.farms.length),t("kp_farms")],[num(d.artisans.filter(a=>!a.sample).length),t("y_artisans")],[im.measN?L(im.measSaved):"–",t("y_verified")],[num(Math.max(0,1000-eq)),t("y_togo")]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("")}</div>
+ <div><h2 style="font-size:24px;margin-bottom:12px">${t("y_join")}</h2><div class="grid g4">${[["farm","y_j1",ic.tree],["school","y_j2",ic.book],["art","y_j3",ic.hand],["comm","y_j4",ic.flag]].map(([k,l,i])=>`<div class="card pad" style="display:grid;gap:6px"><span class="chip w" style="justify-self:start">${i}</span><h3 style="font-size:17px">${t(l)}</h3><p class="note">${t(l+"_p")}</p></div>`).join("")}</div></div>
+ <a class="btn terra" href="#start" style="justify-self:start">${ic.calc} ${t("start_b")}</a></div>`}
+
+/* AI */
+let BUSY=false;
+function vAI(){const live=!!AI_URL&&online();return `<div class="wrap ph"><h1>${t("n_ai")}</h1><p>${t("ai_p")}</p><div class="row" style="margin-top:10px"><span class="chip ${live?"g":"a"}">${live?"● "+t("ai_live"):t("ai_rule")}</span><span class="note">${live?t("ai_live_n"):t("ai_rule_n")}</span></div></div>
+ <div class="wrap" style="max-width:880px;padding-top:6px"><div class="sugs">${t("ai_sugs").map(s=>`<button data-sug="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+ <div class="chat"><div class="msgs" id="msgs"><div class="m">${t("ai_hi")}</div>${S.chat.map(m=>`<div class="m ${m.r==="u"?"me":m.r==="s"?"sys":""}">${esc(m.t)}${m.src?`<small>${esc(m.src)}</small>`:""}</div>`).join("")}${BUSY?`<div class="m"><span class="typing"><i></i><i></i><i></i></span></div>`:""}</div>
+ <form class="cf" id="cform"><input class="inp" id="cin" placeholder="${t("ai_ph")}" autocomplete="off" dir="auto" maxlength="500"><button class="btn sm" aria-label="${t("send")}">${ic.send}</button></form></div>
+ <div class="row" style="justify-content:space-between;margin-top:8px"><p class="note">${t("ai_note")}</p>${S.chat.length?`<button class="lnk" data-act="chatNew">${t("new_chat")}</button>`:""}</div></div>`}
+const RULES=[[/salt|salin|ملح|مالح/i,"r_salt"],[/yellow|اصفر|صفر|تصفر/i,"r_yellow"],[/deep|depth|bury|عمق|ادفن|دفن/i,"r_bury"],[/mulch|frond|سعف|غطاء/i,"r_mulch"],[/hot|heat|summer|حر|صيف|حرارة/i,"r_heat"],[/rain|مطر/i,"r_rain"],[/palm|نخل|فسيل/i,"r_palm"],[/refill|how often|متى|تعبئ|كم مرة/i,"r_refill"],[/clay|pot|جرة|فخار|يحلة/i,"r_clay"]];
+function ruleAnswer(q){for(const [re,k] of RULES)if(re.test(q))return t(k);return t("r_default")}
+function farmContext(){const pr=priority().slice(0,5).map(x=>`${x.tr.id} (${x.tr.type}, age ${x.tr.age}) pot ${x.p.id}: ${x.lvl==="r"?"check today":x.lvl==="a"?"refill soon":"ok"}, about ${x.pct}% (${x.measured?"measured":"estimated"}), last refill ${x.last?x.last.date:"none"}`).join("; ");const w=W();return `Farm records: ${D().farms.length} farms, ${D().pots.length} pots. Top priorities: ${pr||"none"}. Weather Liwa (${w.live?"live":"demo"}): today max ${w.days[0]?.tmax}C, tomorrow max ${w.days[1]?.tmax}C, evaporation ${w.days[0]?.et0} mm, rain chance ${w.days[0]?.pop}%.${S.demo?" These records are demo data.":""}`}
+async function ask(q){q=(q||"").trim();if(!q||BUSY)return;S.chat.push({r:"u",t:q});BUSY=true;save();route(true);let ans="",src="";
+  if(AI_URL&&online()){try{const sys=`You are Yahla AI, a farm assistant for growers in Al Dhafra (Liwa, UAE): hot, dry, sandy, sometimes salty soil. Yahla is a buried unglazed clay pot (olla) beside a young tree, refilled by the farmer, with chopped palm-frond mulch. Answer in ${S.lang==="ar"?"Arabic":"English"} in 2-5 short sentences: give a practical recommendation and briefly say why. Use the farm records below when relevant and say when something is an estimate. Never claim to have measured soil moisture or plant health. Do not invent statistics. For serious disease or tree loss, suggest a local agricultural expert. ${farmContext()}`;
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),20000);
+    const r=await fetch(AI_URL+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"system",content:sys},...S.chat.filter(m=>m.r!=="s").slice(-8).map(m=>({role:m.r==="u"?"user":"assistant",content:m.t}))],max_tokens:320,smart:S.lang==="ar"}),signal:ctl.signal});clearTimeout(to);
+    const j=await r.json();ans=(j.text||"").trim();if(!ans)throw 0;src=t("src_ai")}catch(e){ans=ruleAnswer(q);src=t("src_rule_err")}}
+  else{ans=ruleAnswer(q);src=online()?t("src_rule"):t("src_rule_off")}
+  BUSY=false;S.chat.push({r:"a",t:ans,src});save();if(cur()==="ai")route(true)}
+
+/* learn */
+function vLearn(){return `<div class="wrap ph"><h1>${t("n_learn")}</h1><p>${t("le_p")}</p></div><div class="wrap" style="display:grid;gap:18px;padding-top:14px">
+ <div class="card pad learn"><div>${claySVG()}</div><div><span class="eyebrow">${t("le1_k")}</span><h2 style="font-size:24px;margin:6px 0 10px">${t("le1_h")}</h2><p class="mut">${t("le1_p")}</p></div></div>
+ <div class="grid g3">${[["le2","sun"],["le3","tree"],["le4","leaf"]].map(([k,i])=>`<div class="card pad" style="display:grid;gap:8px"><span class="chip w" style="justify-self:start">${ic[i]}</span><h3 style="font-size:18px">${t(k+"_h")}</h3><p class="mut" style="font-size:15px">${t(k+"_p")}</p></div>`).join("")}</div>
+ <div class="card pad"><span class="eyebrow">${t("le5_k")}</span><h2 style="font-size:26px;margin:6px 0 14px">${t("le5_h")}</h2><ul class="timeline">${t("le5_t").map((x,i)=>`<li style="--c:${["var(--terra)","#C9A46A","var(--aqua)","var(--palm)"][i%4]}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul></div>
+ <div class="card pad"><h2 class="ct">${t("src_h")}</h2><p class="note">${t("src_list")}</p></div></div>`}
+function vAbout(){return `<div class="wrap ph"><h1>${t("n_about")}</h1><p>${t("ab_p")}</p></div><div class="wrap" style="display:grid;gap:18px;padding-top:14px">
+ <div class="strip"><div><small>${t("ab_protect")}</small><b>${t("ab_protect_b")}</b><p>${t("ab_protect_p")}</p></div><div><small>${t("ab_threat")}</small><b>${t("ab_threat_b")}</b><p>${t("ab_threat_p")}</p></div><div><small>${t("ab_reduce")}</small><b>${t("ab_reduce_b")}</b><p>${t("ab_reduce_p")}</p></div></div>
+ ${strip()}
+ <div class="card pad"><h2 class="ct">${t("ab_data")}</h2><p class="mut">${t("ab_data_p")}</p><div class="row" style="margin-top:12px"><button class="btn ghost sm" data-act="exportAll">${ic.down} ${t("ab_export")}</button><button class="lnk red" data-act="wipe">${t("ab_wipe")}</button></div></div>
+ <div class="grid g2">${[["Z","Zayn","ab_z","var(--palm)"],["A","Arush","ab_a","var(--terra)"]].map(([i,n,r,c])=>`<div class="card pad row"><span style="width:50px;height:50px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px">${i}</span><div><b>${n}</b><div class="mut">${t(r)}</div></div></div>`).join("")}</div></div>`}
+
+/* ================= forms in dialogs ================= */
+function farmForm(){modal(`<h2 style="font-size:22px">${t("add_farm")}</h2><form class="form" id="farmForm" novalidate><label class="f">${t("sf_name")}<input class="inp" name="name" required maxlength="40" placeholder="${t("sf_name_ph")}"></label><label class="f">${t("sf_loc")}<input class="inp" name="loc" required maxlength="40" value="Liwa"></label><div class="fr"><label class="f">${t("sf_trad")}<small>${t("sf_trad_s")}</small><input class="inp" type="number" name="trad" min="1" max="200" value="20" required></label><label class="f">${t("kp_mulch")}<small>${t("u_kg")}</small><input class="inp" type="number" name="mulch" min="0" value="0"></label></div><p class="err" id="ffErr" role="alert"></p><button class="btn">${t("save")}</button></form>`)}
+function potForm(){const d=D();modal(`<h2 style="font-size:22px">${t("reg_pot")}</h2><form class="form" id="potForm" novalidate>
+ <div class="fr"><label class="f">${t("pf_id")}<input class="inp" name="id" required maxlength="12" value="YH-${String(d.pots.length+1).padStart(3,"0")}"></label><label class="f">${t("h_farm")}<select class="inp" name="farm">${d.farms.map(x=>`<option value="${x.id}">${esc(Lx(x.name))}</option>`).join("")}</select></label></div>
+ <div class="fr"><label class="f">${t("pf_tree_id")}<input class="inp" name="tree" required maxlength="12" value="T-${String(d.trees.length+1).padStart(2,"0")}"></label><label class="f">${t("sf_type")}<select class="inp" name="type">${["palm","ghaf","sidr","veg","other"].map(x=>`<option value="${x}">${t("ty_"+x)}</option>`).join("")}</select></label></div>
+ <div class="fr"><label class="f">${t("sf_age")}<input class="inp" type="number" name="age" min="0" max="30" value="1" required></label><label class="f">${t("pf_cap")}<small>${t("u_l")}</small><input class="inp" type="number" name="cap" min="2" max="40" value="10" required></label></div>
+ <div class="fr"><label class="f">${t("pf_inst")}<input class="inp" type="date" name="inst" max="${TODAY}" value="${TODAY}" required></label><label class="f">${t("pf_last")}<input class="inp" type="date" name="last" max="${TODAY}" value="${TODAY}" required></label></div>
+ <label class="f">${t("pf_last_l")}<small>${t("u_l")}</small><input class="inp" type="number" name="litres" min="0.1" step="0.1" value="8" required></label>
+ <p class="err" id="pfErr" role="alert"></p><button class="btn">${t("save")}</button></form>`)}
+function refillForm(id){const p=D().pots.find(x=>x.id===id);if(!p)return;modal(`<h2 style="font-size:22px">${t("log_refill")} · ${esc(id)}</h2><p class="mut">${t("rf_form_p")}</p><form class="form" id="refillForm" data-pot="${id}" novalidate>
+ <div class="fr"><label class="f">${t("h_date")}<input class="inp" type="date" name="date" value="${TODAY}" max="${TODAY}" required></label><label class="f">${t("h_added")}<small>${f(t("rf_cap"),{c:num(p.cap)})}</small><input class="inp" type="number" name="litres" min="0.1" max="${p.cap}" step="0.1" value="${Math.round(p.cap*.85*10)/10}" required></label></div>
+ <label class="f">${t("rf_before")}<small>${t("rf_before_s")}</small><input class="inp" type="number" name="before" min="0" max="100" step="1" placeholder="%"></label>
+ <p class="err" id="rfErr" role="alert"></p><button class="btn">${ic.drop} ${t("save")}</button></form>`)}
+function checkForm(id){modal(`<h2 style="font-size:22px">${t("log_check")} · ${esc(id)}</h2><p class="mut">${t("ck_p")}</p><form class="form" id="checkForm" data-pot="${id}" novalidate><div class="fr"><label class="f">${t("h_date")}<input class="inp" type="date" name="date" value="${TODAY}" max="${TODAY}" required></label><label class="f">${t("ck_pct")}<small>0–100%</small><input class="inp" type="number" name="pct" min="0" max="100" step="5" required></label></div><p class="err" id="ckErr" role="alert"></p><button class="btn">${t("save")}</button></form>`)}
+function measForm(){const d=D();modal(`<h2 style="font-size:22px">${t("im_add")}</h2><p class="mut">${t("im_meas_p")}</p><form class="form" id="measForm" novalidate>
+ <label class="f">${t("h_farm")}<select class="inp" name="farm">${d.farms.map(x=>`<option value="${x.id}">${esc(Lx(x.name))}</option>`).join("")}</select></label>
+ <div class="fr"><label class="f">${t("ms_from")}<input class="inp" type="date" name="from" max="${TODAY}" required value="${addDays(TODAY,-14)}"></label><label class="f">${t("ms_to")}<input class="inp" type="date" name="to" max="${TODAY}" required value="${TODAY}"></label></div>
+ <div class="fr"><label class="f">${t("ms_trad")}<small>${t("ms_trad_s")}</small><input class="inp" type="number" name="trad" min="1" required></label><label class="f">${t("ms_yah")}<small>${t("ms_yah_s")}</small><input class="inp" type="number" name="yahla" min="0" required></label></div>
+ <div class="fr"><label class="f">${t("im_trees")}<input class="inp" type="number" name="trees" min="1" required value="1"></label><label class="f">${t("h_how")}<input class="inp" name="how" maxlength="80" placeholder="${t("ms_how_ph")}" required></label></div>
+ <p class="err" id="msErr" role="alert"></p><button class="btn">${t("save")}</button></form>`)}
+function artForm(){modal(`<h2 style="font-size:22px">${t("nw_add")}</h2><form class="form" id="artForm" novalidate><label class="f">${t("nw_name")}<input class="inp" name="name" required maxlength="50"></label><label class="f">${t("sf_loc")}<input class="inp" name="loc" required maxlength="40"></label><div class="fr"><label class="f">${t("nw_potsl")}<input class="inp" type="number" name="pots" min="0" value="0" required></label><label class="f">${t("nw_farmsl")}<input class="inp" type="number" name="farms" min="0" value="0" required></label></div><label class="f">${t("nw_spec")}<input class="inp" name="spec" maxlength="100" placeholder="${t("nw_spec_ph")}"></label><p class="err" id="arErr" role="alert"></p><button class="btn">${t("save")}</button></form>`)}
+function confirmBox(msg,act,id){modal(`<h2 style="font-size:22px">${t("sure")}</h2><p class="mut">${msg}</p><div class="row" style="justify-content:center"><button class="btn red" data-act="${act}" data-id="${esc(id||"")}">${t("remove")}</button><button class="btn ghost" data-act="close">${t("cancel")}</button></div>`)}
+const fail=(id,k)=>{const e=$(id);if(e)e.textContent=t(k);return false};
+const numOk=(v,mn,mx)=>v!==""&&!isNaN(+v)&&+v>=mn&&(mx==null||+v<=mx);
+
+/* ================= guided 60-second demo ================= */
+const TOUR={on:false,i:0,timer:null,steps:[["home","#three","tr1"],["priority",".plist","tr2"],["refill","#wxcard","tr3"],["impact",".kpis","tr4"],["trial",".grid.g2","tr5"],["start","#planCard","tr6"],["passport","#passport","tr7"]],DUR:8000};
+function tourStart(){if(!S.demo){S.demo=true;save()}TOUR.on=true;TOUR.i=0;PLAN={...PLAN,name:PLAN.name||t("tour_farm"),step:3};computePlan();tourGo()}
+function tourGo(){clearTimeout(TOUR.timer);const s=TOUR.steps[TOUR.i];if(location.hash==="#"+s[0])route();else location.hash="#"+s[0];tourCard();tourSpot();TOUR.timer=setTimeout(()=>{if(TOUR.i<TOUR.steps.length-1){TOUR.i++;tourGo()}else tourEnd(true)},TOUR.DUR)}
+function tourSpot(){document.querySelectorAll(".spot").forEach(e=>e.classList.remove("spot"));setTimeout(()=>{const el=document.querySelector(TOUR.steps[TOUR.i][1]);if(el){el.classList.add("spot");el.scrollIntoView({behavior:"smooth",block:"center"})}},120)}
+function tourCard(){const c=$("tourcard"),s=TOUR.steps[TOUR.i];c.hidden=false;c.innerHTML=`<span class="step">${f(t("tour_step"),{i:num(TOUR.i+1),n:num(TOUR.steps.length)})}</span><h3>${t(s[2]+"_h")}</h3><p>${t(s[2]+"_p")}</p><div class="tp"><i style="width:${(TOUR.i+1)/TOUR.steps.length*100}%"></i></div><div class="row" style="justify-content:space-between"><button class="btn ghost sm" data-act="tourEnd">${t("tour_exit")}</button><div class="row" style="gap:6px"><button class="btn ghost sm" data-act="tourPrev" ${TOUR.i?"":"disabled"}>${t("back")}</button><button class="btn aqua sm" data-act="tourNext">${TOUR.i<TOUR.steps.length-1?t("next"):t("finish")}</button></div></div>`}
+function tourEnd(done){clearTimeout(TOUR.timer);TOUR.on=false;$("tourcard").hidden=true;document.querySelectorAll(".spot").forEach(e=>e.classList.remove("spot"));if(done)toast(t("tour_done"));S.tourSeen=true;save()}
+
+/* ================= events ================= */
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-lang],[data-act],[data-refill],[data-check],[data-profile],[data-tab],[data-period],[data-done],[data-sug],[data-delpot],[data-delfarm],[data-delmeas],[data-deltrial],[data-delart],#bigBtn,#demoBtn,#tourBtn,#menuBtn,#skipL");if(!el)return;const d=el.dataset;
+  if(el.id==="skipL"){e.preventDefault();$("view").focus();return}
+  if(el.id==="bigBtn"){S.big=!S.big;save();shell();return}
+  if(el.id==="demoBtn"){S.demo=!S.demo;save();route(true);toast(t(S.demo?"demo_on_t":"demo_off_t"));return}
+  if(el.id==="tourBtn"){tourStart();return}
+  if(el.id==="menuBtn"){$("drawer").hidden=false;$("menuBtn").setAttribute("aria-expanded","true");$("dnav").querySelector("a")?.focus();return}
+  if(d.lang){S.lang=d.lang;save();route(true);if(TOUR.on)tourCard();return}
+  if(d.tab){S.tab=d.tab;save();route(true);return}
+  if(d.period){IMP.p=+d.period;route(true);return}
+  if(d.refill){closeModal();refillForm(d.refill);return}
+  if(d.check){closeModal();checkForm(d.check);return}
+  if(d.profile){modal(profileHTML(d.profile));return}
+  if(d.done){S.done[d.done]=!S.done[d.done];save();route(true);return}
+  if(d.sug){ask(d.sug);return}
+  if(d.delpot){confirmBox(t("del_pot"),"delPotGo",d.delpot);return}
+  if(d.delfarm){confirmBox(t("del_farm"),"delFarmGo",d.delfarm);return}
+  if(d.delmeas){confirmBox(t("del_meas"),"delMeasGo",d.delmeas);return}
+  if(d.deltrial){const x=D();x.trial=x.trial.filter(r=>r.id!==d.deltrial);save();route(true);toast(t("removed"));return}
+  if(d.delart){const x=D();x.artisans=x.artisans.filter(r=>r.id!==d.delart);save();route(true);toast(t("removed"));return}
+  const a=d.act;if(!a)return;const X=D();
+  ({close:closeModal,drawer:()=>{$("drawer").hidden=true;$("menuBtn").setAttribute("aria-expanded","false")},
+   demoOn:()=>{S.demo=true;save();route(true);toast(t("demo_on_t"))},demoOff:()=>{S.demo=false;save();route(true);toast(t("demo_off_t"))},
+   demoReset:()=>{S.demoData=makeDemo();save();route(true);toast(t("demo_reset_t"))},
+   tour:tourStart,tourEnd:()=>tourEnd(false),tourNext:()=>{if(TOUR.i<TOUR.steps.length-1){TOUR.i++;tourGo()}else tourEnd(true)},tourPrev:()=>{if(TOUR.i){TOUR.i--;tourGo()}},
+   addFarm:farmForm,addPot:()=>X.farms.length?potForm():farmForm(),addMeas:measForm,addArt:artForm,
+   delPotGo:()=>{X.pots=X.pots.filter(p=>p.id!==d.id);X.refills=X.refills.filter(r=>r.pot!==d.id);save();closeModal();route(true);toast(t("removed"))},
+   delFarmGo:()=>{const ps=X.pots.filter(p=>p.farm===d.id).map(p=>p.id);X.farms=X.farms.filter(x=>x.id!==d.id);X.trees=X.trees.filter(x=>x.farm!==d.id);X.pots=X.pots.filter(p=>p.farm!==d.id);X.refills=X.refills.filter(r=>!ps.includes(r.pot));X.measures=X.measures.filter(m=>m.farm!==d.id);save();closeModal();route(true);toast(t("removed"))},
+   delMeasGo:()=>{X.measures=X.measures.filter(m=>m.id!==d.id);save();closeModal();route(true);toast(t("removed"))},
+   wxRetry:()=>{WXSTATE="idle";loadWx(true);route(true)},simOn:()=>{S.simOff=false;save();netUI();loadWx(true);route(true)},
+   simToggle:()=>{S.simOff=!S.simOff;save();netUI();if(!S.simOff)loadWx(true);route(true)},
+   print:()=>window.print(),planEdit:()=>{PLAN.step=1;route(true)},
+   planSave:()=>{const P=PLAN,o=P.out,X=S.data;S.demo=false;const fid=uid("F");X.farms.push({id:fid,name:{en:P.name,ar:P.name},loc:{en:P.loc,ar:P.loc},joined:TODAY,trad:P.trad,mulchKg:Math.min(P.fronds*MUL.yield,o.mulchNeed)});
+     const n=Math.min(P.trees,200);for(let i=0;i<n;i++){const tid=`T-${String(X.trees.length+1).padStart(2,"0")}`;X.trees.push({id:tid,farm:fid,type:P.type,age:P.age});const pid=`YH-${String(X.pots.length+1).padStart(3,"0")}`;X.pots.push({id:pid,tree:tid,farm:fid,cap:o.cap,installed:TODAY});X.refills.push({id:uid("R"),pot:pid,date:TODAY,litres:o.cap*.85,check:null})}
+     save();toast(f(t("plan_saved"),{n:num(n)}));location.hash="#passport?"+fid},
+   chatNew:()=>{S.chat=[];save();route(true)},reload:()=>location.reload(),
+   trialCsv:()=>{const rows=X.trial.slice().sort((a,b)=>a.date<b.date?-1:1);const csv="date,condition,initial_L,added_L,remaining_L,soil_moisture_pct,temperature_C,plant_condition,notes\n"+rows.map(r=>[r.date,r.cond,r.init??"",r.added,r.remain??"",r.moist??"",r.temp??"",r.plant,`"${String(r.notes||"").replace(/"/g,'""')}"`].join(",")).join("\n");dl("Yahla-trial-lab.csv",csv,"text/csv")},
+   exportAll:()=>dl("Yahla-records.json",JSON.stringify(S.data,null,2),"application/json"),
+   wipe:()=>confirmBox(t("ab_wipe_p"),"wipeGo"),wipeGo:()=>{S.data=emptyData();save();closeModal();route(true);toast(t("removed"))}
+  }[a]||(()=>{}))();
+});
+function dl(name,txt,type){try{const u=URL.createObjectURL(new Blob([txt],{type}));const l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast(t("downloaded"))}catch(e){toast(t("err_dl"))}}
+document.addEventListener("submit",e=>{const fm=e.target,id=fm.id;if(!["farmForm","potForm","refillForm","checkForm","measForm","artForm","trialForm","learnForm","startForm","cform"].includes(id))return;e.preventDefault();const u=Object.fromEntries(new FormData(fm)),X=D();
+  if(id==="cform"){const v=$("cin").value;$("cin").value="";ask(v);return}
+  if(id==="farmForm"){if(!u.name.trim()||!u.loc.trim())return fail("ffErr","req");if(!numOk(u.trad,1,200))return fail("ffErr","bad_num");X.farms.push({id:uid("F"),name:{en:u.name.trim(),ar:u.name.trim()},loc:{en:u.loc.trim(),ar:u.loc.trim()},joined:TODAY,trad:+u.trad,mulchKg:+u.mulch||0});save();closeModal();route(true);toast(t("saved"));return}
+  if(id==="potForm"){const pid=u.id.trim().toUpperCase(),tid=u.tree.trim().toUpperCase();if(!pid||!tid)return fail("pfErr","req");if(X.pots.some(p=>p.id===pid))return fail("pfErr","dup_pot");if(!numOk(u.cap,2,40)||!numOk(u.age,0,30)||!numOk(u.litres,.1,+u.cap))return fail("pfErr","bad_num");if(u.last<u.inst)return fail("pfErr","bad_date");
+    if(!X.trees.some(x=>x.id===tid))X.trees.push({id:tid,farm:u.farm,type:u.type,age:+u.age});X.pots.push({id:pid,tree:tid,farm:u.farm,cap:+u.cap,installed:u.inst});X.refills.push({id:uid("R"),pot:pid,date:u.last,litres:+u.litres,check:null});save();closeModal();route(true);toast(t("saved"));return}
+  if(id==="refillForm"){const pid=fm.dataset.pot,p=X.pots.find(x=>x.id===pid);if(!numOk(u.litres,.1,p.cap))return fail("rfErr","bad_num");if(u.before!==""&&!numOk(u.before,0,100))return fail("rfErr","bad_num");
+    const prev=X.refills.filter(r=>r.pot===pid).sort((a,b)=>a.date<b.date?1:-1)[0];if(u.before!==""&&prev)prev.check={date:u.date,pct:+u.before};
+    X.refills.push({id:uid("R"),pot:pid,date:u.date,litres:+u.litres,check:null});save();closeModal();route(true);toast(f(t("refilled"),{p:pid}));return}
+  if(id==="checkForm"){const pid=fm.dataset.pot;if(!numOk(u.pct,0,100))return fail("ckErr","bad_num");const last=X.refills.filter(r=>r.pot===pid&&r.date<=u.date).sort((a,b)=>a.date<b.date?1:-1)[0];if(!last)return fail("ckErr","ck_nolog");last.check={date:u.date,pct:+u.pct};save();closeModal();route(true);toast(t("saved"));return}
+  if(id==="measForm"){if(!numOk(u.trad,1)||!numOk(u.yahla,0)||!numOk(u.trees,1))return fail("msErr","bad_num");if(u.to<u.from)return fail("msErr","bad_date");if(!u.how.trim())return fail("msErr","req");X.measures.push({id:uid("M"),farm:u.farm,from:u.from,to:u.to,trees:+u.trees,trad:+u.trad,yahla:+u.yahla,how:{en:u.how.trim(),ar:u.how.trim()}});save();closeModal();route(true);toast(t("saved"));return}
+  if(id==="artForm"){if(!u.name.trim()||!u.loc.trim())return fail("arErr","req");if(!numOk(u.pots,0)||!numOk(u.farms,0))return fail("arErr","bad_num");X.artisans.push({id:uid("A"),name:{en:u.name.trim(),ar:u.name.trim()},loc:{en:u.loc.trim(),ar:u.loc.trim()},pots:+u.pots,farms:+u.farms,spec:{en:u.spec.trim(),ar:u.spec.trim()},sample:false});save();closeModal();route(true);toast(t("saved"));return}
+  if(id==="trialForm"){if(!numOk(u.added,0,100))return fail("trialErr","tl_req");for(const k of ["init","remain","moist","temp"])if(u[k]!==""&&isNaN(+u[k]))return fail("trialErr","bad_num");if(u.moist!==""&&!numOk(u.moist,0,100))return fail("trialErr","bad_num");if(!u.date||u.date>TODAY)return fail("trialErr","bad_date");
+    X.trial.push({id:uid("TR"),date:u.date,cond:u.cond,init:u.init===""?null:+u.init,added:+u.added,remain:u.remain===""?null:+u.remain,moist:u.moist===""?null:+u.moist,temp:u.temp===""?null:+u.temp,plant:u.plant,notes:u.notes.trim()});save();route(true);toast(t("saved"));return}
+  if(id==="learnForm"){if(!u.text.trim())return;X.learned.push({date:TODAY,text:{en:u.text.trim(),ar:u.text.trim()}});save();route(true);toast(t("saved"));return}
+  if(id==="startForm"){if(!u.name.trim())return fail("startErr","req");if(!numOk(u.trees,1,5000)||!numOk(u.trad,1,200)||!numOk(u.age||0,0,20)||!numOk(u.fronds||0,0,100000))return fail("startErr","bad_num");
+    Object.assign(PLAN,{name:u.name.trim(),loc:u.loc,trees:+u.trees,type:u.type,age:+u.age||0,trad:+u.trad,fronds:+u.fronds||0,step:2});PROC=0;route();
+    const tick=()=>{PROC++;if(PROC<3){route(true);setTimeout(tick,450)}else{computePlan();PLAN.step=3;route(true)}};setTimeout(tick,450);return}
+});
+document.addEventListener("input",e=>{const el=e.target;if(el.dataset.mul){const v=parseFloat(el.value);if(!isNaN(v)&&v>=+el.min){MUL[el.dataset.mul]=v;$("mulOut").innerHTML=mulOut()}return}});
+document.addEventListener("change",e=>{const el=e.target;
+  if(el.dataset.pref){S.prefs[el.dataset.pref]=el.checked;save();route(true);return}
+  if(el.dataset.act==="simToggle")return;
+  if(el.id==="impFarm"){IMP.farm=el.value;route(true);return}
+  if(el.id==="ppFarm"){location.hash="#passport?"+el.value;return}});
+$("layer").addEventListener("click",e=>{if(e.target.id==="layer")closeModal()});
+$("drawer").addEventListener("click",e=>{if(e.target.id==="drawer"){$("drawer").hidden=true}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();$("drawer").hidden=true;if(TOUR.on)tourEnd(false)}});
+addEventListener("online",()=>{netUI();loadWx(true);route(true);toast(t("net_on"))});
+addEventListener("offline",()=>{netUI();route(true)});
+addEventListener("storage",()=>{});
+
+route();loadWx();
+}
