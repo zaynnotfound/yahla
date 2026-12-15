@@ -18,7 +18,7 @@ const daysBetween=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:
 const fdate=(iso,o={day:"numeric",month:"short"})=>iso?new Date(iso+"T12:00:00").toLocaleDateString(S.lang==="ar"?"ar-AE":"en-GB",o):"–";
 const wday=iso=>new Date(iso+"T12:00:00").toLocaleDateString(S.lang==="ar"?"ar-AE":"en-GB",{weekday:"short"});
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-let tt;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2800)}
+let tt;function toast(m,act){const e=$("toast");e.innerHTML=esc(m)+(act?` <button data-act="${act}">${t("undo")}</button>`:"");e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),act?6000:2800)}
 function modal(h){$("dlg").innerHTML=`<button class="x" data-act="close" aria-label="${t("close")}">×</button>`+h;$("layer").classList.add("on");setTimeout(()=>$("dlg").querySelector("input,select,button.btn")?.focus(),40)}
 function closeModal(){$("layer").classList.remove("on")}
 const online=()=>navigator.onLine&&!S.simOff;
@@ -118,12 +118,12 @@ function impact(farmId,periodDays){
 
 /* ================= illustrations ================= */
 let PID=0;
-function potSVG(pct,size=84,status){const id="pc"+(++PID),h=Math.max(0,Math.min(100,pct)),y=104-h*.74,col=status==="r"?"#D9534F":status==="a"?"#E0A021":"#2A9D8F";
+function potSVG(pct,size=84,status){const id="pc"+(++PID),h=Math.max(0,Math.min(100,pct)),y=104-h*.74,col=status==="r"?"#E0503F":status==="a"?"#F2B33D":"#18B0A8";
   return `<svg viewBox="0 0 100 112" width="${size}" height="${size*1.12}" role="img" aria-label="${num(Math.round(pct))}%"><defs><clipPath id="${id}"><path d="M30 22h40v6c14 6 22 18 22 34 0 26-20 40-42 40S8 88 8 62c0-16 8-28 22-34z"/></clipPath></defs>
-  <path d="M30 22h40v6c14 6 22 18 22 34 0 26-20 40-42 40S8 88 8 62c0-16 8-28 22-34z" fill="#EBC2A6"/>
+  <path d="M30 22h40v6c14 6 22 18 22 34 0 26-20 40-42 40S8 88 8 62c0-16 8-28 22-34z" fill="#F6D2BC"/>
   <g clip-path="url(#${id})"><rect x="0" y="${y}" width="100" height="120" fill="${col}" opacity=".88"/><path d="M0 ${y} q12 -4 25 0 t25 0 t25 0 t25 0 v6 H0z" fill="#fff" opacity=".35"/></g>
-  <path d="M30 22h40v6c14 6 22 18 22 34 0 26-20 40-42 40S8 88 8 62c0-16 8-28 22-34z" fill="none" stroke="#B85C38" stroke-width="4"/>
-  <path d="M20 58c6 2 14 3 30 3s24-1 30-3" stroke="#B85C38" stroke-width="2" opacity=".45" fill="none"/><rect x="27" y="14" width="46" height="10" rx="5" fill="#B85C38"/></svg>`}
+  <path d="M30 22h40v6c14 6 22 18 22 34 0 26-20 40-42 40S8 88 8 62c0-16 8-28 22-34z" fill="none" stroke="#C4572B" stroke-width="4"/>
+  <path d="M20 58c6 2 14 3 30 3s24-1 30-3" stroke="#B85C38" stroke-width="2" opacity=".45" fill="none"/><rect x="27" y="14" width="46" height="10" rx="5" fill="#C4572B"/></svg>`}
 function sceneSVG(){return `<svg viewBox="0 0 520 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(t("scene_alt"))}">
  <rect width="520" height="170" fill="#F3E3C8"/><circle cx="440" cy="64" r="34" fill="#E9A23B" opacity=".85"/>
  <path d="M0 164 Q130 148 260 162 T520 158 V360 H0z" fill="#DDB27A"/><path d="M0 206 Q150 196 270 208 T520 204 V360 H0z" fill="#CC9A62"/><path d="M0 286 Q160 276 290 288 T520 282 V360 H0z" fill="#B8834F"/>
@@ -143,11 +143,11 @@ function claySVG(){return `<svg viewBox="0 0 520 300" role="img" aria-label="${e
  <g font-family="inherit" font-size="15" font-weight="700" fill="#2B2420"><text x="418" y="166">${esc(t("lc_dry"))}</text><text x="10" y="166">${esc(t("lc_dry"))}</text><text x="214" y="44">${esc(t("lc_pot"))}</text></g></svg>`}
 
 /* ================= routing ================= */
-const ROUTES=[["home","n_home",ic.home,"main"],["pots","n_pots",ic.pot,"main"],["priority","n_priority",ic.tree,"main"],["refill","n_refill",ic.plan,"main"],["impact","n_impact",ic.chart,"main"],["trial","n_trial",ic.flask,"main"],
+const ROUTES=[["home","n_home",ic.home,"main"],["refill","n_refill",ic.drop,"main"],["pots","n_pots",ic.pot,"main"],["priority","n_priority",ic.tree,"main"],["impact","n_impact",ic.chart,"main"],["trial","n_trial",ic.flask,"main"],
  ["start","n_start",ic.calc,"tools"],["passport","n_passport",ic.badge,"tools"],["mulch","n_mulch",ic.leaf,"tools"],["alerts","n_alerts",ic.bell,"tools"],["ai","n_ai",ic.chat,"tools"],
  ["network","n_network",ic.hand,"community"],["y1000","n_y1000",ic.flag,"community"],["learn","n_learn",ic.book,"community"],["about","n_about",ic.info,"community"]];
-const NAVMAIN=["home","pots","refill","impact","trial","start","learn"];
-const MNAV=["home","pots","refill","impact"];
+const NAVMAIN=["home","refill","pots","impact","learn"];
+const MNAV=["home","refill","pots","impact"];
 const cur=()=>{const h=(location.hash||"#home").slice(1).split("?")[0];return ROUTES.some(r=>r[0]===h)?h:"home"};
 function shell(){const r=cur(),ar=S.lang==="ar";document.documentElement.lang=S.lang;document.documentElement.dir=ar?"rtl":"ltr";document.documentElement.classList.toggle("big",!!S.big);
   $("nav").innerHTML=ROUTES.filter(x=>NAVMAIN.includes(x[0])).map(([k,l])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${t(l)}</a>`).join("");
@@ -157,7 +157,7 @@ function shell(){const r=cur(),ar=S.lang==="ar";document.documentElement.lang=S.
   $("bigBtn").textContent=S.big?"A−":"A+";$("bigBtn").setAttribute("aria-pressed",!!S.big);$("bigBtn").setAttribute("aria-label",t(S.big?"big_off":"big_on"));$("bigBtn").title=t(S.big?"big_off":"big_on");
   $("demoBtn").setAttribute("aria-pressed",!!S.demo);$("demoL").textContent=t("demo_mode");$("demoBtn").title=t(S.demo?"demo_on_t":"demo_off_t");
   $("tourBtn").innerHTML=ic.play+" "+t("tour_b");$("menuBtn").setAttribute("aria-label",t("more"));$("drawerH").textContent=t("all_sections");
-  $("skipL").textContent=t("skip");
+  $("skipL").textContent=t("skip");$("askL").textContent=t("ask_b");$("chatH").textContent=t("ask_b");$("chatX").setAttribute("aria-label",t("chat_close"));
   $("demobar").hidden=!S.demo;$("demobar").innerHTML=`<div class="wrap">${ic.info}<span>${t("demo_bar")}</span><button data-act="demoOff">${t("demo_off_b")}</button><button data-act="demoReset">${t("demo_reset")}</button></div>`;
   netUI();
   $("foot").innerHTML=`<div><h4>Yahla · يحلة</h4><p>${t("foot_p")}</p></div>`+["main","tools","community"].map(g=>`<div><h4>${t("g_"+g)}</h4>${ROUTES.filter(x=>x[3]===g).map(([k,l])=>`<a href="#${k}">${t(l)}</a>`).join("")}</div>`).join("");
@@ -165,10 +165,12 @@ function shell(){const r=cur(),ar=S.lang==="ar";document.documentElement.lang=S.
 }
 function netUI(){const b=$("netbar");if(!online()){b.hidden=false;b.className="netbar";b.innerHTML=`${t(S.simOff?"net_sim":"net_off")} ${S.simOff?`<button class="lnk" style="color:#fff" data-act="simOn">${t("net_back")}</button>`:""}`}else b.hidden=true}
 let RENDERING=false;
-function route(keep){const y=scrollY;shell();PID=0;const v=({home:vHome,pots:vPots,priority:vPriority,refill:vRefill,impact:vImpact,trial:vTrial,start:vStart,passport:vPassport,mulch:vMulch,alerts:vAlerts,ai:vAI,network:vNetwork,y1000:vY1000,learn:vLearn,about:vAbout}[cur()]);
+function route(keep){if(cur()==="ai"&&location.hash.startsWith("#ai")){history.replaceState(null,"","#"+(LASTPAGE||"home"));openChat()}const y=scrollY;shell();PID=0;const v=({home:vHome,pots:vPots,priority:vPriority,refill:vRefill,impact:vImpact,trial:vTrial,start:vStart,passport:vPassport,mulch:vMulch,alerts:vAlerts,ai:vAI,network:vNetwork,y1000:vY1000,learn:vLearn,about:vAbout}[cur()]);
   try{$("view").innerHTML=v()}catch(e){console.error(e);$("view").innerHTML=`<div class="wrap ph"><div class="empty"><b>${t("err_view")}</b><button class="btn" data-act="reload">${t("retry")}</button></div></div>`}
-  const m=$("msgs");if(m)m.scrollTop=m.scrollHeight;if(keep)scrollTo(0,y)}
-addEventListener("hashchange",()=>{route();scrollTo(0,0);$("drawer").hidden=true;if(TOUR.on)tourSpot()});
+  const ph=$("view").querySelector(".ph");if(ph&&cur()!=="home")ph.insertAdjacentHTML("beforeend",tipBox(cur()));
+  const ht=$("view").querySelector("#how .sh");if(ht)ht.insertAdjacentHTML("afterend",tipBox("home"));
+  renderChat();LASTPAGE=cur();if(keep)scrollTo(0,y)}
+addEventListener("hashchange",()=>{if(location.hash.startsWith("#ai")){route();return}route();scrollTo(0,0);$("drawer").hidden=true;if(TOUR.on)tourSpot()});
 
 /* ================= small components ================= */
 const statusChip=s=>`<span class="chip ${s}"><span class="dot ${s}"></span>${t("st_"+s)}</span>`;
@@ -179,29 +181,73 @@ const treeLabel=tr=>tr?`${tr.id} · ${t("ty_"+tr.type)}`:"–";
 function emptyBox(msg,cta){return `<div class="empty">${ic.pot}<b>${msg}</b><p>${t("empty_p")}</p><div class="row" style="justify-content:center">${cta||""}<button class="btn ghost sm" data-act="demoOn">${t("demo_on_b")}</button></div></div>`}
 
 /* ================= views ================= */
-function vHome(){const d=D(),st=allStates(),pr=priority(),im=impact(null,30),need=pr.filter(x=>x.lvl==="r"),next=pr[0];
-  const savedShown=im.measN?im.measSaved:im.calcSaved,savedKind=im.measN?"m":"c";
-  const w=W();
-  if(!d.pots.length&&!S.demo)return `<div class="wrap">${heroBlock(null)}<div style="margin-top:22px">${emptyBox(t("empty_home"),`<a class="btn" href="#start">${ic.calc} ${t("start_b")}</a>`)}</div>${strip()}</div>`;
-  return `<div class="wrap">${heroBlock({savedShown,savedKind,need,next,im})}
-  <section class="sec" id="kpis" style="padding-top:26px"><div class="sh"><div><h2>${t("dash_h")}</h2><p>${t("dash_p")}</p></div>${demoChip()}</div>
-  <div class="kpis">${[[num(d.trees.length),t("kp_trees")],[num(d.pots.length),t("kp_pots")],[L(im.calcSaved),t("kp_est"),"c"],[im.measN?L(im.measSaved):"–",t("kp_ver"),"m"],[num(d.farms.length),t("kp_farms")],[num(d.farms.reduce((a,x)=>a+(x.mulchKg||0),0))+" "+t("u_kg"),t("kp_mulch")]].map(([b,s,k])=>`<div class="kpi"><b>${b}</b><span>${s}</span>${k?kindChip(k):""}</div>`).join("")}</div>
-  <div class="card pad" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2 class="ct" style="margin:0">${t("up_h")}</h2><a class="lnk" href="#refill">${t("open_plan")}</a></div><div class="row" style="margin-top:10px;gap:8px">${upcoming().map(x=>`<span class="chip ${x.n?"a":"g"}">${x.label}: ${x.n?f(t("up_n"),{n:num(x.n)}):t("up_0")}</span>`).join("")}</div></div></section>
-  <section class="sec" id="compare" style="padding-top:8px"><div class="card pad"><div class="sh"><div><h2>${t("cmp_h")}</h2><p>${f(t("cmp_p"),{d:num(im.days),n:num(im.trees)})}</p></div>${kindChip("c")}</div>
-   <div class="cmp"><div class="vsbars">${vsb(t("cmp_trad"),im.trad,im.trad,"#D9824F")}${vsb(t("cmp_yahla"),im.yah,im.trad,"#2A9D8F")}<p class="note">${t("cmp_how")}</p></div>
-   <div style="display:grid;gap:8px"><span class="eyebrow">${t("cmp_saved")}</span><div class="bigsave">${L(im.calcSaved)}</div><b style="font-size:20px;color:var(--palm)">${f(t("cmp_pct"),{p:num(im.calcPct)})}</b>
+function vHome(){const d=D(),im=impact(null,30);
+  const empty=!d.pots.length&&!S.demo;
+  const saved=im.measN?im.measSaved:im.calcSaved,kind=im.measN?"m":"c";
+  return `<div class="wrap">${heroBlock()}
+  ${empty?`<section class="sec" id="today">${emptyBox(t("empty_home"),`<a class="btn" href="#start">${ic.calc} ${t("start_b")}</a>`)}</section>`:todayCard()}
+  ${howBlock()}
+  ${empty?"":`<section class="sec" id="kpis"><div class="sh"><div><h2>${t("dash_h")}</h2><p>${t("dash_p")}</p></div>${demoChip()}</div>
+   <div class="k2">${[[ic.drop,"aqua",L(saved),t("k2_saved"),kind],[ic.tree,"leaf",num(d.trees.length),t("k2_trees")],[ic.pot,"clay",num(d.pots.length),t("k2_pots")],[ic.leaf,"gold",num(d.farms.reduce((a,x)=>a+(x.mulchKg||0),0))+" "+t("u_kg"),t("k2_mulch")]].map(([i,c,b,s,k])=>`<div class="k2i"><span class="k2c ${c}">${i}</span><div><b>${b}</b><span>${s}</span>${k?kindChip(k):""}</div></div>`).join("")}</div>
+   <div class="card pad" id="compare" style="margin-top:18px"><div class="sh"><div><h2 class="ct" style="margin:0">${t("cmp_h")}</h2><p class="note">${f(t("cmp_p"),{d:num(im.days),n:num(im.trees)})}</p></div>${kindChip("c")}</div>
+   <div class="cmp"><div class="vsbars">${vsb(t("cmp_trad"),im.trad,im.trad,"var(--clay)")}${vsb(t("cmp_yahla"),im.yah,im.trad,"var(--aqua)")}<p class="note">${t("cmp_how")}</p></div>
+   <div style="display:grid;gap:8px;align-content:start"><span class="eyebrow">${t("cmp_saved")}</span><div class="bigsave">${L(im.calcSaved)}</div><b style="font-size:20px;color:var(--leaf)">${f(t("cmp_pct"),{p:num(im.calcPct)})}</b>
    <div class="row">${im.measN?`${kindChip("m")}<span class="note">${f(t("cmp_meas"),{s:L(im.measSaved),p:num(im.measPct),n:num(im.measN)})}</span>`:`<span class="note">${t("cmp_nomeas")}</span>`}</div>
-   <div class="row">${kindChip("p")}<span class="note">${f(t("cmp_proj"),{l:L(im.proj)})}</span></div></div></div></div></section>
-  <section class="sec" style="padding-top:8px"><div class="sh"><div><h2>${t("pr_h")}</h2><p>${t("pr_p")}</p></div><a class="lnk" href="#priority">${t("see_all")}</a></div><ol class="plist">${pr.slice(0,3).map((x,i)=>pItem(x,i)).join("")}</ol></section>
-  ${strip()}</div>`}
-function heroBlock(o){const w=W();return `<section class="hero" id="hero"><div class="hcopy"><span class="eyebrow" style="color:#F2C9A8">${t("h_kick")}</span><h1>${t("h_h")}</h1><p>${t("h_p")}</p><div class="row"><a class="btn terra" href="#start">${ic.calc} ${t("start_b")}</a><button class="btn ghost" data-act="tour">${ic.play} ${t("tour_b")}</button></div></div>
- <div style="display:grid;gap:14px">${o?`<div class="three" id="three"><div class="q"><small>${t("q1")}</small><b>${L(o.savedShown)}</b>${kindChip(o.savedKind)}</div><div class="q"><small>${t("q2")}</small><b style="color:${o.need.length?"var(--red)":"var(--ok)"}">${num(o.need.length)}</b><span class="note">${o.need.length?o.need.slice(0,2).map(x=>x.tr.id).join(", "):t("q2_none")}</span></div><div class="q"><small>${t("q3")}</small><span style="font-weight:700">${o.next?nextAction(o.next):t("q3_none")}</span>${o.next?`<button class="btn sm act" data-refill="${o.next.p.id}">${ic.drop} ${t("log_refill")}</button>`:""}</div></div>`:""}
- <div class="scene">${sceneSVG()}</div></div></section>`}
+   <div class="row">${kindChip("p")}<span class="note">${f(t("cmp_proj"),{l:L(im.proj)})}</span></div></div></div></div></section>`}
+  ${judgeBlock()}</div>`}
+function heroBlock(){return `<section class="hero4" id="hero"><div class="h4copy"><span class="h4k">${t("h_kick")}</span><h1>${t("h_h")}</h1><p>${t("h_p")}</p>
+ <div class="row"><a class="btn gold big" href="#refill">${ic.drop} ${t("h_b1")}</a><button class="btn glass big" data-act="tour">${ic.play} ${t("tour_b")}</button></div>
+ <button class="lnk h4j" data-act="toJudge">${t("j_h")}</button></div><div class="h4art">${heroSVG()}</div></section>`}
+function todayCard(){const pr=priority(),need=pr.filter(x=>x.lvl==="r"),soon=pr.filter(x=>x.lvl==="a"),list=(need.length?need:soon).slice(0,5),tom=W().days[1];
+ return `<section class="sec" id="today"><div class="today"><div class="tdh"><div><span class="eyebrow">${fdate(TODAY,{weekday:"long",day:"numeric",month:"long"})}</span><h2>${t("td_h")}</h2></div>${tom?`<span class="wxpill">${ic.sun} ${t("tomorrow")}: ${num(tom.tmax)}°</span>`:""}</div>
+ <p class="tdbig ${need.length?"r":"g"}">${need.length?f(t("td_n"),{n:num(need.length)}):t("td_none")}</p>
+ ${list.length?`<ul class="tlist">${list.map(x=>`<li class="titem ${x.lvl}"><span class="tav">${potSVG(x.pct,40,x.lvl)}</span><div class="ttx"><b>${esc(x.tr.id)} · ${t("ty_"+x.tr.type)}</b><span>${f(t("td_pot"),{p:esc(x.p.id),pct:num(x.pct)})}</span><small>${esc(farmName(x.p.farm))}</small></div><button class="btn big fillb" data-fill="${x.p.id}">${ic.check} ${t("fill_q")}</button></li>`).join("")}</ul>`:""}
+ <div class="row" style="justify-content:space-between">${need.length&&soon.length?`<span class="note">${f(t("td_soon"),{n:num(soon.length)})}</span>`:"<span></span>"}<a class="lnk" href="#refill">${t("td_all")}</a></div></div></section>`}
+function howBlock(){const st=[["hw1",stepArt(1),"clay"],["hw2",stepArt(2),"gold"],["hw3",stepArt(3),"aqua"]];
+ return `<section class="sec" id="how"><div class="sh"><div><h2>${t("hw_h")}</h2><p>${t("hw_p")}</p></div></div><ol class="steps3">${st.map(([k,a,c],i)=>`<li class="st3 ${c}"><div class="st3a">${a}<span class="st3n">${num(i+1)}</span></div><h3>${t(k)}</h3><p>${t(k+"_p")}</p></li>`).join("")}</ol></section>`}
+function judgeBlock(){return `<section class="sec" id="judges"><div class="judge"><div class="jh"><span class="jb">${ic.badge}</span><div><h2>${t("j_h")}</h2><p>${t("j_p")}</p></div></div>
+ <div class="jgrid">${[["j_prob","clay",ic.sun],["j_sol","aqua",ic.pot],["j_new","gold",ic.hand],["j_ev","leaf",ic.flask]].map(([k,c,i])=>`<div class="jc ${c}"><span class="k2c ${c}">${i}</span><h3>${t(k)}</h3><p>${t(k+"_p")}</p></div>`).join("")}</div>
+ <div class="jtry"><h3>${t("j_try")}</h3><ol>${["j_t1","j_t2","j_t3","j_t4","j_t5"].map(k=>`<li>${t(k)}</li>`).join("")}</ol><div class="row"><button class="btn" data-act="tour">${ic.play} ${t("tour_b")}</button><button class="btn ghost" data-act="chatOpen">${ic.chat} ${t("ask_b")}</button></div></div></div><div style="margin-top:26px">${strip()}</div></section>`}
+function heroSVG(){const lab=(x,y,txt,lx,ly)=>{const w=Math.max(90,txt.length*(S.lang==="ar"?7.2:7.6)+30);return `<line x1="${x+w/2}" y1="${y+15}" x2="${lx}" y2="${ly}" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" opacity=".9"/><circle cx="${lx}" cy="${ly}" r="4.5" fill="#fff" stroke="#0E4B5A" stroke-width="2"/><g><rect x="${x}" y="${y}" width="${w}" height="30" rx="15" fill="#fff" opacity=".96"/><text x="${x+w/2}" y="${y+20}" text-anchor="middle" font-size="14" font-weight="700" fill="#0E4B5A" font-family="inherit">${esc(txt)}</text></g>`};
+ return `<svg viewBox="0 0 600 440" role="img" aria-label="${esc(t("scene_alt"))}" preserveAspectRatio="xMidYMid meet"><defs>
+ <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".6" stop-color="#FFF1DC"/></linearGradient>
+ <radialGradient id="hsun"><stop offset="0" stop-color="#FFE29A"/><stop offset="1" stop-color="#F59E42"/></radialGradient>
+ <linearGradient id="hd1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C98E"/><stop offset="1" stop-color="#E7B06C"/></linearGradient>
+ <linearGradient id="hd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9AE66"/><stop offset="1" stop-color="#D99A52"/></linearGradient>
+ <linearGradient id="hsoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9693C"/><stop offset="1" stop-color="#6B3B21"/></linearGradient>
+ <linearGradient id="hpot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C45A2C"/><stop offset=".45" stop-color="#EE8E58"/><stop offset="1" stop-color="#B24E24"/></linearGradient>
+ <linearGradient id="hwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EE0D2"/><stop offset="1" stop-color="#0E8F8A"/></linearGradient>
+ <linearGradient id="hleaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FBF7A"/><stop offset="1" stop-color="#1D6B45"/></linearGradient>
+ <clipPath id="hpc"><path d="M168 252h64v6c40 12 62 44 62 84 0 52-40 78-94 78s-94-26-94-78c0-40 22-72 62-84z"/></clipPath></defs>
+ <rect width="600" height="440" fill="url(#hs)"/>
+ <circle cx="470" cy="92" r="76" fill="#FFD27A" opacity=".28"/><circle cx="470" cy="92" r="46" fill="url(#hsun)"/>
+ <path d="M0 200 Q120 168 250 188 T600 176 V260 H0z" fill="url(#hd1)" opacity=".8"/>
+ <path d="M0 230 Q160 206 320 226 T600 218 V260 H0z" fill="url(#hd2)"/>
+ <path d="M0 246 Q150 238 300 246 T600 242 V440 H0z" fill="url(#hsoil)"/>
+ <g fill="#C8885A" opacity=".35">${Array.from({length:40},(_,i)=>`<circle cx="${(i*67)%600}" cy="${270+((i*37)%160)}" r="${1.5+(i%3)}"/>`).join("")}</g>
+ <g stroke="#F0D7B5" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".85"><path d="M420 248 C424 290 404 320 356 344 C330 356 312 352 300 360"/><path d="M424 252 C440 300 470 330 520 352"/><path d="M418 262 C400 300 380 312 340 312"/><path d="M426 270 C430 330 440 370 430 410"/><path d="M356 344 C350 370 330 384 312 392"/></g>
+ <g transform="translate(422 248)"><path d="M0 0 C-6 -46 -4 -100 -14 -156" stroke="#7A4E2C" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <g stroke="#5E3A1F" stroke-width="2" opacity=".55">${[-20,-44,-68,-92,-116,-138].map((y,i)=>`<path d="M${-7-i*1.4} ${y} l12 -4"/>`).join("")}</g>
+  <g transform="translate(-14 -156)" fill="url(#hleaf)"><path d="M0 0 C-50 -24 -96 -6 -124 34 C-80 6 -40 4 0 8z"/><path d="M0 0 C50 -28 104 -14 130 26 C84 2 42 2 0 8z"/><path d="M0 -2 C-18 -48 -60 -76 -100 -78 C-60 -52 -32 -30 -4 4z"/><path d="M0 -2 C22 -50 64 -72 104 -70 C64 -48 34 -28 4 4z"/><path d="M0 2 C-30 10 -62 40 -72 82 C-46 48 -24 30 2 10z" opacity=".9"/><path d="M0 2 C32 10 66 40 78 80 C50 48 26 30 -2 10z" opacity=".9"/><circle cx="-6" cy="14" r="6" fill="#B5652B"/><circle cx="6" cy="16" r="6" fill="#C9772F"/><circle cx="0" cy="22" r="6" fill="#A3561F"/></g></g>
+ <g stroke-width="5" stroke-linecap="round">${Array.from({length:22},(_,i)=>{const x=84+i*10.5,y=240+(i%3)*3;return `<path d="M${x} ${y} l${12+(i%4)*2} ${-4+(i%5)}" stroke="${["#D9A441","#B9802F","#E7BE62"][i%3]}"/>`}).join("")}</g>
+ <path d="M168 252h64v6c40 12 62 44 62 84 0 52-40 78-94 78s-94-26-94-78c0-40 22-72 62-84z" fill="url(#hpot)"/>
+ <g clip-path="url(#hpc)"><rect x="100" y="318" width="200" height="110" fill="url(#hwat)"/><path d="M100 318 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 v8 H100z" fill="#fff" opacity=".35"/></g>
+ <path d="M168 252h64v6c40 12 62 44 62 84 0 52-40 78-94 78s-94-26-94-78c0-40 22-72 62-84z" fill="none" stroke="#8E3E1C" stroke-width="4"/>
+ <path d="M128 300 c18 8 126 8 144 0" stroke="#FFE1CC" stroke-width="3" opacity=".45" fill="none"/>
+ <rect x="158" y="222" width="84" height="18" rx="9" fill="#8E3E1C"/><rect x="164" y="238" width="72" height="16" rx="4" fill="#B24E24"/>
+ <g fill="#5EE0D2">${[[306,330,5],[322,342,4],[338,352,3.5],[96,346,5],[80,360,4],[68,374,3],[300,380,4],[318,394,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>
+ ${lab(20,140,t("lab_mulch"),110,240)}${lab(14,296,t("lab_pot"),104,340)}${lab(340,398,t("lab_root"),330,352)}
+ </svg>`}
+function stepArt(n){const soil=`<path d="M0 62 Q50 56 100 62 T200 60 V130 H0z" fill="#A9693C"/><path d="M0 62 Q50 56 100 62 T200 60" stroke="#7E4A28" stroke-width="2" fill="none"/>`;
+ const pot=`<path d="M86 50h28v5c16 5 26 18 26 34 0 22-17 32-40 32s-40-10-40-32c0-16 10-29 26-34z" fill="#E07B45" stroke="#8E3E1C" stroke-width="3"/><path d="M62 96c10 6 66 6 76 0-2 14-16 22-38 22s-36-8-38-22z" fill="#2FB8AE"/><rect x="82" y="44" width="36" height="9" rx="4.5" fill="#8E3E1C"/>`;
+ if(n===1)return `<svg viewBox="0 0 200 130" aria-hidden="true"><rect width="200" height="62" fill="#FCE3D2"/>${soil}${pot}<path d="M150 14v28M140 32l10 12 10-12" stroke="#B24E24" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 60c0-14 4-28 2-40M30 22c-8-6-18-4-22 2 8-2 14 0 22 4M30 22c8-8 18-8 24-2-8-2-16 0-24 4" stroke="#2F8F5B" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`;
+ if(n===2)return `<svg viewBox="0 0 200 130" aria-hidden="true"><rect width="200" height="62" fill="#FFF0CC"/>${soil}${pot}<g stroke-width="5" stroke-linecap="round">${Array.from({length:14},(_,i)=>`<path d="M${22+i*12} ${56+(i%3)*2} l${12+(i%3)*3} ${-3+(i%4)}" stroke="${["#D9A441","#B9802F","#E7BE62"][i%3]}"/>`).join("")}</g><path d="M150 12 c-20 6 -34 18 -40 34 M150 12 c6 14 4 26 -6 36" stroke="#2F8F5B" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+ return `<svg viewBox="0 0 200 130" aria-hidden="true"><rect width="200" height="130" fill="#DDF4F3"/><rect x="66" y="10" width="68" height="112" rx="12" fill="#0E4B5A"/><rect x="72" y="22" width="56" height="88" rx="6" fill="#fff"/><path d="M90 40h20v3c9 3 14 10 14 18 0 12-9 17-24 17s-24-5-24-17c0-8 5-15 14-18z" fill="#E07B45"/><path d="M78 62c6 4 38 4 44 0-1 9-10 14-22 14s-21-5-22-14z" fill="#2FB8AE"/><rect x="78" y="86" width="44" height="14" rx="7" fill="#2E8B57"/><path d="M92 93l5 4 8-8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="160" cy="40" r="6" fill="#2FB8AE"/><circle cx="172" cy="58" r="4" fill="#2FB8AE"/><circle cx="38" cy="50" r="5" fill="#2FB8AE"/></svg>`}
 function nextAction(x){return x.lvl==="r"?f(t("na_r"),{tr:x.tr.id,pot:x.p.id}):x.lvl==="a"?f(t("na_a"),{tr:x.tr.id}):t("na_g")}
 function vsb(lab,v,mx,c){return `<div class="vsb"><div class="lab"><span>${lab}</span><span>${L(v)}</span></div><div class="tr"><i style="width:${mx?Math.max(2,v/mx*100):0}%;background:${c}"></i></div></div>`}
 function upcoming(){const pots=allStates().map(s=>({...s}));const out=[];for(let i=0;i<3;i++){let n=0;for(const s of pots){const usedBy=s.remain-(i)*s.perDay*wf(i)/wf(0);if(usedBy/s.p.cap<.25)n++}out.push({label:i===0?t("today"):i===1?t("tomorrow"):wday(addDays(TODAY,i)),n})}return out}
 function strip(){const d=D();return `<section class="sec" id="feas" style="padding-top:8px"><div class="sh"><h2>${t("fe_h")}</h2></div><div class="strip"><div><small>${t("fe_reach")}</small><b>${f(t("fe_reach_b"),{f:num(d.farms.length),t:num(d.trees.length),a:num(d.artisans.length)})}</b><p>${t("fe_reach_p")}</p></div><div><small>${t("fe_time")}</small><b>${t("fe_time_b")}</b><p>${t("fe_time_p")}</p></div><div><small>${t("fe_fit")}</small><b>${t("fe_fit_b")}</b><p>${t("fe_fit_p")}</p></div></div></section>`}
-function pItem(x,i){return `<li class="pitem ${x.lvl}"><span class="pnum">${num(i+1)}</span><div><div class="row" style="gap:8px"><h3>${esc(x.tr.id)} · ${t("ty_"+x.tr.type)}</h3>${statusChip(x.lvl)}<span class="note">${esc(x.p.id)} · ${esc(farmName(x.p.farm))}</span></div><ul>${x.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div><div class="row" style="gap:6px"><button class="btn sm ${x.lvl==="g"?"ghost":""}" data-refill="${x.p.id}">${ic.drop} ${t("log_refill")}</button><button class="lnk" data-check="${x.p.id}">${t("log_check")}</button></div></li>`}
+function pItem(x,i){return `<li class="pitem ${x.lvl}"><span class="pnum">${num(i+1)}</span><div><div class="row" style="gap:8px"><h3>${esc(x.tr.id)} · ${t("ty_"+x.tr.type)}</h3>${statusChip(x.lvl)}<span class="note">${esc(x.p.id)} · ${esc(farmName(x.p.farm))}</span></div><ul>${x.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div><div class="row" style="gap:8px"><button class="btn ${x.lvl==="g"?"ghost":""}" data-fill="${x.p.id}">${ic.check} ${t("fill_q")}</button><button class="lnk" data-refill="${x.p.id}">${t("log_refill")}</button><button class="lnk" data-check="${x.p.id}">${t("log_check")}</button></div></li>`}
 
 function vPriority(){const pr=priority();return `<div class="wrap ph"><h1>${t("pr_h")}</h1><p>${t("pr_long")}</p><div class="legend" style="margin-top:12px"><span><i class="dot r"></i>${t("pl_r")}</span><span><i class="dot a"></i>${t("pl_a")}</span><span><i class="dot g"></i>${t("pl_g")}</span></div></div>
   <div class="wrap" style="padding:16px 22px 20px">${pr.length?`<ol class="plist">${pr.map(pItem).join("")}</ol>`:emptyBox(t("empty_pots"),`<button class="btn" data-act="addPot">${ic.plus} ${t("reg_pot")}</button>`)}<p class="note" style="margin-top:14px">${t("pr_note")}</p></div>`}
@@ -213,7 +259,7 @@ function vPots(){const d=D(),st=allStates();const tab=S.tab||"pots";
 function potsTab(st){return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><div class="legend"><span><i class="dot g"></i>${t("lg_g")}</span><span><i class="dot a"></i>${t("lg_a")}</span><span><i class="dot r"></i>${t("lg_r")}</span></div><button class="btn" data-act="addPot" ${D().farms.length?"":"disabled"}>${ic.plus} ${t("reg_pot")}</button></div>
  ${!D().farms.length?emptyBox(t("empty_farm"),`<button class="btn" data-act="addFarm">${ic.plus} ${t("add_farm")}</button>`):st.length?`<div class="pots">${st.map(s=>`<article class="pot ${s.status}">${potSVG(s.pct,76,s.status)}<div><span class="id">${esc(s.p.id)}</span><h3>${esc(s.tr.id)} · ${t("ty_"+s.tr.type)}</h3><span class="note">${esc(farmName(s.p.farm))} · ${num(s.p.cap)} ${t("u_l")}</span>
   <div class="lv">${s.last?`≈ ${num(s.pct)}%`:"–"} ${statusChip(s.status)}</div><div class="why">${s.last?(s.measured?f(t("pc_meas"),{d:fdate(s.chk.date)}):f(t("pc_est"),{d:fdate(s.last.date),l:num(s.last.litres,1)})):t("why_nolog")}</div>
-  <div class="acts"><button class="btn sm ${s.status==="g"?"ghost":""}" data-refill="${s.p.id}">${ic.drop} ${t("log_refill")}</button><button class="lnk" data-check="${s.p.id}">${t("log_check")}</button><button class="lnk" data-profile="${s.p.id}">${t("profile")}</button></div></div></article>`).join("")}</div>`:emptyBox(t("empty_pots"),`<button class="btn" data-act="addPot">${ic.plus} ${t("reg_pot")}</button>`)}
+  <div class="acts"><button class="btn sm ${s.status==="g"?"ghost":""}" data-fill="${s.p.id}">${ic.check} ${t("fill_q")}</button><button class="lnk" data-refill="${s.p.id}">${t("log_refill")}</button><button class="lnk" data-check="${s.p.id}">${t("log_check")}</button><button class="lnk" data-profile="${s.p.id}">${t("profile")}</button></div></div></article>`).join("")}</div>`:emptyBox(t("empty_pots"),`<button class="btn" data-act="addPot">${ic.plus} ${t("reg_pot")}</button>`)}
  <p class="note" style="margin-top:14px">${t("pots_how")}</p>`}
 function farmsTab(){const d=D();return `<div class="row" style="justify-content:flex-end;margin-bottom:14px"><button class="btn" data-act="addFarm">${ic.plus} ${t("add_farm")}</button></div>${d.farms.length?`<div class="grid g3">${d.farms.map(fm=>{const im=impact(fm.id,30);return `<div class="card pad" style="display:grid;gap:8px"><h3>${esc(Lx(fm.name))}</h3><span class="note">${ic.map} ${esc(Lx(fm.loc))} · ${f(t("since"),{d:fdate(fm.joined)})}</span><div class="row" style="gap:6px"><span class="chip w">${f(t("n_trees"),{n:num(im.trees)})}</span><span class="chip w">${f(t("n_pots_c"),{n:num(im.pots)})}</span></div><span class="note">${f(t("usual"),{l:num(fm.trad)})}</span><div class="row"><a class="btn sm ghost" href="#passport?${fm.id}">${ic.badge} ${t("n_passport")}</a><button class="lnk red" data-delfarm="${fm.id}">${t("remove")}</button></div></div>`}).join("")}</div>`:emptyBox(t("empty_farm"),`<button class="btn" data-act="addFarm">${ic.plus} ${t("add_farm")}</button>`)}`}
 function histTab(){const d=D(),rs=d.refills.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,60);return rs.length?`<div class="card pad tblw"><table class="tbl"><thead><tr><th>${t("h_date")}</th><th>${t("h_pot")}</th><th>${t("h_tree")}</th><th>${t("h_added")}</th><th>${t("h_check")}</th></tr></thead><tbody>${rs.map(r=>{const p=d.pots.find(x=>x.id===r.pot)||{};return `<tr><td>${fdate(r.date)}</td><td><b>${esc(r.pot)}</b></td><td>${esc(p.tree||"–")}</td><td>${num(r.litres,1)} ${t("u_l")}</td><td>${r.check?`${num(r.check.pct)}% · ${fdate(r.check.date)}`:"–"}</td></tr>`}).join("")}</tbody></table></div>`:emptyBox(t("empty_hist"),"")}
@@ -269,8 +315,8 @@ function vImpact(){const d=D(),im=impact(IMP.farm||null,IMP.p),weeks=weekly(IMP.
    <select class="inp" style="width:auto;min-width:220px" id="impFarm"><option value="">${t("all_farms")}</option>${d.farms.map(fm=>`<option value="${fm.id}" ${IMP.farm===fm.id?"selected":""}>${esc(Lx(fm.name))}</option>`).join("")}</select></div>
   <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[[L(im.trad),t("im_trad"),"c"],[L(im.yah),t("im_yah"),"c"],[L(im.calcSaved),f(t("im_saved"),{p:num(im.calcPct)}),"c"],[im.measN?L(im.measSaved):"–",im.measN?f(t("im_meas"),{p:num(im.measPct),d:num(im.measDays)}):t("im_meas_none"),"m"]].map(([b,s,k])=>`<div class="kpi"><b>${b}</b><span>${s}</span>${kindChip(k)}</div>`).join("")}</div>
   <p class="note">${f(t("im_period"),{d:num(im.days),n:num(im.trees),p:num(im.pots)})}</p>
-  <div class="grid g2" style="align-items:start"><div class="card pad"><h2 class="ct">${t("im_weekly")}</h2><div class="chart"><div class="cbars">${weeks.map(w=>`<div class="cgrp" title="${w.label}"><i style="height:${w.t/mx*100}%;background:#D9824F"></i><i style="height:${w.y/mx*100}%;background:#2A9D8F"></i></div>`).join("")}</div><div class="cx">${weeks.map(w=>`<span>${w.label}</span>`).join("")}</div></div>
-    <div class="legend" style="margin-top:8px"><span><i class="dot" style="background:#D9824F"></i>${t("cmp_trad")}</span><span><i class="dot" style="background:#2A9D8F"></i>${t("cmp_yahla")}</span>${kindChip("c")}</div></div>
+  <div class="grid g2" style="align-items:start"><div class="card pad"><h2 class="ct">${t("im_weekly")}</h2><div class="chart"><div class="cbars">${weeks.map(w=>`<div class="cgrp" title="${w.label}"><i style="height:${w.t/mx*100}%;background:var(--clay)"></i><i style="height:${w.y/mx*100}%;background:var(--aqua)"></i></div>`).join("")}</div><div class="cx">${weeks.map(w=>`<span>${w.label}</span>`).join("")}</div></div>
+    <div class="legend" style="margin-top:8px"><span><i class="dot" style="background:var(--clay)"></i>${t("cmp_trad")}</span><span><i class="dot" style="background:var(--aqua)"></i>${t("cmp_yahla")}</span>${kindChip("c")}</div></div>
    <div class="card pad"><h2 class="ct">${t("im_farms")}</h2><div class="tblw"><table class="tbl"><thead><tr><th>${t("h_farm")}</th><th>${t("im_trees")}</th><th>${t("im_saved_s")}</th><th>${t("k_m")}</th></tr></thead><tbody>${d.farms.map(fm=>{const x=impact(fm.id,IMP.p);return `<tr><td><b>${esc(Lx(fm.name))}</b></td><td>${num(x.trees)}</td><td>${L(x.calcSaved)} <span class="note">(${num(x.calcPct)}%)</span></td><td>${x.measN?`${L(x.measSaved)} <span class="note">(${num(x.measPct)}%)</span>`:"–"}</td></tr>`}).join("")}<tr><td><b>${t("im_comm")}</b></td><td><b>${num(impact(null,IMP.p).trees)}</b></td><td><b>${L(impact(null,IMP.p).calcSaved)}</b></td><td><b>${impact(null,IMP.p).measN?L(impact(null,IMP.p).measSaved):"–"}</b></td></tr></tbody></table></div></div></div>
   <div class="card pad"><div class="row" style="justify-content:space-between"><h2 class="ct" style="margin:0">${t("im_meas_h")}</h2><button class="btn sm" data-act="addMeas" ${d.farms.length?"":"disabled"}>${ic.plus} ${t("im_add")}</button></div><p class="note" style="margin:6px 0 10px">${t("im_meas_p")}</p>
    ${d.measures.length?`<div class="tblw"><table class="tbl"><thead><tr><th>${t("h_farm")}</th><th>${t("h_period")}</th><th>${t("im_trees")}</th><th>${t("cmp_trad")}</th><th>${t("cmp_yahla")}</th><th>${t("im_saved_s")}</th><th>${t("h_how")}</th><th></th></tr></thead><tbody>${d.measures.map(m=>`<tr><td>${esc(farmName(m.farm))}</td><td>${fdate(m.from)} – ${fdate(m.to)}</td><td>${num(m.trees)}</td><td>${L(m.trad)}</td><td>${L(m.yahla)}</td><td><b>${L(m.trad-m.yahla)}</b> (${num(Math.round((m.trad-m.yahla)/m.trad*100))}%)</td><td class="note">${esc(Lx(m.how))}</td><td><button class="lnk red" data-delmeas="${m.id}">${t("remove")}</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="mut">${t("im_meas_empty")}</p>`}</div>
@@ -281,7 +327,7 @@ function weekly(farmId){const d=D(),out=[];const farms=farmId?d.farms.filter(x=>
     out.push({label:fdate(to),t:tv,y:yv})}return out}
 
 /* trial lab */
-const CONDS=["A","B","C","D"],CCOL={A:"#D9824F",B:"#2F6FA8",C:"#2F7A4A",D:"#B85C38"};
+const CONDS=["A","B","C","D"],CCOL={A:"#E07B45",B:"#1F6FB2",C:"#2E8B57",D:"#8E5BB5"};
 function vTrial(){const d=D(),tr=d.trial,by=c=>tr.filter(x=>x.cond===c),used=x=>+x.added||0,tot=CONDS.map(c=>by(c).reduce((a,x)=>a+used(x),0)),n=CONDS.map(c=>by(c).length),avg=CONDS.map((c,i)=>n[i]?tot[i]/n[i]:0),mx=Math.max(...avg,.01);
   const enough=n.every(x=>x>=3),best=enough?CONDS[avg.indexOf(Math.min(...avg.slice(1)))]:null,cut=enough&&avg[0]?Math.round((1-avg[2]/avg[0])*100):0;
   const dates=[...new Set(tr.map(x=>x.date))].sort();
@@ -371,14 +417,26 @@ function vAI(){const live=!!AI_URL&&online();return `<div class="wrap ph"><h1>${
 const RULES=[[/salt|salin|ملح|مالح/i,"r_salt"],[/yellow|اصفر|صفر|تصفر/i,"r_yellow"],[/deep|depth|bury|عمق|ادفن|دفن/i,"r_bury"],[/mulch|frond|سعف|غطاء/i,"r_mulch"],[/hot|heat|summer|حر|صيف|حرارة/i,"r_heat"],[/rain|مطر/i,"r_rain"],[/palm|نخل|فسيل/i,"r_palm"],[/refill|how often|متى|تعبئ|كم مرة/i,"r_refill"],[/clay|pot|جرة|فخار|يحلة/i,"r_clay"]];
 function ruleAnswer(q){for(const [re,k] of RULES)if(re.test(q))return t(k);return t("r_default")}
 function farmContext(){const pr=priority().slice(0,5).map(x=>`${x.tr.id} (${x.tr.type}, age ${x.tr.age}) pot ${x.p.id}: ${x.lvl==="r"?"check today":x.lvl==="a"?"refill soon":"ok"}, water left in pot about ${x.pct}% of capacity (${x.measured?"measured":"estimated"}), last refill ${x.last?x.last.date:"none"}`).join("; ");const w=W();return `Farm records: ${D().farms.length} farms, ${D().pots.length} pots. Top priorities: ${pr||"none"}. Weather Liwa (${w.live?"live":"demo"}): today max ${w.days[0]?.tmax}C, tomorrow max ${w.days[1]?.tmax}C, evaporation ${w.days[0]?.et0} mm, rain chance ${w.days[0]?.pop}%.${S.demo?" These records are demo data.":""}`}
-async function ask(q){q=(q||"").trim();if(!q||BUSY)return;S.chat.push({r:"u",t:q});BUSY=true;save();route(true);let ans="",src="";
+async function ask(q){q=(q||"").trim();if(!q||BUSY)return;S.chat.push({r:"u",t:q});BUSY=true;save();renderChat();let ans="",src="";
   if(AI_URL&&online()){try{const sys=`You are Yahla AI, a farm assistant for growers in Al Dhafra (Liwa, UAE): hot, dry, sandy, sometimes salty soil. Yahla is a buried unglazed clay pot (olla) beside a young tree, refilled by the farmer, with chopped palm-frond mulch. Answer in ${S.lang==="ar"?"Arabic":"English"} in 2-5 short sentences: give a practical recommendation and briefly say why. Use the farm records below when relevant and say when something is an estimate. Never claim to have measured soil moisture or plant health. Do not invent statistics. For serious disease or tree loss, suggest a local agricultural expert. ${farmContext()}`;
     const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),20000);
     const r=await fetch(AI_URL+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"system",content:sys},...S.chat.filter(m=>m.r!=="s").slice(-8).map(m=>({role:m.r==="u"?"user":"assistant",content:m.t}))],max_tokens:320,smart:S.lang==="ar"}),signal:ctl.signal});clearTimeout(to);
     const j=await r.json();ans=(j.text||"").trim();if(!ans)throw 0;src=t("src_ai")}catch(e){ans=ruleAnswer(q);src=t("src_rule_err")}}
   else{ans=ruleAnswer(q);src=online()?t("src_rule"):t("src_rule_off")}
-  BUSY=false;S.chat.push({r:"a",t:ans,src});save();if(cur()==="ai")route(true)}
+  BUSY=false;S.chat.push({r:"a",t:ans,src});save();renderChat()}
 
+
+function renderChat(){const b=$("chatBody");if(!b||$("chatp").hidden)return;const live=!!AI_URL&&online();
+ b.innerHTML=`<div class="cmode"><span class="chip ${live?"g":"a"}">${live?"● "+t("ai_live"):t("ai_rule")}</span><span class="note">${live?t("ai_live_n"):t("ai_rule_n")}</span></div>
+ <div class="msgs" id="msgs"><div class="m">${t("ai_hi")}</div>${S.chat.map(m=>`<div class="m ${m.r==="u"?"me":""}">${esc(m.t)}${m.src?`<small>${esc(m.src)}</small>`:""}</div>`).join("")}${BUSY?`<div class="m"><span class="typing"><i></i><i></i><i></i></span></div>`:""}</div>
+ ${S.chat.length?"":`<div class="sugs">${t("ai_sugs").map(x=>`<button data-sug="${esc(x)}">${esc(x)}</button>`).join("")}</div>`}
+ <form class="cf" id="cform"><input class="inp" id="cin" placeholder="${t("ai_ph")}" autocomplete="off" dir="auto" maxlength="500" aria-label="${t("ai_ph")}"><button class="btn" aria-label="${t("send")}">${ic.send}</button></form>
+ <div class="row cfoot"><span class="note">${t("ai_note")}</span>${S.chat.length?`<button class="lnk" data-act="chatNew">${t("new_chat")}</button>`:""}</div>`;
+ const m=$("msgs");m.scrollTop=m.scrollHeight}
+function openChat(){$("chatp").hidden=false;$("askFab").setAttribute("aria-expanded","true");document.body.classList.add("chaton");renderChat();setTimeout(()=>$("cin")?.focus(),60)}
+function closeChat(){$("chatp").hidden=true;$("askFab").setAttribute("aria-expanded","false");document.body.classList.remove("chaton");$("askFab").focus()}
+const tipBox=k=>T.en["tip_"+k]?`<div class="tip">${I('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>')}<p><b>${t("tip")}</b> ${t("tip_"+k)}</p></div>`:"";
+let LASTFILL=null,LASTPAGE="home";
 /* learn */
 function vLearn(){return `<div class="wrap ph"><h1>${t("n_learn")}</h1><p>${t("le_p")}</p></div><div class="wrap" style="display:grid;gap:18px;padding-top:14px">
  <div class="card pad learn"><div>${claySVG()}</div><div><span class="eyebrow">${t("le1_k")}</span><h2 style="font-size:24px;margin:6px 0 10px">${t("le1_h")}</h2><p class="mut">${t("le1_p")}</p></div></div>
@@ -417,7 +475,7 @@ const fail=(id,k)=>{const e=$(id);if(e)e.textContent=t(k);return false};
 const numOk=(v,mn,mx)=>v!==""&&!isNaN(+v)&&+v>=mn&&(mx==null||+v<=mx);
 
 /* ================= guided 60-second demo ================= */
-const TOUR={on:false,i:0,timer:null,steps:[["home","#three","tr1"],["priority",".plist","tr2"],["refill","#wxcard","tr3"],["impact",".kpis","tr4"],["trial",".grid.g2","tr5"],["start","#planCard","tr6"],["passport","#passport","tr7"]],DUR:8000};
+const TOUR={on:false,i:0,timer:null,steps:[["home","#today","tr1"],["home","#how","trH"],["refill","#wxcard","tr3"],["impact",".kpis","tr4"],["trial",".grid.g2","tr5"],["start","#planCard","tr6"],["passport","#passport","tr7"]],DUR:8000};
 function tourStart(){if(!S.demo){S.demo=true;save()}TOUR.on=true;TOUR.i=0;PLAN={...PLAN,name:PLAN.name||t("tour_farm"),step:3};computePlan();tourGo()}
 function tourGo(){clearTimeout(TOUR.timer);const s=TOUR.steps[TOUR.i];if(location.hash==="#"+s[0])route();else location.hash="#"+s[0];tourCard();tourSpot();TOUR.timer=setTimeout(()=>{if(TOUR.i<TOUR.steps.length-1){TOUR.i++;tourGo()}else tourEnd(true)},TOUR.DUR)}
 function tourSpot(){document.querySelectorAll(".spot").forEach(e=>e.classList.remove("spot"));setTimeout(()=>{const el=document.querySelector(TOUR.steps[TOUR.i][1]);if(el){el.classList.add("spot");el.scrollIntoView({behavior:"smooth",block:"center"})}},120)}
@@ -426,7 +484,9 @@ function tourEnd(done){clearTimeout(TOUR.timer);TOUR.on=false;$("tourcard").hidd
 
 /* ================= events ================= */
 document.addEventListener("click",e=>{
-  const el=e.target.closest("[data-lang],[data-act],[data-refill],[data-check],[data-profile],[data-tab],[data-period],[data-done],[data-sug],[data-delpot],[data-delfarm],[data-delmeas],[data-deltrial],[data-delart],#bigBtn,#demoBtn,#tourBtn,#menuBtn,#skipL");if(!el)return;const d=el.dataset;
+  const el=e.target.closest("#askFab,[data-fill],[data-lang],[data-act],[data-refill],[data-check],[data-profile],[data-tab],[data-period],[data-done],[data-sug],[data-delpot],[data-delfarm],[data-delmeas],[data-deltrial],[data-delart],#bigBtn,#demoBtn,#tourBtn,#menuBtn,#skipL");if(!el)return;const d=el.dataset;
+  if(el.id==="askFab"){$("chatp").hidden?openChat():closeChat();return}
+  if(d.fill){const X=D(),p=X.pots.find(x=>x.id===d.fill);if(!p)return;const l=Math.round(p.cap*.85*10)/10,r={id:uid("R"),pot:p.id,date:TODAY,litres:l,check:null};X.refills.push(r);LASTFILL=r.id;save();route(true);toast(f(t("filled_q"),{p:p.id,l:num(l,1)}),"undoFill");return}
   if(el.id==="skipL"){e.preventDefault();$("view").focus();return}
   if(el.id==="bigBtn"){S.big=!S.big;save();shell();return}
   if(el.id==="demoBtn"){S.demo=!S.demo;save();route(true);toast(t(S.demo?"demo_on_t":"demo_off_t"));return}
@@ -460,7 +520,9 @@ document.addEventListener("click",e=>{
    planSave:()=>{const P=PLAN,o=P.out,X=S.data;S.demo=false;const fid=uid("F");X.farms.push({id:fid,name:{en:P.name,ar:P.name},loc:{en:P.loc,ar:P.loc},joined:TODAY,trad:P.trad,mulchKg:Math.min(P.fronds*MUL.yield,o.mulchNeed)});
      const n=Math.min(P.trees,200);for(let i=0;i<n;i++){const tid=`T-${String(X.trees.length+1).padStart(2,"0")}`;X.trees.push({id:tid,farm:fid,type:P.type,age:P.age});const pid=`YH-${String(X.pots.length+1).padStart(3,"0")}`;X.pots.push({id:pid,tree:tid,farm:fid,cap:o.cap,installed:TODAY});X.refills.push({id:uid("R"),pot:pid,date:TODAY,litres:o.cap*.85,check:null})}
      save();toast(f(t("plan_saved"),{n:num(n)}));location.hash="#passport?"+fid},
-   chatNew:()=>{S.chat=[];save();route(true)},reload:()=>location.reload(),
+   chatNew:()=>{S.chat=[];save();renderChat()},chatOpen:openChat,chatClose:closeChat,
+   undoFill:()=>{const X=D();X.refills=X.refills.filter(r=>r.id!==LASTFILL);save();route(true);toast(t("undone"))},
+   toJudge:()=>document.getElementById("judges")?.scrollIntoView({behavior:"smooth"}),reload:()=>location.reload(),
    trialCsv:()=>{const rows=X.trial.slice().sort((a,b)=>a.date<b.date?-1:1);const csv="date,condition,initial_L,added_L,remaining_L,soil_moisture_pct,temperature_C,plant_condition,notes\n"+rows.map(r=>[r.date,r.cond,r.init??"",r.added,r.remain??"",r.moist??"",r.temp??"",r.plant,`"${String(r.notes||"").replace(/"/g,'""')}"`].join(",")).join("\n");dl("Yahla-trial-lab.csv",csv,"text/csv")},
    exportAll:()=>dl("Yahla-records.json",JSON.stringify(S.data,null,2),"application/json"),
    wipe:()=>confirmBox(t("ab_wipe_p"),"wipeGo"),wipeGo:()=>{S.data=emptyData();save();closeModal();route(true);toast(t("removed"))}
@@ -493,7 +555,7 @@ document.addEventListener("change",e=>{const el=e.target;
   if(el.id==="ppFarm"){location.hash="#passport?"+el.value;return}});
 $("layer").addEventListener("click",e=>{if(e.target.id==="layer")closeModal()});
 $("drawer").addEventListener("click",e=>{if(e.target.id==="drawer"){$("drawer").hidden=true}});
-addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();$("drawer").hidden=true;if(TOUR.on)tourEnd(false)}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("chatp").hidden)closeChat();closeModal();$("drawer").hidden=true;if(TOUR.on)tourEnd(false)}});
 addEventListener("online",()=>{netUI();loadWx(true);route(true);toast(t("net_on"))});
 addEventListener("offline",()=>{netUI();route(true)});
 addEventListener("storage",()=>{});
