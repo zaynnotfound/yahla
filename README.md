@@ -164,35 +164,3 @@ All farms, pots, potters and results in Demo mode are simulated.
 ## How we used AI
 
 We used **Claude** to generate the code, design the app and troubleshoot problems. The Yahla AI page uses Cloudflare Workers AI (Llama models). **Images:** the photo-style pictures in the app are AI-generated illustrations made with Figma AI, and are labelled as such. They are not photos of our trial.
-
-## Milestone 3: User-test videos and screenshots
-
-**Google Drive folder:** [PASTE GOOGLE DRIVE LINK HERE]
-
-## Tester 1: summary and feedback
-
-- **Who:** [ROLE, e.g. "a farm worker in Liwa" or "a parent who grows plants at home"]
-- **What they tried:** [e.g. checked My pots, followed the refill plan, used the calculator]
-- **What worked:** [WHAT WENT WELL]
-- **What was confusing:** [WHERE THEY GOT STUCK]
-- **In their words:** "[QUOTE]"
-
-## Tester 2: summary and feedback
-
-- **Who:** [ROLE]
-- **What they tried:** [WHAT THEY DID]
-- **What worked:** [WHAT WENT WELL]
-- **What was confusing:** [WHERE THEY GOT STUCK]
-- **In their words:** "[QUOTE]"
-
-## Our home trial results
-
-| Day | A Normal watering (L) | B Clay pot (L) | C Clay pot + mulch (L) | D Clay pot, salty water (L) |
-|---|---|---|---|---|
-| [ ] | [ ] | [ ] | [ ] | [ ] |
-
-## Post-test improvements implemented
-
-| What a tester told us | What we changed |
-|---|---|
-| [FEEDBACK] | [CHANGE] |
