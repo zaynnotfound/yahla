@@ -152,12 +152,13 @@ const cur=()=>{const h=(location.hash||"#home").slice(1).split("?")[0];return RO
 function shell(){const r=cur(),ar=S.lang==="ar";document.documentElement.lang=S.lang;document.documentElement.dir=ar?"rtl":"ltr";document.documentElement.classList.toggle("big",!!S.big);
   $("nav").innerHTML=ROUTES.filter(x=>NAVMAIN.includes(x[0])).map(([k,l])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${t(l)}</a>`).join("");
   $("dnav").innerHTML=["main","tools","community"].map(g=>`<small>${t("g_"+g)}</small>`+ROUTES.filter(x=>x[3]===g).map(([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${i}${t(l)}</a>`).join("")).join("");
+  $("snav").innerHTML=["main","tools","community"].map(g=>`<small>${t("g_"+g)}</small>`+ROUTES.filter(x=>x[3]===g).map(([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${i}<span>${t(l)}</span></a>`).join("")).join("");$("sfoot").innerHTML=`<b>${t("side_k")}</b><span>${t("side_p")}</span>`;
   $("mnav").innerHTML=ROUTES.filter(x=>MNAV.includes(x[0])).map(([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${i}<span>${t(l)}</span></a>`).join("")+`<button data-act="drawer">${I('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span>${t("more")}</span></button>`;
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
   $("bigBtn").textContent=S.big?"A−":"A+";$("bigBtn").setAttribute("aria-pressed",!!S.big);$("bigBtn").setAttribute("aria-label",t(S.big?"big_off":"big_on"));$("bigBtn").title=t(S.big?"big_off":"big_on");
   $("demoBtn").setAttribute("aria-pressed",!!S.demo);$("demoL").textContent=t("demo_mode");$("demoBtn").title=t(S.demo?"demo_on_t":"demo_off_t");
   $("tourBtn").innerHTML=ic.play+" "+t("tour_b");$("menuBtn").setAttribute("aria-label",t("more"));$("drawerH").textContent=t("all_sections");
-  $("skipL").textContent=t("skip");$("askL").textContent=t("ask_b");$("chatH").textContent=t("ask_b");$("chatX").setAttribute("aria-label",t("chat_close"));
+  $("skipL").textContent=t("skip");$("ptitle").innerHTML=`<b>${t(ROUTES.find(x=>x[0]===r)[1])}</b><span>${demoChip()}</span>`;$("askL").textContent=t("ask_b");$("chatH").textContent=t("ask_b");$("chatX").setAttribute("aria-label",t("chat_close"));
   $("demobar").hidden=!S.demo;$("demobar").innerHTML=`<div class="wrap">${ic.info}<span>${t("demo_bar")}</span><button data-act="demoOff">${t("demo_off_b")}</button><button data-act="demoReset">${t("demo_reset")}</button></div>`;
   netUI();
   $("foot").innerHTML=`<div><h4>Yahla · يحلة</h4><p>${t("foot_p")}</p></div>`+["main","tools","community"].map(g=>`<div><h4>${t("g_"+g)}</h4>${ROUTES.filter(x=>x[3]===g).map(([k,l])=>`<a href="#${k}">${t(l)}</a>`).join("")}</div>`).join("");
@@ -168,7 +169,6 @@ let RENDERING=false;
 function route(keep){if(cur()==="ai"&&location.hash.startsWith("#ai")){history.replaceState(null,"","#"+(LASTPAGE||"home"));openChat()}const y=scrollY;shell();PID=0;const v=({home:vHome,pots:vPots,priority:vPriority,refill:vRefill,impact:vImpact,trial:vTrial,start:vStart,passport:vPassport,mulch:vMulch,alerts:vAlerts,ai:vAI,network:vNetwork,y1000:vY1000,learn:vLearn,about:vAbout}[cur()]);
   try{$("view").innerHTML=v()}catch(e){console.error(e);$("view").innerHTML=`<div class="wrap ph"><div class="empty"><b>${t("err_view")}</b><button class="btn" data-act="reload">${t("retry")}</button></div></div>`}
   const ph=$("view").querySelector(".ph");if(ph&&cur()!=="home")ph.insertAdjacentHTML("beforeend",tipBox(cur()));
-  const ht=$("view").querySelector("#how .sh");if(ht)ht.insertAdjacentHTML("afterend",tipBox("home"));
   renderChat();LASTPAGE=cur();if(keep)scrollTo(0,y)}
 addEventListener("hashchange",()=>{if(location.hash.startsWith("#ai")){route();return}route();scrollTo(0,0);$("drawer").hidden=true;if(TOUR.on)tourSpot()});
 
@@ -181,33 +181,50 @@ const treeLabel=tr=>tr?`${tr.id} · ${t("ty_"+tr.type)}`:"–";
 function emptyBox(msg,cta){return `<div class="empty">${ic.pot}<b>${msg}</b><p>${t("empty_p")}</p><div class="row" style="justify-content:center">${cta||""}<button class="btn ghost sm" data-act="demoOn">${t("demo_on_b")}</button></div></div>`}
 
 /* ================= views ================= */
-function vHome(){const d=D(),im=impact(null,30);
-  const empty=!d.pots.length&&!S.demo;
-  const saved=im.measN?im.measSaved:im.calcSaved,kind=im.measN?"m":"c";
-  return `<div class="wrap">${heroBlock()}
-  ${empty?`<section class="sec" id="today">${emptyBox(t("empty_home"),`<a class="btn" href="#start">${ic.calc} ${t("start_b")}</a>`)}</section>`:todayCard()}
-  ${howBlock()}
-  ${empty?"":`<section class="sec" id="kpis"><div class="sh"><div><h2>${t("dash_h")}</h2><p>${t("dash_p")}</p></div>${demoChip()}</div>
-   <div class="k2">${[[ic.drop,"aqua",L(saved),t("k2_saved"),kind],[ic.tree,"leaf",num(d.trees.length),t("k2_trees")],[ic.pot,"clay",num(d.pots.length),t("k2_pots")],[ic.leaf,"gold",num(d.farms.reduce((a,x)=>a+(x.mulchKg||0),0))+" "+t("u_kg"),t("k2_mulch")]].map(([i,c,b,s,k])=>`<div class="k2i"><span class="k2c ${c}">${i}</span><div><b>${b}</b><span>${s}</span>${k?kindChip(k):""}</div></div>`).join("")}</div>
-   <div class="card pad" id="compare" style="margin-top:18px"><div class="sh"><div><h2 class="ct" style="margin:0">${t("cmp_h")}</h2><p class="note">${f(t("cmp_p"),{d:num(im.days),n:num(im.trees)})}</p></div>${kindChip("c")}</div>
-   <div class="cmp"><div class="vsbars">${vsb(t("cmp_trad"),im.trad,im.trad,"var(--clay)")}${vsb(t("cmp_yahla"),im.yah,im.trad,"var(--aqua)")}<p class="note">${t("cmp_how")}</p></div>
-   <div style="display:grid;gap:8px;align-content:start"><span class="eyebrow">${t("cmp_saved")}</span><div class="bigsave">${L(im.calcSaved)}</div><b style="font-size:20px;color:var(--leaf)">${f(t("cmp_pct"),{p:num(im.calcPct)})}</b>
-   <div class="row">${im.measN?`${kindChip("m")}<span class="note">${f(t("cmp_meas"),{s:L(im.measSaved),p:num(im.measPct),n:num(im.measN)})}</span>`:`<span class="note">${t("cmp_nomeas")}</span>`}</div>
-   <div class="row">${kindChip("p")}<span class="note">${f(t("cmp_proj"),{l:L(im.proj)})}</span></div></div></div></div></section>`}
-  ${judgeBlock()}</div>`}
+function vHome(){const d=D(),im=impact(null,30),st=allStates(),pr=priority();
+ if(!d.pots.length&&!S.demo)return `<div class="wrap ph"><div class="dhd"><div><h1>${t("n_home")}</h1><p>${t("db_sub")}</p></div></div><div style="margin-top:18px">${emptyBox(t("empty_home"),`<a class="btn" href="#start">${ic.calc} ${t("start_b")}</a><button class="btn ghost" data-act="addFarm">${ic.plus} ${t("add_farm")}</button>`)}</div><div class="introbar" style="margin-top:18px">${ic.info}<span>${t("db_intro")}</span><a class="lnk" href="#learn">${t("db_intro_l")}</a></div></div>`;
+ const weeks=weekly(null),sv=weeks.map(w=>Math.max(0,w.t-w.y)),cnt={g:0,a:0,r:0};pr.forEach(x=>cnt[x.lvl]++);
+ const saved=im.measN?im.measSaved:im.calcSaved,kind=im.measN?"m":"c";
+ return `<div class="wrap dash">
+ <div class="dhd"><div><h1>${t("n_home")}</h1><p>${f(t("db_sub2"),{d:fdate(TODAY,{weekday:"long",day:"numeric",month:"long"}),f:num(d.farms.length)})} ${demoChip()}</p></div>
+  <div class="row"><button class="btn ghost" data-act="addPot">${ic.plus} ${t("reg_pot")}</button><a class="btn" href="#start">${ic.calc} ${t("start_b")}</a></div></div>
+ <div class="introbar">${ic.info}<span>${t("db_intro")}</span><a class="lnk" href="#learn">${t("db_intro_l")}</a></div>
+ <div class="kgrid">
+  ${kpi(ic.drop,"aqua",L(im.calcSaved),t("kp_est"),kindChip("c"),spark(sv,"#12A39E"),f(t("db_pct"),{p:num(im.calcPct)}))}
+  ${kpi(ic.check,"leaf",im.measN?L(im.measSaved):"–",t("kp_ver"),kindChip("m"),"",im.measN?f(t("db_meas"),{n:num(im.measN),p:num(im.measPct)}):t("im_meas_none"))}
+  ${kpi(ic.tree,"clay",num(d.trees.length),t("kp_trees"),"","",f(t("db_pots"),{p:num(d.pots.length),f:num(d.farms.length)}))}
+  ${kpi(ic.leaf,"gold",num(d.farms.reduce((a,x)=>a+(x.mulchKg||0),0))+" "+t("u_kg"),t("kp_mulch"),"","",t("db_mulch"))}
+ </div>
+ <div class="dgrid g21">${todayWidget(pr)}${wxWidget()}</div>
+ <div class="dgrid g21">${usageWidget(weeks,im)}${statusWidget(cnt,pr.length)}</div>
+ <div class="dgrid g111">${alertsWidget()}${activityWidget()}${trialWidget()}</div>
+ </div>`}
+function kpi(i,c,b,l,chip,sp,sub){return `<div class="kcard"><div class="kt"><span class="k2c ${c}">${i}</span>${chip}</div><b>${b}</b><span class="kl">${l}</span>${sp}<small>${sub}</small></div>`}
+function spark(a,col){if(!a.length)return"";const mx=Math.max(...a,1),pts=a.map((v,i)=>`${(i/(a.length-1||1))*100},${30-v/mx*26}`).join(" ");return `<svg class="spk" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,32 ${pts} 100,32" fill="${col}" opacity=".12"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+function wh(title,link,lt,extra){return `<div class="whd"><h2>${title}</h2><div class="row" style="gap:8px">${extra||""}${link?`<a class="lnk" href="${link}">${lt||t("see_all")}</a>`:""}</div></div>`}
+function todayWidget(pr){const need=pr.filter(x=>x.lvl!=="g").slice(0,6),n=pr.filter(x=>x.lvl==="r").length;
+ return `<section class="wcard" id="today">${wh(t("td_h"),"#refill",t("td_all"),`<span class="chip ${n?"r":"g"}">${n?f(t("td_n"),{n:num(n)}):t("rf_none")}</span>`)}
+ ${need.length?`<div class="tbl2" role="table"><div class="tr th" role="row"><span>${t("h_tree")}</span><span>${t("h_pot")}</span><span>${t("db_level")}</span><span>${t("db_status")}</span><span></span></div>${need.map(x=>`<div class="tr" role="row"><span><b>${esc(x.tr.id)}</b> <small>${t("ty_"+x.tr.type)} · ${esc(farmName(x.p.farm))}</small></span><span>${esc(x.p.id)}</span><span><span class="lvl"><i style="width:${Math.max(3,x.pct)}%;background:${x.lvl==="r"?"var(--red)":"var(--gold)"}"></i></span> ${num(x.pct)}%</span><span>${statusChip(x.lvl)}</span><span class="ta"><button class="btn sm fillb" data-fill="${x.p.id}">${ic.check} ${t("fill_q")}</button><button class="lnk" data-profile="${x.p.id}">${t("profile")}</button></span></div>`).join("")}</div>`:`<p class="mut">${t("rf_none")}</p>`}
+ <p class="note" style="margin-top:10px">${t("db_today_n")}</p></section>`}
+function wxWidget(){const w=W(),tom=w.days[1];return `<section class="wcard wx2" id="wxw">${wh(t("wx_h"),"#refill",t("open_plan"),wxChip())}
+ <div class="wxnow"><div><span class="wtemp">${num(w.cur.temp)}°</span><span class="note">${t("db_now")}</span></div><div class="wxg"><span>${ic.hum} ${num(w.cur.hum)}%</span><span>${ic.wind} ${num(w.cur.wind)} ${t("u_kmh")}</span><span>${ic.sun} ${num(w.days[0]?.et0||0,1)} ${t("u_mm")}</span><span>${ic.rain} ${num(w.days[0]?.pop||0)}%</span></div></div>
+ <div class="wxd">${w.days.map((d,i)=>`<div class="${d.tmax>=38?"hot":""}"><small>${i===0?t("today"):wday(d.date)}</small><b>${num(d.tmax)}°</b><i style="height:${Math.min(100,d.et0/7*100)}%"></i><small>${num(d.et0,1)}</small></div>`).join("")}</div>
+ <p class="note">${tom&&tom.tmax>=38?f(t("al_heat"),{c:num(tom.tmax)}):t("db_wx_n")}</p></section>`}
+function usageWidget(weeks,im){const mx=Math.max(1,...weeks.map(w=>Math.max(w.t,w.y)));return `<section class="wcard" id="usage">${wh(t("db_usage"),"#impact",t("n_impact"),kindChip("c"))}
+ <div class="chart"><div class="cbars">${weeks.map(w=>`<div class="cgrp" title="${w.label}: ${num(w.t)} / ${num(w.y)} L"><i style="height:${w.t/mx*100}%;background:var(--clay)"></i><i style="height:${w.y/mx*100}%;background:var(--aqua)"></i></div>`).join("")}</div><div class="cx">${weeks.map(w=>`<span>${w.label}</span>`).join("")}</div></div>
+ <div class="row" style="justify-content:space-between;margin-top:10px"><div class="legend"><span><i class="dot" style="background:var(--clay)"></i>${t("cmp_trad")}</span><span><i class="dot" style="background:var(--aqua)"></i>${t("cmp_yahla")}</span></div><span class="note">${f(t("db_usage_n"),{s:L(im.calcSaved),p:num(im.calcPct)})}</span></div></section>`}
+function statusWidget(c,n){const R=42,C=2*Math.PI*R;let off=0;const seg=[["g","#2E8B57"],["a","#F2B33D"],["r","#E0503F"]].map(([k,col])=>{const len=n?c[k]/n*C:0,s=`<circle r="${R}" cx="60" cy="60" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=len;return s}).join("");
+ return `<section class="wcard" id="status">${wh(t("db_status_h"),"#pots",t("n_pots"))}<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="${t("db_status_h")}"><circle r="${R}" cx="60" cy="60" fill="none" stroke="#EEF2F1" stroke-width="16"/>${seg}<text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#132A31">${num(n)}</text><text x="60" y="76" text-anchor="middle" font-size="11" fill="#53656C">${t("tab_pots")}</text></svg>
+ <ul>${["g","a","r"].map(k=>`<li><i class="dot ${k}"></i><span>${t("st_"+k)}</span><b>${num(c[k])}</b></li>`).join("")}</ul></div></section>`}
+function alertsWidget(){const al=allAlerts().slice(0,4);return `<section class="wcard">${wh(t("n_alerts"),"#alerts")}${al.length?`<ul class="feed">${al.map(a=>`<li class="${S.done[a.k]?"done":""}"><span class="fi fi-${a.type}">${{heat:ic.sun,pot:ic.pot,trial:ic.flask,week:ic.badge,rain:ic.rain}[a.type]}</span><div><b>${esc(a.h)}</b><small>${esc(a.p||"")}</small></div></li>`).join("")}</ul>`:`<p class="mut">${t("al_none")}</p>`}</section>`}
+function activityWidget(){const d=D(),ev=[];d.refills.forEach(r=>{ev.push({d:r.date,t:f(t("db_act_fill"),{p:r.pot,l:num(r.litres,1)}),i:ic.drop,c:"aqua"});if(r.check)ev.push({d:r.check.date,t:f(t("db_act_chk"),{p:r.pot,pct:num(r.check.pct)}),i:ic.check,c:"leaf"})});d.trial.forEach(x=>{if(x.cond==="A")ev.push({d:x.date,t:t("db_act_trial"),i:ic.flask,c:"gold"})});
+ const list=ev.sort((a,b)=>a.d<b.d?1:-1).slice(0,6);return `<section class="wcard">${wh(t("db_activity"),"#pots",t("tab_hist"))}${list.length?`<ul class="feed">${list.map(e=>`<li><span class="fi fi-${e.c}">${e.i}</span><div><b>${esc(e.t)}</b><small>${fdate(e.d,{weekday:"short",day:"numeric",month:"short"})}</small></div></li>`).join("")}</ul>`:`<p class="mut">${t("empty_hist")}</p>`}</section>`}
+function trialWidget(){const tr=D().trial,avg=CONDS.map(c=>{const r=tr.filter(x=>x.cond===c);return r.length?r.reduce((a,x)=>a+(+x.added||0),0)/r.length:0}),mx=Math.max(...avg,.01);
+ return `<section class="wcard">${wh(t("tl_h"),"#trial",t("n_trial"))}${tr.length?`<div style="display:grid;gap:9px">${CONDS.map((c,i)=>`<div class="hbar sm"><span><span class="tagc" style="background:${CCOL[c]}">${c}</span>${t("c_"+c)}</span><div class="tr"><i style="width:${avg[i]/mx*100}%;background:${CCOL[c]}"></i></div><b>${num(avg[i],2)}</b></div>`).join("")}</div><p class="note" style="margin-top:8px">${t("db_trial_n")}</p>`:`<p class="mut">${t("tl_empty")}</p>`}</section>`}
 function heroBlock(){return `<section class="hero4" id="hero"><div class="h4copy"><span class="h4k">${t("h_kick")}</span><h1>${t("h_h")}</h1><p>${t("h_p")}</p>
- <div class="row"><a class="btn gold big" href="#refill">${ic.drop} ${t("h_b1")}</a><button class="btn glass big" data-act="tour">${ic.play} ${t("tour_b")}</button></div>
- <button class="lnk h4j" data-act="toJudge">${t("j_h")}</button></div><div class="h4art">${heroSVG()}</div></section>`}
-function todayCard(){const pr=priority(),need=pr.filter(x=>x.lvl==="r"),soon=pr.filter(x=>x.lvl==="a"),list=(need.length?need:soon).slice(0,5),tom=W().days[1];
- return `<section class="sec" id="today"><div class="today"><div class="tdh"><div><span class="eyebrow">${fdate(TODAY,{weekday:"long",day:"numeric",month:"long"})}</span><h2>${t("td_h")}</h2></div>${tom?`<span class="wxpill">${ic.sun} ${t("tomorrow")}: ${num(tom.tmax)}°</span>`:""}</div>
- <p class="tdbig ${need.length?"r":"g"}">${need.length?f(t("td_n"),{n:num(need.length)}):t("td_none")}</p>
- ${list.length?`<ul class="tlist">${list.map(x=>`<li class="titem ${x.lvl}"><span class="tav">${potSVG(x.pct,40,x.lvl)}</span><div class="ttx"><b>${esc(x.tr.id)} · ${t("ty_"+x.tr.type)}</b><span>${f(t("td_pot"),{p:esc(x.p.id),pct:num(x.pct)})}</span><small>${esc(farmName(x.p.farm))}</small></div><button class="btn big fillb" data-fill="${x.p.id}">${ic.check} ${t("fill_q")}</button></li>`).join("")}</ul>`:""}
- <div class="row" style="justify-content:space-between">${need.length&&soon.length?`<span class="note">${f(t("td_soon"),{n:num(soon.length)})}</span>`:"<span></span>"}<a class="lnk" href="#refill">${t("td_all")}</a></div></div></section>`}
+ <div class="row"><a class="btn gold big" href="#refill">${ic.drop} ${t("h_b1")}</a><button class="btn glass big" data-act="tour">${ic.play} ${t("tour_b")}</button></div></div><div class="h4art">${heroSVG()}</div></section>`}
 function howBlock(){const st=[["hw1",stepArt(1),"clay"],["hw2",stepArt(2),"gold"],["hw3",stepArt(3),"aqua"]];
  return `<section class="sec" id="how"><div class="sh"><div><h2>${t("hw_h")}</h2><p>${t("hw_p")}</p></div></div><ol class="steps3">${st.map(([k,a,c],i)=>`<li class="st3 ${c}"><div class="st3a">${a}<span class="st3n">${num(i+1)}</span></div><h3>${t(k)}</h3><p>${t(k+"_p")}</p></li>`).join("")}</ol></section>`}
-function judgeBlock(){return `<section class="sec" id="judges"><div class="judge"><div class="jh"><span class="jb">${ic.badge}</span><div><h2>${t("j_h")}</h2><p>${t("j_p")}</p></div></div>
- <div class="jgrid">${[["j_prob","clay",ic.sun],["j_sol","aqua",ic.pot],["j_new","gold",ic.hand],["j_ev","leaf",ic.flask]].map(([k,c,i])=>`<div class="jc ${c}"><span class="k2c ${c}">${i}</span><h3>${t(k)}</h3><p>${t(k+"_p")}</p></div>`).join("")}</div>
- <div class="jcost"><h3>${t("jc_h")}</h3><div class="jcg">${[["jc1","gold"],["jc2","leaf"],["jc3","aqua"]].map(([k,c])=>`<div class="${c}"><b>${t(k)}</b><span>${t(k+"_p")}</span></div>`).join("")}</div></div><div class="jtry"><h3>${t("j_try")}</h3><ol>${["j_t1","j_t2","j_t3","j_t4","j_t5"].map(k=>`<li>${t(k)}</li>`).join("")}</ol><div class="row"><button class="btn" data-act="tour">${ic.play} ${t("tour_b")}</button><button class="btn ghost" data-act="chatOpen">${ic.chat} ${t("ask_b")}</button></div></div></div><div style="margin-top:26px">${strip()}</div></section>`}
 function heroSVG(){const lab=(x,y,txt,lx,ly)=>{const w=Math.max(90,txt.length*(S.lang==="ar"?7.2:7.6)+30);return `<line x1="${x+w/2}" y1="${y+15}" x2="${lx}" y2="${ly}" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" opacity=".9"/><circle cx="${lx}" cy="${ly}" r="4.5" fill="#fff" stroke="#0E4B5A" stroke-width="2"/><g><rect x="${x}" y="${y}" width="${w}" height="30" rx="15" fill="#fff" opacity=".96"/><text x="${x+w/2}" y="${y+20}" text-anchor="middle" font-size="14" font-weight="700" fill="#0E4B5A" font-family="inherit">${esc(txt)}</text></g>`};
  return `<svg viewBox="0 0 600 440" role="img" aria-label="${esc(t("scene_alt"))}" preserveAspectRatio="xMidYMid meet"><defs>
  <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".6" stop-color="#FFF1DC"/></linearGradient>
@@ -439,7 +456,7 @@ function closeChat(){$("chatp").hidden=true;$("askFab").setAttribute("aria-expan
 const tipBox=k=>T.en["tip_"+k]?`<div class="tip">${I('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>')}<p><b>${t("tip")}</b> ${t("tip_"+k)}</p></div>`:"";
 let LASTFILL=null,LASTPAGE="home";
 /* learn */
-function vLearn(){return `<div class="wrap ph"><h1>${t("n_learn")}</h1><p>${t("le_p")}</p></div><div class="wrap" style="display:grid;gap:18px;padding-top:14px">
+function vLearn(){return `<div class="wrap ph"><h1>${t("n_learn")}</h1><p>${t("le_p")}</p></div><div class="wrap" style="display:grid;gap:22px;padding-top:14px">${heroBlock()}${howBlock()}<section class="jcost"><h2 style="font-size:24px">${t("jc_h")}</h2><div class="jcg">${[["jc1","gold"],["jc2","leaf"],["jc3","aqua"]].map(([k,c])=>`<div class="${c}"><b>${t(k)}</b><span>${t(k+"_p")}</span></div>`).join("")}</div></section>
  <div class="card pad learn"><div>${claySVG()}</div><div><span class="eyebrow">${t("le1_k")}</span><h2 style="font-size:24px;margin:6px 0 10px">${t("le1_h")}</h2><p class="mut">${t("le1_p")}</p></div></div>
  <div class="grid g3">${[["le2","sun"],["le3","tree"],["le4","leaf"]].map(([k,i])=>`<div class="card pad" style="display:grid;gap:8px"><span class="chip w" style="justify-self:start">${ic[i]}</span><h3 style="font-size:18px">${t(k+"_h")}</h3><p class="mut" style="font-size:15px">${t(k+"_p")}</p></div>`).join("")}</div>
  <div class="card pad"><span class="eyebrow">${t("le5_k")}</span><h2 style="font-size:26px;margin:6px 0 14px">${t("le5_h")}</h2><ul class="timeline">${t("le5_t").map((x,i)=>`<li style="--c:${["var(--terra)","#C9A46A","var(--aqua)","var(--palm)"][i%4]}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul></div>
@@ -476,7 +493,7 @@ const fail=(id,k)=>{const e=$(id);if(e)e.textContent=t(k);return false};
 const numOk=(v,mn,mx)=>v!==""&&!isNaN(+v)&&+v>=mn&&(mx==null||+v<=mx);
 
 /* ================= guided 60-second demo ================= */
-const TOUR={on:false,i:0,timer:null,steps:[["home","#today","tr1"],["home","#how","trH"],["refill","#wxcard","tr3"],["impact",".kpis","tr4"],["trial",".grid.g2","tr5"],["start","#planCard","tr6"],["passport","#passport","tr7"]],DUR:8000};
+const TOUR={on:false,i:0,timer:null,steps:[["home","#today","tr1"],["home","#wxw","tr3"],["home","#usage","tr4"],["trial",".grid.g2","tr5"],["start","#planCard","tr6"],["passport","#passport","tr7"],["learn","#how","trH"]],DUR:8000};
 function tourStart(){if(!S.demo){S.demo=true;save()}TOUR.on=true;TOUR.i=0;PLAN={...PLAN,name:PLAN.name||t("tour_farm"),step:3};computePlan();tourGo()}
 function tourGo(){clearTimeout(TOUR.timer);const s=TOUR.steps[TOUR.i];if(location.hash==="#"+s[0])route();else location.hash="#"+s[0];tourCard();tourSpot();TOUR.timer=setTimeout(()=>{if(TOUR.i<TOUR.steps.length-1){TOUR.i++;tourGo()}else tourEnd(true)},TOUR.DUR)}
 function tourSpot(){document.querySelectorAll(".spot").forEach(e=>e.classList.remove("spot"));setTimeout(()=>{const el=document.querySelector(TOUR.steps[TOUR.i][1]);if(el){el.classList.add("spot");el.scrollIntoView({behavior:"smooth",block:"center"})}},120)}

@@ -19,7 +19,7 @@ Team: Zayn and Arush (Year 7)
 
 | Section | What it does |
 |---|---|
-| **Dashboard** | A simple home page: "Today's watering" lists the trees that need water, with a one-tap "I filled it" button. "How Yahla works" explains the idea in 3 illustrated steps, and "For judges" sums up the problem, solution, evidence and a one-minute test. It also answers three questions at a glance: how much water is saved, which trees need attention, and the next action. Totals for trees, pots, farms, mulch and upcoming refill checks, plus a traditional-vs-Yahla comparison. |
+| **Dashboard** | The main working screen: water saved (calculated and measured), trees, pots and mulch; today's watering list with a one-tap "I filled it"; live Liwa weather and evaporation; a weekly chart of traditional vs Yahla water use; pot status; alerts; recent activity; and a Trial Lab summary. |
 | **My pots** | Register pots (unique pot ID, tree, capacity, installation and last refill), log refills and level checks, see each pot's profile and history. Status is green, amber or red, with the reason shown. |
 | **Tree priority** | Ranks trees by time since refill, recorded level, tree type and age, tomorrow's heat and recent rain. Every rank lists its reasons. |
 | **Refill plan** | Live Liwa weather (temperature, humidity, wind, rain chance, evaporation) from Open-Meteo, today's checks, a 5-day schedule, weather alerts, and a WhatsApp share of the list. |
@@ -30,7 +30,7 @@ Team: Zayn and Arush (Year 7)
 | **Palm waste** | Calculates mulch from dry fronds, with every formula shown and editable. |
 | **Alerts** | Refill checks, heat and rain warnings, trial reminders and the weekly report, with "Mark done" and notification preferences. |
 | **Ask Yahla** | A chat panel that opens from the side of every page. Answers questions in Arabic or English using the farm's records (Cloudflare Workers AI). When it can't connect, a clearly labelled rule-based helper answers instead. |
-| **Pot network, Yahla 1,000, Learn** | Artisan profiles (sample profiles are labelled), the 1,000-tree campaign with targets kept separate from actual figures, and "From our heritage to our future". |
+| **How it works, Pot network, Yahla 1,000** | Artisan profiles (sample profiles are labelled), the 1,000-tree campaign with targets kept separate from actual figures, and "From our heritage to our future". |
 | **Demo mode and 60-second demo** | A Demo mode switch loads clearly labelled sample data, kept separate from real records. The 60-second demo walks through the core journey with no sign-up. |
 | **Tips** | Every page has a short tip in plain words. |
 | **Accessibility** | One-tap English/Arabic with full right-to-left layout, larger text (A+), skip link, keyboard support, phone layout, and an offline simulation that explains what still works. |

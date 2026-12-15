@@ -216,3 +216,15 @@ pc_cost_note:"تفترض التكاليف أن كل جرة تدوم {y} سنوا
 jc_h:"كم تكلّف",jc1:"٢٠–٧٥ درهمًا",jc1_p:"لكل شجرة مرة واحدة: جرة فخارية غير مزججة",jc2:"٠ درهم",jc2_p:"للغطاء: سعف النخيل من مخلفات المزرعة",jc3:"دون كهرباء",jc3_p:"لا مضخات ولا أنابيب ولا بطاريات ولا حساسات",
 nw_real:"استوديوهات فخار حقيقية في أبوظبي",nw_real_p:"شركاء محتملون لصنع الجرار. لم نتواصل معهم بعد.",nw_r1:"مركز القطارة للفنون",nw_r1_l:"العين",nw_r1_p:"مركز فني في حصن مُرمّم تديره دائرة الثقافة والسياحة في أبوظبي، فيه استوديو فخار مجهز وصفوف تعليمية.",nw_r2:"أبوظبي للفخار",nw_r2_l:"الخالدية، أبوظبي",nw_r2_p:"استوديو فخار عامل مفتوح منذ عام ١٩٩٤.",nw_notyet:"لم نتواصل بعد"
 });
+Object.assign(window.YT.en,{db_sub:"Your farms, pots and water at a glance.",db_sub2:"{d} · {f} farms",db_intro:"Yahla waters young trees with buried clay pots and palm-frond mulch, and uses your refill records and the Liwa forecast to show which pot to fill next.",db_intro_l:"How it works",
+db_pct:"{p}% less than usual watering · last 30 days",db_meas:"{n} farmer measurements · {p}% less",db_pots:"{p} pots on {f} farms",db_mulch:"Chopped palm fronds around the pots",
+db_level:"Water left",db_status:"Status",db_today_n:"Levels are estimates from the last refill, tree type and evaporation, unless someone checked the pot.",db_now:"now",db_wx_n:"Bars show daily evaporation (mm): higher means pots empty faster.",
+db_usage:"Water use: traditional vs Yahla",db_usage_n:"{s} saved ({p}% less) in 30 days",db_status_h:"Pot status",db_activity:"Recent activity",db_act_fill:"{p} filled with {l} L",db_act_chk:"{p} checked: {pct}% full",db_act_trial:"Trial Lab observations recorded",db_trial_n:"Average litres used per day, per condition.",
+side_k:"Tatweer Hackathon 2026",side_p:"Environment track · Al Dhafra"});
+Object.assign(window.YT.ar,{db_sub:"مزارعك وجرارك والماء في لمحة.",db_sub2:"{d} · {f} مزارع",db_intro:"تسقي يحلة الأشجار الصغيرة بجرار فخارية مدفونة وغطاء من سعف النخيل، وتستخدم سجلات التعبئة وتوقّع طقس ليوا لتعرض أي جرة تعبّئ بعد ذلك.",db_intro_l:"كيف تعمل",
+db_pct:"أقل بنسبة {p}٪ من الري المعتاد · آخر ٣٠ يومًا",db_meas:"{n} قياسات من المزارعين · أقل بنسبة {p}٪",db_pots:"{p} جرار في {f} مزارع",db_mulch:"سعف نخيل مقطّع حول الجرار",
+db_level:"الماء المتبقي",db_status:"الحالة",db_today_n:"المستويات تقديرات من آخر تعبئة ونوع الشجرة والتبخر، ما لم يفحص أحد الجرة.",db_now:"الآن",db_wx_n:"الأعمدة تبيّن التبخر اليومي (مم): كلما ارتفع فرغت الجرار أسرع.",
+db_usage:"استهلاك الماء: التقليدي مقابل يحلة",db_usage_n:"وُفّر {s} (أقل بنسبة {p}٪) في ٣٠ يومًا",db_status_h:"حالة الجرار",db_activity:"آخر النشاطات",db_act_fill:"عُبّئت {p} بـ{l} لتر",db_act_chk:"فُحصت {p}: ممتلئة {pct}٪",db_act_trial:"سُجّلت ملاحظات مختبر التجربة",db_trial_n:"متوسط اللترات المستهلكة يوميًا لكل حالة.",
+side_k:"هاكاثون تطوير ٢٠٢٦",side_p:"مسار البيئة · الظفرة"});
+/* In Arabic a middle dot looks like the Arabic zero (٠), so use the Arabic comma instead */
+(function(){const A=window.YT.ar;for(const k in A){if(typeof A[k]==="string")A[k]=A[k].replace(/ · /g,"، ")}})();
