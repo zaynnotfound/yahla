@@ -202,3 +202,17 @@ ask_b:"اسأل يحلة",chat_close:"إغلاق المحادثة"
 });
 Object.assign(window.YT.en,{tr1_h:"Today's watering",tr1_p:"The trees that need water today, in order. One tap on \"I filled it\" records a fill.",trH_h:"How it works, in 3 steps",trH_p:"Bury a clay pot, cover it with palm fronds, and fill it when Yahla says."});
 Object.assign(window.YT.ar,{tr1_h:"سقاية اليوم",tr1_p:"الأشجار التي تحتاج ماءً اليوم بالترتيب. ضغطة واحدة على \"عبّأتها\" تسجّل التعبئة.",trH_h:"كيف تعمل في ٣ خطوات",trH_p:"ادفن جرة فخارية، وغطّها بسعف النخيل، وعبّئها عندما تخبرك يحلة."});
+Object.assign(window.YT.en,{
+sf_price:"Price of one clay pot",sf_price_s:"AED · UAE stores sell unglazed terracotta pots for about AED 20–75",
+pc_cost:"AED {t} for all pots",pc_cost_s:"AED {p} per tree, paid once",pc_perAED:"{l} L",pc_perAED_s:"water saved for every AED spent, over {y} years",
+pc_cost_note:"Costs assume each pot lasts {y} years and the palm fronds are free farm waste. Price guide: UAE garden stores list unglazed terracotta pots at about AED 20–75; a ready-made imported olla costs about AED 200.",
+jc_h:"What it costs",jc1:"AED 20–75",jc1_p:"per tree, once: one unglazed clay pot",jc2:"AED 0",jc2_p:"for mulch: palm fronds are farm waste",jc3:"No power",jc3_p:"no pumps, pipes, batteries or sensors",
+nw_real:"Real pottery studios in Abu Dhabi",nw_real_p:"Possible partners for making pots. We have not contacted them yet.",nw_r1:"Al Qattara Arts Centre",nw_r1_l:"Al Ain",nw_r1_p:"An arts centre in a restored fort, run by Abu Dhabi's Department of Culture and Tourism, with a fully equipped pottery studio and classes.",nw_r2:"Abu Dhabi Pottery",nw_r2_l:"Al Khalidiyah, Abu Dhabi",nw_r2_p:"A working pottery studio that has been open since 1994.",nw_notyet:"Not yet contacted"
+});
+Object.assign(window.YT.ar,{
+sf_price:"سعر الجرة الفخارية الواحدة",sf_price_s:"درهم · تبيع متاجر الإمارات الجرار الفخارية غير المزججة بنحو ٢٠–٧٥ درهمًا",
+pc_cost:"{t} درهم لكل الجرار",pc_cost_s:"{p} درهم لكل شجرة، مرة واحدة",pc_perAED:"{l} لتر",pc_perAED_s:"ماء موفَّر مقابل كل درهم، خلال {y} سنوات",
+pc_cost_note:"تفترض التكاليف أن كل جرة تدوم {y} سنوات، وأن سعف النخيل مخلفات مجانية. دليل الأسعار: تبيع متاجر الحدائق في الإمارات الجرار الفخارية غير المزججة بنحو ٢٠–٧٥ درهمًا، وجرة الري المستوردة الجاهزة بنحو ٢٠٠ درهم.",
+jc_h:"كم تكلّف",jc1:"٢٠–٧٥ درهمًا",jc1_p:"لكل شجرة مرة واحدة: جرة فخارية غير مزججة",jc2:"٠ درهم",jc2_p:"للغطاء: سعف النخيل من مخلفات المزرعة",jc3:"دون كهرباء",jc3_p:"لا مضخات ولا أنابيب ولا بطاريات ولا حساسات",
+nw_real:"استوديوهات فخار حقيقية في أبوظبي",nw_real_p:"شركاء محتملون لصنع الجرار. لم نتواصل معهم بعد.",nw_r1:"مركز القطارة للفنون",nw_r1_l:"العين",nw_r1_p:"مركز فني في حصن مُرمّم تديره دائرة الثقافة والسياحة في أبوظبي، فيه استوديو فخار مجهز وصفوف تعليمية.",nw_r2:"أبوظبي للفخار",nw_r2_l:"الخالدية، أبوظبي",nw_r2_p:"استوديو فخار عامل مفتوح منذ عام ١٩٩٤.",nw_notyet:"لم نتواصل بعد"
+});

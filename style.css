@@ -411,3 +411,10 @@ body.chaton .tourcard{inset-inline-end:440px}
 .pitem{grid-template-columns:auto minmax(0,1fr)!important;align-items:start}
 .pitem>.row{grid-column:2;justify-content:flex-start}
 .pitem h3{font-size:18px}.pitem ul{font-size:15.5px}
+.jcost{display:grid;gap:10px}.jcost h3{font-size:20px}
+.jcg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.jcg>div{border-radius:18px;padding:16px 18px;display:grid;gap:4px}
+.jcg b{font-size:26px;line-height:1.1}.jcg span{font-size:15px;color:var(--mut)}
+.jcg .gold{background:var(--gold2)}.jcg .gold b{color:#9A6400}.jcg .leaf{background:var(--leaf2)}.jcg .leaf b{color:var(--leaf)}.jcg .aqua{background:var(--aqua2)}.jcg .aqua b{color:#0C7C78}
+@media(max-width:700px){.jcg{grid-template-columns:1fr}}
+.pp-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important}

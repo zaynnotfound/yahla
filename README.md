@@ -39,6 +39,21 @@ Team: Zayn and Arush (Year 7)
 
 Every figure is tagged **Measured** (recorded by a farmer with a meter or bucket), **Calculated** (refill log vs the farm's usual watering) or **Projected** (a calculated rate extended to a year). Pot levels without a manual check are labelled estimates. Yahla has no sensors, and the app never claims to have measured soil moisture or plant health.
 
+## What it costs
+
+| Item | Cost |
+|---|---|
+| One unglazed clay pot per tree | About AED 20–75, paid once (UAE garden store prices; an imported ready-made olla is about AED 200) |
+| Mulch | AED 0: chopped palm fronds are farm waste |
+| Power, pumps, sensors | None needed |
+
+"Plan my farm" uses the pot price you enter to show the total cost, the cost per tree, and litres saved per dirham over a 3-year pot life (a projection).
+
+## Possible pottery partners (not yet contacted)
+
+- **Al Qattara Arts Centre, Al Ain:** an arts centre in a restored fort with a fully equipped pottery studio and classes.
+- **Abu Dhabi Pottery, Al Khalidiyah:** a working pottery studio open since 1994.
+
 ## Who in Al Dhafra benefits
 
 | Who | What they gain |
@@ -49,7 +64,7 @@ Every figure is tagged **Measured** (recorded by a farmer with a meter or bucket
 
 ## Sources
 
-University of Arizona Extension and EcoMENA (clay-pot watering savings of 60–97%); Gulf News (about 95% of Abu Dhabi's groundwater used by agriculture and forestry); ICBA (0.6 million tonnes of UAE date palm waste a year); The National and Abu Dhabi Culture (Emirati pottery); Open-Meteo (Liwa weather and evaporation forecast). All farms, pots, artisans and results in Demo mode are sample data.
+University of Arizona Extension and EcoMENA (clay-pot watering savings of 60–97%); Gulf News (about 95% of Abu Dhabi's groundwater used by agriculture and forestry); ICBA (0.6 million tonnes of UAE date palm waste a year); The National and Abu Dhabi Culture (Emirati pottery); Open-Meteo (Liwa weather and evaporation forecast); Acacia Garden Center, ACE and Desertcart UAE (clay pot prices); Abu Dhabi Culture (Al Qattara Arts Centre). All farms, pots, artisans and results in Demo mode are sample data.
 
 ## How we used AI
 
