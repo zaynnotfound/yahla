@@ -15,6 +15,10 @@ Team: Zayn and Arush (Year 7)
 | **What threatens it** | Water lost before it reaches the roots. On sandy soil in summer heat, surface watering evaporates or drains past the roots, so farms pump far more than plants use. |
 | **How Yahla reduces the harm** | A buried clay pot releases water slowly underground, palm-frond mulch cuts evaporation, and a forecast-based refill plan avoids wasted trips. |
 
+## How the app is organised
+
+Seven sections: **Home** (what Yahla is, in 3 steps), **How Yahla Works**, **My Farm** (Overview, Water Guardian, Pots, Plant check, Pots & orders), **Water Impact** (the four-pot trial compared over the same days, farm impact and a downloadable environmental report), **Trial Lab** (experiment design, daily records, CSV), **Community** (Al Dhafra map and Yahla 1,000 progress) and **Yahla AI**. Every figure is labelled **Verified**, **Estimated**, **Projected** or **Demonstration**. An **Impact & Readiness** page tracks milestones, user tests and evidence; only real records complete a milestone.
+
 ## How Yahla works as a service
 
 Yahla is a working model with two kinds of users. Use the **"Use Yahla as: Farmer | Potter"** bar at the top to switch.
