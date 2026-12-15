@@ -533,3 +533,24 @@ body{font-size:16px}
 .wrap.ph{padding-inline:22px}
 .ph p svg,.ph small svg{display:inline-block;vertical-align:-2px}
 .sumrow b{white-space:nowrap}
+
+/* ===== v8: lean app ===== */
+.roleseg button{display:inline-flex;align-items:center;gap:6px}.roleseg svg{width:16px;height:16px}
+.roleseg button[aria-pressed=true]{background:var(--palm);color:#fff}
+.bell{position:relative;text-decoration:none}.bell svg{width:20px;height:20px}
+.bdg{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+@media(max-width:760px){.roleseg span{display:none}.roleseg button{padding:0 9px}.tools{gap:6px}}
+.sfoot .btn{justify-content:center;margin-bottom:8px}.sabout{color:#D6E8EB;text-decoration:none;display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;padding:6px 0 10px}.sabout svg{width:16px;height:16px}
+.signs{border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.signs legend{font-weight:700;margin-bottom:8px}
+.sg{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600;background:#fff}
+.sg input{width:20px;height:20px;accent-color:var(--palm);flex:none}.sg:has(input:checked){border-color:var(--palm);background:var(--palm3)}
+@media(max-width:560px){.signs{grid-template-columns:1fr}}
+.pkimg{width:160px;border-radius:14px;border:1px solid var(--line)}
+.pkr{border-radius:14px;padding:12px 14px;border-inline-start:5px solid var(--leaf);background:var(--leaf2)}.pkr b{display:block;font-size:17px}.pkr p{font-size:15px;margin-top:4px}
+.pkr.salt{border-color:#8E5BB5;background:#F2EAF8}.pkr.thirst{border-color:var(--red);background:var(--red2)}.pkr.water{border-color:var(--blue);background:var(--blue2)}.pkr.pest{border-color:var(--gold);background:var(--gold2)}
+.pkai{background:var(--bg);border-radius:12px;padding:0}.pkai:not(:empty){padding:12px 14px}.pkai p{font-size:15px;margin-top:4px}
+.pkh{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.pkhi{display:flex;gap:10px;align-items:center}.pkhi img{width:52px;height:52px;object-fit:cover;border-radius:10px}.pkhi b{display:block;font-size:14.5px}.pkhi small{color:var(--mut);font-size:12.5px}
+.vis{display:flex;gap:14px;align-items:center}.vis b{display:block;font-size:20px}.vis>div{flex:1}
+.pp-grid small.note{display:block;margin-top:4px}
+.dgrid.g21{align-items:start}
+.tbl2 .tr>span:nth-child(3){white-space:nowrap}

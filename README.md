@@ -34,7 +34,6 @@ Yahla is a working model with two kinds of users. Use the **"Use Yahla as: Farme
 |---|---|
 | **Dashboard** | The main working screen: water saved (calculated and measured), trees, pots and mulch; today's watering list with a one-tap "I filled it"; live Liwa weather and evaporation; a weekly chart of traditional vs Yahla water use; pot status; alerts; recent activity; and a Trial Lab summary. |
 | **My pots** | Register pots (unique pot ID, tree, capacity, installation and last refill), log refills and level checks, see each pot's profile and history. Status is green, amber or red, with the reason shown. |
-| **Tree priority** | Ranks trees by time since refill, recorded level, tree type and age, tomorrow's heat and recent rain. Every rank lists its reasons. |
 | **Refill plan** | Live Liwa weather (temperature, humidity, wind, rain chance, evaporation) from Open-Meteo, today's checks, a 5-day schedule, weather alerts, and a WhatsApp share of the list. |
 | **Impact** | Traditional vs Yahla water by day, week or month, per farm and for the whole community, with weekly charts. Farmers add measured results. |
 | **Trial Lab** | Our four-condition trial: A traditional, B clay pot, C clay pot + palm mulch, D salinity. Comparison charts, plain-language findings (only after 3+ observations each), "What we learned", CSV download. |
@@ -43,7 +42,7 @@ Yahla is a working model with two kinds of users. Use the **"Use Yahla as: Farme
 | **Palm waste** | Calculates mulch from dry fronds, with every formula shown and editable. |
 | **Alerts** | Refill checks, heat and rain warnings, trial reminders and the weekly report, with "Mark done" and notification preferences. |
 | **Ask Yahla** | A chat panel that opens from the side of every page. Answers questions in Arabic or English using the farm's records (Cloudflare Workers AI). When it can't connect, a clearly labelled rule-based helper answers instead. |
-| **How it works, Pot network, Yahla 1,000** | Artisan profiles (sample profiles are labelled), the 1,000-tree campaign with targets kept separate from actual figures, and "From our heritage to our future". |
+| **How it works** | The idea in pictures, 3 steps, costs, the palm-waste calculator and real pottery studios. |
 | **Demo mode and 60-second demo** | A Demo mode switch loads clearly labelled sample data, kept separate from real records. The 60-second demo walks through the core journey with no sign-up. |
 | **Tips** | Every page has a short tip in plain words. |
 | **Accessibility** | One-tap English/Arabic with full right-to-left layout, larger text (A+), skip link, keyboard support, phone layout, and an offline simulation that explains what still works. |
@@ -51,6 +50,20 @@ Yahla is a working model with two kinds of users. Use the **"Use Yahla as: Farme
 ## Honest numbers
 
 Every figure is tagged **Measured** (recorded by a farmer with a meter or bucket), **Calculated** (refill log vs the farm's usual watering) or **Projected** (a calculated rate extended to a year). Pot levels without a manual check are labelled estimates. Yahla has no sensors, and the app never claims to have measured soil moisture or plant health.
+
+
+## Our plan vs this app (honest status)
+
+| Plan item | In this app |
+|---|---|
+| Yahla clay pot + palm-frond mulch | Yes: ordering from potters, installing, mulch calculator |
+| Smart cap sensor | **Sensor-ready, not built yet.** A level check can be recorded as "Smart cap sensor" or "By hand", and the app shows which. Without a reading, levels are labelled estimates. |
+| AI refill forecast | A **rule-based forecast** (tree type and age, days since filling, live Liwa evaporation from Open-Meteo), plus Yahla AI answers using the farm's records |
+| WhatsApp alerts in Arabic and English | **WhatsApp sharing**: the app opens a ready-made message. Automatic sending is not connected. |
+| AI plant check | **Plant check** from the signs the farmer ticks + pot records, with an AI tip. The photo is saved but not analysed. |
+| Success measure: litres saved | Yes: calculated, measured (farmer records) and projected, always labelled |
+| Success measure: refill visits saved | Yes: "watering jobs saved" = daily waterings needed vs pot refills logged |
+| Success measure: testers can use it without help | Milestone 3 videos |
 
 ## What it costs
 
