@@ -10,6 +10,7 @@ Everything the judges need, in one file. **Team Terra Nexus: Zayn and Arush (Yea
 | **Partnership proof** | [Signed letter from Neovolt Electromechanical Services, Sharjah](docs/partnership/README.md): technical partner for the pilot (19 Dec 2026) |
 | **Survey** | [23 responses, results and what we learned](README.md#survey-23-responses-google-form) |
 | **Automated tests** | [`tests/smoke_test.py`](tests/smoke_test.py): 18 of 18 checks pass |
+| **How we built it** | [CHANGELOG.md](CHANGELOG.md): day by day, from our commit history, and what testing changed |
 
 ## 1. Hardware
 
