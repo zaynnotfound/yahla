@@ -18,7 +18,7 @@ Team: Zayn and Arush (Year 7)
 | 1. Impact and value to the community | [What we protect](#what-we-protect-what-threatens-it-and-how-yahla-helps), [Who in Al Dhafra could benefit](#who-in-al-dhafra-could-benefit-to-be-validated), the app's Water Impact page |
 | 2. Relevance to the challenge | Al Dhafra's groundwater problem ([Sources](#sources)), [Who Yahla is for](#who-yahla-is-for-and-who-it-is-not-for) and [Heritage and future](#heritage-and-future-yahlas-story-in-al-dhafra) |
 | 3. Feasibility of implementation | [What it costs](#what-it-costs), [Deployment and maintenance](#deployment-and-maintenance), Plan my farm in the app |
-| 4. Readiness of the solution | The live app, the [2-minute tour](#2-minute-tour) and [What the app does](#what-the-app-does) |
+| 4. Readiness of the solution | The live app, the [2-minute tour](#2-minute-tour), [What the app does](#what-the-app-does) and [Automated tests](#automated-tests) (18 of 18 checks pass) |
 | 5. Scalability after the hackathon | [Scalability](#scalability) |
 | 6. Falsifiability and evidence | [Testable claims](#testable-claims), [Claims & Evidence](#claims--evidence), [User testing](#user-testing) |
 | 7. Repo documentation and completeness | This README, the demo GIF above, [Run it yourself](#run-it-yourself), screenshots and tester videos |
@@ -173,6 +173,24 @@ Two people used the working app while we filmed them.
 **Next:** run more trials, starting with our four-pot home experiment (no real trial records yet).
 
 These tests are also listed on the app's Impact & Readiness page.
+
+## Automated tests
+
+Yahla comes with its own tests, so anyone can check in about a minute that it works. [`tests/smoke_test.py`](tests/smoke_test.py) opens the real app in a real browser and runs **18 checks**:
+
+- **Every page works.** All 23 pages are checked in English and Arabic (right-to-left), on a laptop screen and a phone screen. Each page must show content, fit the screen, show no "undefined" and throw no JavaScript errors.
+- **Ordering clay pots works from start to finish.** The test orders 2 medium pots, pays (demo payment) and checks that the order is saved with the right pots and that the Orders page opens.
+- **The farmer's pages work on a phone.** The Refill page lists the pots to water, and Heritage & Future tells Al Dhafra's story, with no errors.
+
+The tests run offline (the AI server, weather, fonts and Stripe are blocked), so they check the app itself and give the same result every time.
+
+```bash
+pip install playwright
+python -m playwright install chromium
+python tests/smoke_test.py
+```
+
+Last run, 19 December 2026: **18 of 18 checks passed.**
 
 ## Testable claims
 
