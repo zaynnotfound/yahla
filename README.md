@@ -44,7 +44,9 @@ Team Terra Nexus: Zayn and Arush (Year 7)
 1. Open https://zaynnotfound.github.io/yahla/ and tap **60-second demo** for a guided tour. Demo mode (sample data, clearly labelled) is on.
 2. **My Farm:** tap **I filled it** on a pot that needs a refill, and see the live Liwa weather.
 3. **Plan my farm:** enter a number of trees and tap **Make my plan** to get pots, refill interval, mulch and cost.
-4. **Order clay pots:** choose a potter and sizes, then tap **Pay with Stripe**. This opens Stripe's real checkout in **test mode**: use card `4242 4242 4242 4242`, any future date and any CVC (no real money moves). Or tap "Or use a demo payment instead".
+4. **Order clay pots:** choose your delivery region (flat AED 30 delivery anywhere in the UAE), a potter and sizes, then tap **Pay with Stripe**. This opens Stripe's real checkout in **test mode**: use card `4242 4242 4242 4242`, any future date and any CVC (no real money moves). Or tap "Or use a demo payment instead".
+
+   **Why the Stripe page says "Liwabox sandbox":** Yahla and our Track 2 project, [Liwa Box](https://github.com/zaynnotfound/liwabox), share one Stripe test account and one Cloudflare Worker, so the same test keys handle both apps' payments. Stripe shows the shared test account's name, and it can only be changed after a real Stripe account is activated. Every Yahla checkout still lists Yahla clay pots and the delivery region, and no real money moves.
 5. Switch to **Potter** at the top and sign in as `alain.clay` / `clay`. Accept the order, then mark it made and delivered.
 6. Switch back to **Farmer** and tap **Install pots**: each pot joins the farm with its own ID.
 7. Open **Heritage & Future** for Yahla's story in Al Dhafra, then **Claims & Evidence**, then tap **عربي** to see the whole app in Arabic, right to left.

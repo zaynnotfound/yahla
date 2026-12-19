@@ -74,6 +74,8 @@ flowchart LR
 4. **Potter demo sign-in:** `alain.clay` / `clay` (a sample account).
 5. **Stripe test card:** `4242 4242 4242 4242`, any future date, any CVC. No real money moves.
 
+**Why the Stripe page says "Liwabox sandbox":** Yahla and our Track 2 project, [Liwa Box](https://github.com/zaynnotfound/liwabox), share one Stripe test account and one Cloudflare Worker, so the same test keys handle both apps' payments. Stripe shows the shared test account's name, and it can only be changed after a real Stripe account is activated. Every Yahla checkout still lists Yahla clay pots and the delivery region, and no real money moves.
+
 ## 4. Novelty: what is new, and where to see it
 
 | What is new | Where to see it |
