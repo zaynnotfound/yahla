@@ -143,10 +143,10 @@ function claySVG(){return `<svg viewBox="0 0 520 300" role="img" aria-label="${e
  <g font-family="inherit" font-size="15" font-weight="700" fill="#2B2420"><text x="418" y="166">${esc(t("lc_dry"))}</text><text x="10" y="166">${esc(t("lc_dry"))}</text><text x="214" y="44">${esc(t("lc_pot"))}</text></g></svg>`}
 
 /* ================= routing ================= */
-const ROUTES=[["home","n_home",ic.home,"main"],["learn","n_learn",ic.book,"main"],["farm","n_farm",I('<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>'),"main"],["impact","n_impact",ic.chart,"main"],["trial","n_trial",ic.flask,"main"],["claims","n_claims",I('<path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>'),"main"],["community","n_comm",I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'),"x"],["ai","n_ai",ic.chat,"main"],
+const ROUTES=[["home","n_home",ic.home,"main"],["story","n_story",I('<path d="M12 21V11"/><path d="M12 11C10 7 6 6 3 7c3 0 6 2 9 4z"/><path d="M12 11c2-4 6-5 9-4-3 0-6 2-9 4z"/><path d="M12 11c-1-4 0-7 2-8"/><path d="M8 21h8"/>'),"main"],["learn","n_learn",ic.book,"main"],["farm","n_farm",I('<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>'),"main"],["impact","n_impact",ic.chart,"main"],["trial","n_trial",ic.flask,"main"],["claims","n_claims",I('<path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>'),"main"],["community","n_comm",I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'),"x"],["ai","n_ai",ic.chat,"main"],
  ["refill","n_refill",ic.drop,"x"],["pots","n_pots",ic.pot,"x"],["plant","n_plant",I('<path d="M12 21c-4-3-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-3 8-7 11z"/><path d="M12 21V9"/><path d="M12 13l-3-3M12 11l3-3"/>'),"x"],["shop","n_shop",I('<path d="M4 7h16l-1.5 11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M9 7a3 3 0 0 1 6 0"/>'),"x"],["orders","n_orders",I('<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>'),"x"],["start","n_start",ic.calc,"x"],["report","rp_h",ic.down,"x"],["ready","n_ready",ic.badge,"x"],
  ["priority","n_priority",ic.tree,"x"],["passport","n_passport",ic.badge,"x"],["mulch","n_mulch",ic.leaf,"x"],["alerts","n_alerts",ic.bell,"x"],["potter","n_potter",ic.hand,"x"],["about","n_about",ic.info,"x"]];
-const NAVMAIN=["home","learn","farm","impact","trial","claims"];
+const NAVMAIN=["home","story","learn","farm","impact","trial","claims"];
 const MNAV=["home","farm","impact","trial"];
 const cur=()=>{const h=(location.hash||"#home").slice(1).split("?")[0];return ROUTES.some(r=>r[0]===h)?h:"home"};
 function shell(){const r=cur(),ar=S.lang==="ar";document.documentElement.lang=S.lang;document.documentElement.dir=ar?"rtl":"ltr";document.documentElement.classList.toggle("big",!!S.big);
@@ -167,8 +167,10 @@ function shell(){const r=cur(),ar=S.lang==="ar";document.documentElement.lang=S.
 }
 function netUI(){const b=$("netbar");if(!online()){b.hidden=false;b.className="netbar";b.innerHTML=`${t(S.simOff?"net_sim":"net_off")} ${S.simOff?`<button class="lnk" style="color:#fff" data-act="simOn">${t("net_back")}</button>`:""}`}else b.hidden=true}
 let RENDERING=false;
-function route(keep){if(cur()==="ai"&&location.hash.startsWith("#ai")){history.replaceState(null,"","#"+(LASTPAGE||"home"));openChat()}const y=scrollY;shell();PID=0;const v=({claims:vClaims,home:vLanding,farm:vHome,community:vCommunity,report:vReport,ready:vReady,pots:vPots,priority:vPriority,refill:vRefill,impact:vImpact,trial:vTrial,start:vStart,passport:vPassport,mulch:vMulch,alerts:vAlerts,ai:vAI,shop:vShop,orders:vOrders,potter:vPotter,plant:vPlant,network:vNetwork,y1000:vY1000,learn:vLearn,about:vAbout}[cur()]);
+let VT_LAST="";
+function route(keep){if(cur()==="ai"&&location.hash.startsWith("#ai")){history.replaceState(null,"","#"+(LASTPAGE||"home"));openChat()}const y=scrollY;shell();PID=0;const v=({claims:vClaims,home:vLanding,farm:vHome,community:vCommunity,report:vReport,ready:vReady,pots:vPots,priority:vPriority,refill:vRefill,impact:vImpact,trial:vTrial,start:vStart,passport:vPassport,mulch:vMulch,alerts:vAlerts,ai:vAI,shop:vShop,orders:vOrders,potter:vPotter,plant:vPlant,network:vNetwork,y1000:vY1000,learn:vLearn,about:vAbout,story:vStory}[cur()]);
   try{$("view").innerHTML=v()}catch(e){console.error(e);$("view").innerHTML=`<div class="wrap ph"><div class="empty"><b>${t("err_view")}</b><button class="btn" data-act="reload">${t("retry")}</button></div></div>`}
+   {const vw=$("view"),pg=cur();if(!keep&&pg!==VT_LAST){vw.classList.remove("vt");void vw.offsetWidth;vw.classList.add("vt")}VT_LAST=pg}
   if(FARM_TABS.includes(cur()))$("view").insertAdjacentHTML("afterbegin",farmTabs());
   const ph=$("view").querySelector(".ph");if(ph&&!["home","farm"].includes(cur()))ph.insertAdjacentHTML("beforeend",tipBox(cur()));
   renderChat();LASTPAGE=cur();if(keep)scrollTo(0,y)}
@@ -471,6 +473,69 @@ function vAbout(){return `<div class="wrap ph"><h1>${t("n_about")}</h1><p>${t("a
  <div class="card pad"><h2 class="ct">${t("ab_data")}</h2><p class="mut">${t("ab_data_p")}</p><div class="row" style="margin-top:12px"><button class="btn ghost sm" data-act="exportAll">${ic.down} ${t("ab_export")}</button><button class="lnk red" data-act="wipe">${t("ab_wipe")}</button></div></div>
  <div class="grid g2">${[["Z","Zayn","ab_z","var(--palm)"],["A","Arush","ab_a","var(--terra)"]].map(([i,n,r,c])=>`<div class="card pad row"><span style="width:50px;height:50px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px">${i}</span><div><b>${n}</b><div class="mut">${t(r)}</div></div></div>`).join("")}</div></div>`}
 
+/* ================= Heritage & Future: Yahla's story in Al Dhafra ================= */
+const ST={
+ eyebrow:{en:"Our story",ar:"قصتنا"},
+ h:{en:"Rooted in Al Dhafra. Growing for its future.",ar:"جذورنا في الظفرة، ونموّنا لمستقبلها."},
+ p:{en:"Yahla is named after the yahla, the light clay jar Emirati families once used to carry water. Our idea joins three things Al Dhafra has always valued: clay, the date palm and every drop of water, with a simple app for the young people who will look after its future.",ar:"سُمّيت يحلة باسم «اليحلة»، الجرّة الفخارية الخفيفة التي كانت الأسر الإماراتية تحمل بها الماء. تجمع فكرتنا ثلاثة أشياء قدّرتها الظفرة دائمًا: الفخار والنخلة وكل قطرة ماء، مع تطبيق بسيط للشباب الذين سيرعون مستقبلها."},
+ past:{en:"The past: when every drop counted",ar:"الماضي: حين كانت كل قطرة مهمة"},
+ present:{en:"Today: Al Dhafra's water",ar:"اليوم: مياه الظفرة"},
+ how:{en:"How Yahla carries this forward",ar:"كيف تحمل يحلة هذا الإرث إلى الأمام"},
+ future:{en:"The future we are building toward",ar:"المستقبل الذي نعمل من أجله"},
+ vision_note:{en:"This is our vision. None of these places or groups are partners yet.",ar:"هذه رؤيتنا. لا أحد من هذه الأماكن أو الجهات شريك لنا بعد."},
+ src:{en:"Sources",ar:"المصادر"},
+ cta:{en:"See how Yahla works",ar:"تعرّف على طريقة عمل يحلة"},
+ cta2:{en:"Plan a garden",ar:"خطّط لحديقة"},
+ ai:{en:"AI-generated illustration",ar:"صورة مولّدة بالذكاء الاصطناعي"}
+};
+const STPAST=[
+ {y:{en:"Clay",ar:"الفخار"},h:{en:"The yahla jar",ar:"جرّة اليحلة"},p:{en:"Potters of Julfar (today's Ras Al Khaimah) made orange-red clay vessels, including a light jar called al yahla for carrying water. Clay jars were hung in palm-frond arish homes, away from animals and insects.",ar:"صنع خزّافو جلفار (رأس الخيمة اليوم) أواني من الطين الأحمر البرتقالي، منها جرّة خفيفة تُسمّى «اليحلة» لحمل الماء. وكانت الجرار تُعلّق في بيوت العريش المصنوعة من سعف النخيل بعيدًا عن الحيوانات والحشرات."},img:"img/pot.jpg"},
+ {y:{en:"Oasis",ar:"الواحة"},h:{en:"Liwa, home of the Bani Yas",ar:"ليوا، موطن بني ياس"},p:{en:"Liwa Oasis, on the edge of the Rub' al Khali, is the ancestral home of the Bani Yas. Its villages stretch in an arc of more than 100 km between some of the world's largest dunes. Families raised camels and farmed dates, fed by shallow groundwater.",ar:"واحة ليوا على حافة الربع الخالي هي الموطن الأصلي لقبيلة بني ياس. تمتد قراها في قوس يزيد على 100 كيلومتر بين بعض أكبر الكثبان الرملية في العالم. ربّت الأسر الإبل وزرعت النخيل معتمدة على المياه الجوفية القريبة من السطح."}},
+ {y:{en:"Seasons",ar:"المواسم"},h:{en:"Sea in summer, palms at harvest",ar:"البحر في الصيف، والنخيل في موسم الحصاد"},p:{en:"Many men of Liwa dived for pearls on the coast in summer, while in the hottest months families gathered in the Liwa palm groves for the date harvest.",ar:"غاص كثير من رجال ليوا بحثًا عن اللؤلؤ على الساحل في الصيف، بينما اجتمعت الأسر في أشد الأشهر حرارةً في نخيل ليوا لموسم جني التمور."}},
+ {y:{en:"1790s",ar:"تسعينيات القرن الثامن عشر"},h:{en:"From Liwa to Abu Dhabi",ar:"من ليوا إلى أبوظبي"},p:{en:"In the 1790s the leader of the Bani Yas moved his seat from Liwa to the island settlement of Abu Dhabi. Liwa remained the heart of the family's oasis life.",ar:"في تسعينيات القرن الثامن عشر نقل زعيم بني ياس مقرّه من ليوا إلى جزيرة أبوظبي. وبقيت ليوا قلب حياة الواحة."}},
+ {y:{en:"Palm",ar:"النخلة"},h:{en:"Nothing from the palm was wasted",ar:"لا شيء من النخلة يُهدر"},p:{en:"Fronds, leaves and fibres became homes, mats, baskets and rope. In 2019 UNESCO inscribed the knowledge, skills and traditions of the date palm, in a joint file led by the UAE.",ar:"صار السعف والخوص والليف بيوتًا وحُصرًا وسلالًا وحبالًا. وفي عام 2019 أدرجت اليونسكو المعارف والمهارات والتقاليد المرتبطة بالنخلة، في ملف مشترك قادته دولة الإمارات."}}
+];
+const STNOW=[
+ {b:"70%",l:{en:"of Abu Dhabi emirate's land is Al Dhafra",ar:"من مساحة إمارة أبوظبي هي منطقة الظفرة"}},
+ {b:"20×",l:{en:"groundwater is pumped about 20 times faster than it refills",ar:"تُضخ المياه الجوفية أسرع بنحو 20 مرة من تجدّدها"}},
+ {b:"91%",l:{en:"of water for farming and forestry comes from groundwater",ar:"من مياه الزراعة والغابات مصدرها المياه الجوفية"}}
+];
+const STHOW=[
+ {k:"pot",h:{en:"A heritage object, used again",ar:"قطعة من التراث تعود للاستخدام"},p:{en:"The same idea as the yahla, a porous clay jar, now buried beside a young tree so water reaches the roots slowly.",ar:"الفكرة نفسها التي قامت عليها اليحلة، جرّة فخارية مسامية، تُدفن اليوم بجانب شجرة صغيرة ليصل الماء إلى الجذور ببطء."}},
+ {k:"leaf",h:{en:"The palm, still giving",ar:"النخلة ما زالت تعطي"},p:{en:"Like the families of Liwa who used every part of the palm, Yahla turns dry fronds into free mulch that keeps the soil cool.",ar:"كما استخدمت أسر ليوا كل جزء من النخلة، تحوّل يحلة السعف الجاف إلى غطاء مجاني للتربة يحفظ برودتها."}},
+ {k:"drop",h:{en:"Old wisdom, new evidence",ar:"حكمة قديمة وأدلة جديدة"},p:{en:"The app adds the Liwa weather forecast, refill records and honest labels, so every litre saved can be measured, not just claimed.",ar:"يضيف التطبيق توقعات طقس ليوا وسجلات التعبئة وتسميات صادقة، حتى يمكن قياس كل لتر يتم توفيره لا ادعاؤه فقط."}},
+ {k:"hand",h:{en:"Arabic first, for everyone",ar:"العربية أولًا، وللجميع"},p:{en:"Every screen works in Arabic and English, so grandparents who remember the yahla and children who will use it can share it.",ar:"كل شاشة تعمل بالعربية والإنجليزية، ليتشاركها الأجداد الذين يتذكرون اليحلة والأطفال الذين سيستخدمونها."}}
+];
+const STFUT=[
+ {y:{en:"Next",ar:"الخطوة التالية"},h:{en:"A school garden pilot in Al Dhafra",ar:"تجربة في حديقة مدرسية في الظفرة"},p:{en:"Young trees in a school or community garden, with students as refill guardians who record every litre.",ar:"أشجار صغيرة في حديقة مدرسية أو مجتمعية، والطلاب حرّاس للتعبئة يسجّلون كل لتر."}},
+ {y:{en:"Then",ar:"ثم"},h:{en:"Local potters, local work",ar:"خزّافون محليون وعمل محلي"},p:{en:"Pots made by UAE potters, and paid work for young people making mulch and running refill rounds.",ar:"جرار يصنعها خزّافون في الإمارات، وعمل مدفوع للشباب في تحضير الغطاء العضوي وجولات التعبئة."}},
+ {y:{en:"2036",ar:"2036"},h:{en:"Helping the UAE's water goals",ar:"المساهمة في أهداف الإمارات المائية"},p:{en:"The UAE Water Security Strategy 2036 aims to cut total water demand by 21%. Every young tree watered underground is a small step toward it.",ar:"تهدف استراتيجية الأمن المائي لدولة الإمارات 2036 إلى خفض إجمالي الطلب على المياه بنسبة 21%. وكل شجرة صغيرة تُسقى تحت الأرض خطوة صغيرة نحو ذلك."}},
+ {y:{en:"Legacy",ar:"الإرث"},h:{en:"Following Sheikh Zayed's green path",ar:"على خطى الشيخ زايد الخضراء"},p:{en:"The Founding Father, Sheikh Zayed bin Sultan Al Nahyan, cared deeply for nature and founded Abu Dhabi's first nature reserve on Sir Bani Yas Island in 1971. Yahla hopes to help Al Dhafra stay green, one tree at a time.",ar:"اهتم المغفور له الشيخ زايد بن سلطان آل نهيان، الأب المؤسس، بالطبيعة اهتمامًا كبيرًا، وأسّس أول محمية طبيعية في أبوظبي في جزيرة صير بني ياس عام 1971. وتأمل يحلة أن تساعد الظفرة على البقاء خضراء، شجرة بعد شجرة."}}
+];
+const STSRC=[
+ ["The National: Julfar pottery and al yahla","https://www.thenationalnews.com/uae/pieces-of-an-ancient-jigsaw-puzzle-1.407030"],
+ ["The National: clay pots hung in arish homes","https://www.thenationalnews.com/arts/17-two-clay-pots-northern-emirates-date-unknown-1.380747"],
+ ["Abu Dhabi Culture: Liwa Oasis","https://abudhabiculture.ae/en/cultural-heritage/tangible/cultural-landscapes-and-oases/liwa-oasis"],
+ ["Emirates Natural History Group: The Liwa Oasis (1977, 1979)","https://enhg.org/bulletin/b08/08_02.htm"],
+ ["UNESCO: Date palm, knowledge, skills, traditions and practices","https://ich.unesco.org/en/decisions/17.COM/7.B.33"],
+ ["WAM: date palm file led by the UAE (2022)","https://www.wam.ae/en/article/hszrg1xu-talli-heda’a-and-date-palm-included-unesco’s"],
+ ["Aletihad: Discover Al Dhafra (2025)","https://en.aletihad.ae/news/culture/4581306/javasxript:"],
+ ["u.ae: UAE Water Security Strategy 2036","https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-water-security-strategy-2036"],
+ ["Environment Agency – Abu Dhabi, groundwater (2021); Gulf News quoting EAD (2021)","#claims"]
+];
+function vStory(){const K={pot:ic.pot,leaf:ic.leaf,drop:ic.drop,hand:ic.hand};
+ return `<div class="story">
+ <section class="sthero"><div class="wrap sthero-in"><div class="stcopy"><span class="steb">${Lx(ST.eyebrow)}${S.lang==="ar"?"":" · قصتنا"}</span><h1>${Lx(ST.h)}</h1><p>${Lx(ST.p)}</p>
+  <div class="row"><a class="btn" href="#learn">${Lx(ST.cta)}</a><a class="btn ghost light" href="#start">${Lx(ST.cta2)}</a></div></div>
+  <figure class="stfig"><img src="img/hero.jpg" alt="" loading="lazy"><figcaption>${Lx(ST.ai)}</figcaption></figure></div><div class="sadu" aria-hidden="true"></div></section>
+ <div class="wrap stbody">
+ <section class="stsec"><h2><span class="stnum">1</span>${Lx(ST.past)}</h2><ol class="sttime">${STPAST.map(x=>`<li class="stev"><span class="stdot" aria-hidden="true"></span><div class="stcard ${x.img?"wimg":""}">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:""}<div><span class="sty">${Lx(x.y)}</span><h3>${Lx(x.h)}</h3><p>${Lx(x.p)}</p></div></div></li>`).join("")}</ol></section>
+ <section class="stsec"><h2><span class="stnum">2</span>${Lx(ST.present)}</h2><div class="ststats">${STNOW.map(x=>`<div class="ststat"><b>${x.b}</b><span>${Lx(x.l)}</span></div>`).join("")}</div></section>
+ <section class="stsec"><h2><span class="stnum">3</span>${Lx(ST.how)}</h2><div class="sthow">${STHOW.map(x=>`<div class="sthc"><span class="sthi">${K[x.k]||ic.pot}</span><h3>${Lx(x.h)}</h3><p>${Lx(x.p)}</p></div>`).join("")}</div></section>
+ <section class="stsec"><h2><span class="stnum">4</span>${Lx(ST.future)}</h2><div class="stfut">${STFUT.map(x=>`<div class="stfc"><span class="sty">${Lx(x.y)}</span><h3>${Lx(x.h)}</h3><p>${Lx(x.p)}</p></div>`).join("")}</div><p class="note stvis">${ic.info}<span>${Lx(ST.vision_note)}</span></p></section>
+ <section class="stsec stsrc"><h2>${Lx(ST.src)}</h2><ul>${STSRC.map(([n,u])=>`<li><a href="${u}" ${u.startsWith("#")?"":'target="_blank" rel="noopener"'}>${esc(n)}</a></li>`).join("")}</ul></section>
+ </div></div>`}
+
 /* ================= forms in dialogs ================= */
 function farmForm(){modal(`<h2 style="font-size:22px">${t("add_farm")}</h2><form class="form" id="farmForm" novalidate><label class="f">${t("sf_name")}<input class="inp" name="name" required maxlength="40" placeholder="${t("sf_name_ph")}"></label><label class="f">${t("sf_loc")}<input class="inp" name="loc" required maxlength="40" value="Liwa"></label><div class="fr"><label class="f">${t("sf_trad")}<small>${t("sf_trad_s")}</small><input class="inp" type="number" name="trad" min="1" max="200" value="20" required></label><label class="f">${t("kp_mulch")}<small>${t("u_kg")}</small><input class="inp" type="number" name="mulch" min="0" value="0"></label></div><p class="err" id="ffErr" role="alert"></p><button class="btn">${t("save")}</button></form>`)}
 function potForm(){const d=D();modal(`<h2 style="font-size:22px">${t("reg_pot")}</h2><form class="form" id="potForm" novalidate>
@@ -687,7 +752,8 @@ function vLanding(){const d=D(),cc=condCompare(),meas=d.measures.length+d.trial.
  ${whoBlock()}
  <section class="lprev"><div class="whd"><h2>${t("ln_prev")}</h2>${evChip()}</div>
   <div class="lgrid">${[[ic.drop,"aqua",num(meas),t("ln_p1")],[ic.tree,"leaf",num(d.pots.length),t("ln_p2")],[ic.flask,"gold",cc.ok?f(t("ln_p3v"),{p:num(cc.pct("C"))})+(S.demo?" "+t("sim_tag"):""):f(t("ln_p3d"),{n:num(cc.days)}),t("ln_p3")],[ic.leaf,"clay",num(d.farms.reduce((a,x)=>a+(x.mulchKg||0),0))+" "+t("u_kg"),t("ln_p4")]].map(([i,c,b,l])=>`<div class="lp"><span class="k2c ${c}">${i}</span><b>${b}</b><span>${l}</span></div>`).join("")}</div>
-  ${S.demo?`<p class="simban">${ic.info}<span>${t("ln_demo")}</span></p>`:""}<div class="row" style="justify-content:space-between"><span class="note">${S.demo?"":t("ln_real")}</span><a class="btn" href="#farm">${t("ln_b3")}</a></div></section></div>`}
+  ${S.demo?`<p class="simban">${ic.info}<span>${t("ln_demo")}</span></p>`:""}<div class="row" style="justify-content:space-between"><span class="note">${S.demo?"":t("ln_real")}</span><a class="btn" href="#farm">${t("ln_b3")}</a></div></section>
+ <a class="stlink" href="#story"><span class="stlink-eb">${Lx(ST.eyebrow)}${S.lang==="ar"?"":" · قصتنا"}</span><b>${Lx(ST.h)}</b><span class="stlink-go">${t("n_story")} →</span><span class="sadu" aria-hidden="true"></span></a></div>`}
 function impactTop(){const cc=condCompare(),r=cc.res,mx=Math.max(...CONDS.map(c=>r[c].avg),.01);
  return `<section class="wcard"><div class="whd"><h2>${t("wp_h")}</h2>${evChip()}</div><p class="note">${t("wp_p")}</p>${S.demo?`<p class="simban">${ic.info}<span>${t("wp_sim")}</span></p>`:""}
  <div class="wpgrid">${["A","B","C"].map(c=>`<div class="wpc" style="--c:${CCOL[c]}"><span class="tagc" style="background:${CCOL[c]}">${c}</span><b>${t("c_"+c)}</b><div class="wpb"><i style="height:${r[c].avg/mx*100}%"></i></div><strong>${num(r[c].avg,2)} ${t("u_lday")}</strong><small>${f(t("wp_n"),{n:num(r[c].n),t:num(r[c].tot,1)})}</small>${r[c].rem!=null&&c!=="A"?`<small>${f(t("wp_rem"),{l:num(r[c].rem,2)})}</small>`:""}${c!=="A"?`<em>${cc.ok?f(t("wp_less"),{p:num(cc.pct(c))})+(S.demo?" "+t("sim_tag"):""):t("wp_wait")}</em>`:`<em>${t("wp_base")}</em>`}</div>`).join("")}</div>

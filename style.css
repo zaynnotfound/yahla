@@ -718,3 +718,83 @@ html{overflow-x:clip}
 .btn.wa{background:#167A47}
 .fillb{background:#226F45!important}
 .st3n{color:#1E1A17!important}
+
+/* ============ v23: UAE & Al Dhafra theme, Heritage & Future story, transitions ============ */
+:root{--palm:#0F3B2C;--palm2:#17573F;--palm3:#E3EFE6;--uaered:#C8102E;--uaegreen:#00843D;--gold:#D9A441;--gold2:#FBF0DA;--clay:#C4622D;--dune:#E8C99A}
+/* page transition: a short rise-and-fade when you change tab */
+@keyframes vtIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#view.vt{animation:vtIn .38s cubic-bezier(.2,.8,.2,1)}
+#nav a,#snav a,#dnav a,.ftabs a,#mnav a{transition:background-color .2s ease,color .2s ease,transform .15s ease,box-shadow .2s ease}
+#nav a:active,#snav a:active,#dnav a:active,.ftabs a:active,#mnav a:active{transform:scale(.96)}
+#snav a[aria-current="page"],#dnav a[aria-current="page"]{box-shadow:inset 4px 0 0 var(--uaered)}
+[dir="rtl"] #snav a[aria-current="page"],[dir="rtl"] #dnav a[aria-current="page"]{box-shadow:inset -4px 0 0 var(--uaered)}
+#nav a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--uaered)}
+.btn{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease}
+.btn:active{transform:scale(.97)}
+/* UAE flag line under the header */
+header.top{border-bottom:0}
+header.top::after{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--uaered) 0 25%,var(--uaegreen) 25% 50%,#fff 50% 75%,#1A1A1A 75%)}
+/* Sadu-style weave band */
+.sadu{display:block;height:14px;border-top:3px solid var(--uaegreen);background:linear-gradient(135deg,var(--uaered) 25%,transparent 25%) -7px 0/14px 14px,linear-gradient(225deg,var(--uaered) 25%,transparent 25%) -7px 0/14px 14px,linear-gradient(315deg,#1A1A1A 25%,transparent 25%) 0 0/14px 14px,linear-gradient(45deg,#1A1A1A 25%,#F4E9D8 25%) 0 0/14px 14px}
+/* compact chat button, same size as Liwa Box's */
+.askfab{width:56px!important;height:56px!important;padding:0!important;justify-content:center;border-radius:50%!important;gap:0!important}
+.askfab span{display:block!important;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(max-width:900px){.askfab{width:52px!important;height:52px!important}}
+/* Heritage & Future story */
+.story{padding-bottom:10px}
+.sthero{background:linear-gradient(135deg,#0B2E22,#17573F 60%,#0F3B2C);color:#fff;position:relative;padding-top:36px}
+.sthero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding-bottom:34px}
+@media(max-width:860px){.sthero-in{grid-template-columns:1fr}}
+.steb,.stlink-eb{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#F3C969}
+.sthero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.1;margin:10px 0 14px;color:#fff}
+.sthero p{color:#E7EFE9;font-size:17px;line-height:1.65;max-width:60ch;margin:0 0 18px}
+.stfig{margin:0;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.stfig img{width:100%;height:320px;object-fit:cover;display:block}
+.stfig figcaption{position:absolute;bottom:10px;inset-inline-start:10px;background:rgba(0,0,0,.65);color:#fff;font-size:11.5px;padding:3px 8px;border-radius:6px}
+.btn.ghost.light{color:#fff!important;border-color:rgba(255,255,255,.7)!important;background:transparent!important}
+.stbody{padding-top:32px;padding-bottom:46px;display:grid;gap:42px}
+.stsec h2{display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.6vw,30px);margin:0 0 18px}
+.stnum{width:38px;height:38px;border-radius:50%;background:var(--uaered);color:#fff;display:grid;place-items:center;font-size:17px;flex:none}
+.sttime{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:16px}
+.sttime::before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:11px;width:3px;background:linear-gradient(var(--gold),var(--clay));border-radius:3px}
+.stev{position:relative;padding-inline-start:42px}
+.stdot{position:absolute;inset-inline-start:3px;top:22px;width:19px;height:19px;border-radius:50%;background:#fff;border:4px solid var(--clay)}
+.stcard,.sthc{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:var(--sh);border:1px solid var(--line);transition:transform .25s ease,box-shadow .25s ease}
+.stcard:hover,.sthc:hover,.stfc:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(43,36,32,.13)}
+.stcard.wimg{display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:center}
+.stcard.wimg img{width:160px;height:118px;object-fit:cover;border-radius:12px}
+@media(max-width:560px){.stcard.wimg{grid-template-columns:1fr}.stcard.wimg img{width:100%;height:170px}}
+.sty{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#A9481C;margin-bottom:4px}
+.stcard h3,.sthc h3,.stfc h3{margin:2px 0 6px;font-size:18px}
+.stcard p,.sthc p{margin:0;color:#5E544C;line-height:1.6}
+.ststats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.ststats{grid-template-columns:1fr}}
+.ststat{background:linear-gradient(160deg,var(--gold2),#fff);border:1px solid #EAD9B4;border-radius:18px;padding:20px}
+.ststat b{display:block;font-size:40px;color:#8F5600;line-height:1}
+.ststat span{display:block;margin-top:8px;color:var(--ink);line-height:1.5}
+.sthow,.stfut{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:1100px){.sthow,.stfut{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.sthow,.stfut{grid-template-columns:1fr}}
+.sthi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--palm3);color:var(--palm);margin-bottom:10px}
+.stfc{background:linear-gradient(160deg,#0F3B2C,#17573F);color:#fff;border-radius:18px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease}
+.stfc p{margin:0;color:#DCE8E0;line-height:1.6}
+.stfc .sty{color:#F3C969}
+.stfc h3{color:#fff}
+.stvis{display:flex;gap:8px;align-items:center;margin-top:14px}
+.stsrc ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.stsrc a{color:var(--palm);text-decoration:underline}
+/* home link to the story */
+.stlink{display:grid;gap:6px;margin:6px 0 30px;padding:22px 24px 0;border-radius:22px;background:linear-gradient(135deg,#0B2E22,#17573F);color:#fff!important;text-decoration:none;overflow:hidden;box-shadow:var(--sh);transition:transform .25s ease,box-shadow .25s ease}
+.stlink:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,59,44,.3)}
+.stlink b{font-size:clamp(20px,2.4vw,26px);line-height:1.25}
+.stlink-go{font-weight:700;color:#fff}
+.stlink .sadu{margin:16px -24px 0}
+/* sidebar, chat header and active tab in Al Dhafra palm green with a UAE red marker */
+.side{background:linear-gradient(180deg,#0F3B2C 0%,#0A2A1F 100%)!important;color:#D8E6DD;box-shadow:4px 0 24px rgba(10,42,31,.22)}
+.side nav a[aria-current=page]{background:linear-gradient(90deg,#1B6447,#17573F)!important;box-shadow:inset 4px 0 0 var(--uaered),0 6px 16px rgba(0,0,0,.2)!important;color:#fff}
+html[dir=rtl] .side nav a[aria-current=page]{background:linear-gradient(270deg,#1B6447,#17573F)!important;box-shadow:inset -4px 0 0 var(--uaered),0 6px 16px rgba(0,0,0,.2)!important}
+.chead{background:linear-gradient(135deg,#0F3B2C,#17573F)}
+.ftabs a[aria-current=page]{box-shadow:0 6px 14px rgba(15,59,44,.25)}
+.btn:not(.ghost):not(.glass):not(.gold):not(.lnk):not(.danger){box-shadow:0 4px 12px rgba(15,59,44,.18)}
+.askfab{box-shadow:0 14px 34px rgba(15,59,44,.38),0 0 0 6px rgba(217,164,65,.18)!important}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(217,164,65,.10),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(196,98,45,.06),transparent 60%),var(--bg)}

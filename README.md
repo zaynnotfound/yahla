@@ -16,7 +16,7 @@ Team: Zayn and Arush (Year 7)
 | Criterion | Where to look |
 |---|---|
 | 1. Impact and value to the community | [What we protect](#what-we-protect-what-threatens-it-and-how-yahla-helps), [Who in Al Dhafra could benefit](#who-in-al-dhafra-could-benefit-to-be-validated), the app's Water Impact page |
-| 2. Relevance to the challenge | Al Dhafra's groundwater problem ([Sources](#sources)) and [Who Yahla is for](#who-yahla-is-for-and-who-it-is-not-for) |
+| 2. Relevance to the challenge | Al Dhafra's groundwater problem ([Sources](#sources)), [Who Yahla is for](#who-yahla-is-for-and-who-it-is-not-for) and [Heritage and future](#heritage-and-future-yahlas-story-in-al-dhafra) |
 | 3. Feasibility of implementation | [What it costs](#what-it-costs), [Deployment and maintenance](#deployment-and-maintenance), Plan my farm in the app |
 | 4. Readiness of the solution | The live app, the [2-minute tour](#2-minute-tour) and [What the app does](#what-the-app-does) |
 | 5. Scalability after the hackathon | [Scalability](#scalability) |
@@ -31,7 +31,18 @@ Team: Zayn and Arush (Year 7)
 4. **Order clay pots:** choose a potter and sizes, then tap **Pay with Stripe**. This opens Stripe's real checkout in **test mode**: use card `4242 4242 4242 4242`, any future date and any CVC (no real money moves). Or tap "Or use a demo payment instead".
 5. Switch to **Potter** at the top and sign in as `alain.clay` / `clay`. Accept the order, then mark it made and delivered.
 6. Switch back to **Farmer** and tap **Install pots**: each pot joins the farm with its own ID.
-7. Open **Claims & Evidence**, then tap **عربي** to see the whole app in Arabic, right to left.
+7. Open **Heritage & Future** for Yahla's story in Al Dhafra, then **Claims & Evidence**, then tap **عربي** to see the whole app in Arabic, right to left.
+
+## Heritage and future: Yahla's story in Al Dhafra
+
+The app's **Heritage & Future** tab tells the story behind Yahla, in English and Arabic, with sources:
+
+- **The past:** the *yahla*, the light clay jar Emirati families used to carry water (made from Julfar clay in today's Ras Al Khaimah); Liwa Oasis, the ancestral home of the Bani Yas; summers of pearl diving and date harvests; the move from Liwa to Abu Dhabi in the 1790s; and the date palm, whose every part was used and whose traditions UNESCO inscribed in 2019 in a joint file led by the UAE.
+- **Today:** Al Dhafra covers about 70% of Abu Dhabi emirate, and its groundwater is pumped about 20 times faster than it refills.
+- **How Yahla carries this forward:** the same porous clay jar, palm fronds reused as mulch, old wisdom checked with new evidence, and Arabic first.
+- **The future:** a school garden pilot in Al Dhafra, local potters and young people's jobs, the UAE Water Security Strategy 2036 (cut total water demand by 21%), and Sheikh Zayed's green legacy. This is our vision; no one is a partner yet.
+
+The app's colours follow the UAE and Al Dhafra: date-palm green, clay, dune gold and a UAE-flag line, with a Sadu-style weave on the story pages.
 
 ## Screenshots
 

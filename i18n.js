@@ -1,5 +1,5 @@
 window.YT={en:{
-n_home:"Dashboard",n_pots:"My pots",n_priority:"Tree priority",n_refill:"Refill plan",n_impact:"Impact",n_trial:"Trial Lab",n_start:"Plan my farm",n_passport:"Farm passport",n_mulch:"Palm waste",n_alerts:"Alerts",n_ai:"Yahla AI",n_network:"Pot network",n_y1000:"Yahla 1,000",n_learn:"Learn",n_about:"About",
+n_home:"Dashboard",n_pots:"My pots",n_priority:"Tree priority",n_refill:"Refill plan",n_impact:"Impact",n_trial:"Trial Lab",n_start:"Plan my farm",n_passport:"Farm passport",n_mulch:"Palm waste",n_alerts:"Alerts",n_ai:"Yahla AI",n_network:"Pot network",n_y1000:"Yahla 1,000",n_learn:"Learn",n_about:"About",n_story:"Heritage & Future",
 g_main:"Run the farm",g_tools:"Tools",g_community:"Community",more:"More",all_sections:"All sections",skip:"Skip to content",
 big_on:"Larger text",big_off:"Normal text",demo_mode:"Demo mode",demo_on_t:"Demo mode on: showing sample data.",demo_off_t:"Demo mode off: showing your own records.",demo_bar:"You're viewing demo data. Nothing here is a real farm or a real result.",demo_off_b:"Use my own records",demo_on_b:"Turn on demo mode",demo_reset:"Reset demo",demo_reset_t:"Demo data restored.",demo_data:"Demo data",
 tour_b:"60-second demo",tour_step:"Step {i} of {n}",tour_exit:"Exit",tour_done:"That's Yahla in 60 seconds.",tour_farm:"Al Wadi Farm",back:"Back",next:"Next",finish:"Finish",
@@ -82,7 +82,7 @@ retry:"Try again",close:"Close",err_view:"Something went wrong showing this page
 today:"Today",tomorrow:"Tomorrow",u_l:"L",u_kg:"kg",u_kmh:"km/h",u_mm:"mm",u_lday:"L/day",
 ty_palm:"Date palm",ty_ghaf:"Ghaf",ty_sidr:"Sidr",ty_veg:"Vegetable bed",ty_other:"Other tree"
 },ar:{
-n_home:"لوحة المتابعة",n_pots:"جراري",n_priority:"أولوية الأشجار",n_refill:"خطة التعبئة",n_impact:"الأثر",n_trial:"مختبر التجربة",n_start:"خطّط لمزرعتي",n_passport:"جواز المزرعة",n_mulch:"مخلفات النخيل",n_alerts:"التنبيهات",n_ai:"ذكاء يحلة",n_network:"شبكة الجرار",n_y1000:"يحلة ١٠٠٠",n_learn:"تعلّم",n_about:"عن يحلة",
+n_home:"لوحة المتابعة",n_pots:"جراري",n_priority:"أولوية الأشجار",n_refill:"خطة التعبئة",n_impact:"الأثر",n_trial:"مختبر التجربة",n_start:"خطّط لمزرعتي",n_passport:"جواز المزرعة",n_mulch:"مخلفات النخيل",n_alerts:"التنبيهات",n_ai:"ذكاء يحلة",n_network:"شبكة الجرار",n_y1000:"يحلة ١٠٠٠",n_learn:"تعلّم",n_about:"عن يحلة",n_story:"التراث والمستقبل",
 g_main:"إدارة المزرعة",g_tools:"الأدوات",g_community:"المجتمع",more:"المزيد",all_sections:"كل الأقسام",skip:"انتقل إلى المحتوى",
 big_on:"نص أكبر",big_off:"نص عادي",demo_mode:"وضع العرض",demo_on_t:"وضع العرض مفعّل: تظهر بيانات نموذجية.",demo_off_t:"وضع العرض متوقف: تظهر سجلاتك أنت.",demo_bar:"أنت تشاهد بيانات تجريبية. لا شيء هنا مزرعة حقيقية أو نتيجة حقيقية.",demo_off_b:"استخدم سجلاتي",demo_on_b:"شغّل وضع العرض",demo_reset:"إعادة ضبط العرض",demo_reset_t:"استُعيدت البيانات التجريبية.",demo_data:"بيانات تجريبية",
 tour_b:"عرض في ٦٠ ثانية",tour_step:"الخطوة {i} من {n}",tour_exit:"خروج",tour_done:"هذه يحلة في ٦٠ ثانية.",tour_farm:"مزرعة الوادي",back:"السابق",next:"التالي",finish:"إنهاء",
