@@ -104,13 +104,13 @@ Drip is a proven method. Yahla is not a replacement for drip on farms.
 
 ## How the app is organised
 
-Seven sections: **Home** (what Yahla is, in 3 steps), **How Yahla Works**, **My Farm** (Overview, Water Guardian, Pots, Plant check, Pots & orders), **Water Impact** (the four-pot trial compared over the same days, farm impact and a downloadable environmental report), **Trial Lab** (experiment design, daily records, CSV), **Claims & Evidence** and **Yahla AI**. Community, Plan my farm, Impact & Readiness and About are in the side menu. Every figure is labelled **Verified**, **Estimated**, **Projected** or **Simulated**.
+Seven sections: **Home** (what Yahla is, in 3 steps), **How Yahla Works**, **My Farm** (Overview, Water Guardian, Pots, Plant check, Pots & orders), **Water Impact** (the four-pot trial compared over the same days, farm impact and a downloadable environmental report), **Trial Lab** (experiment design, daily records, CSV), **Claims & Evidence** and **Yahla AI**. Community, Plan my farm and About are in the side menu. Every figure is labelled **Verified**, **Estimated**, **Projected** or **Simulated**.
 
 **Demo mode uses simulated data.** The sample farms, gardens, potters, orders and trial numbers are invented to show how the app works. They are clearly marked "Simulated" and are **not experimental results**. Turn Demo mode off to see only your own records.
 
 ## Claims & Evidence
 
-The Claims & Evidence page separates: (1) established scientific research, (2) documented regional challenges, (3) Yahla's own experimental findings (shown only from real trial records; there are none yet), (4) hypotheses still being tested and (5) limitations and future research. Each claim shows its source, date and where the research was done. An **Impact & Readiness** page tracks milestones, user tests and evidence; only real records complete a milestone.
+The Claims & Evidence page separates: (1) established scientific research, (2) documented regional challenges, (3) Yahla's own experimental findings (shown only from real trial records; there are none yet), (4) hypotheses still being tested and (5) limitations and future research. Each claim shows its source, date and where the research was done.
 
 ## How Yahla works as a service
 
@@ -176,7 +176,6 @@ Two people used the working app while we filmed them.
 **What we changed after testing:** we strengthened the AI chatbot and improved accessibility.
 **Next:** run more trials, starting with our four-pot home experiment (no real trial records yet).
 
-These tests are also listed on the app's Impact & Readiness page.
 
 ### Survey: 23 responses (Google Form)
 
