@@ -7,6 +7,10 @@ Team: Zayn and Arush (Year 7)
 
 **Try it:** https://zaynnotfound.github.io/yahla/
 
+**Demo (30 seconds, the live app's guided tour, then Arabic):**
+
+![Yahla demo: the 60-second guided tour of the live app](docs/yahla-demo.gif)
+
 ## For judges: where to find each criterion
 
 | Criterion | Where to look |
@@ -17,7 +21,7 @@ Team: Zayn and Arush (Year 7)
 | 4. Readiness of the solution | The live app, the [2-minute tour](#2-minute-tour) and [What the app does](#what-the-app-does) |
 | 5. Scalability after the hackathon | [Scalability](#scalability) |
 | 6. Falsifiability and evidence | [Testable claims](#testable-claims), [Claims & Evidence](#claims--evidence), [User testing](#user-testing) |
-| 7. Repo documentation and completeness | This README, [Run it yourself](#run-it-yourself), screenshots and tester videos |
+| 7. Repo documentation and completeness | This README, the demo GIF above, [Run it yourself](#run-it-yourself), screenshots and tester videos |
 
 ### 2-minute tour
 
