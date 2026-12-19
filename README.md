@@ -7,6 +7,28 @@ Team: Zayn and Arush (Year 7)
 
 **Try it:** https://zaynnotfound.github.io/yahla/
 
+## For judges: where to find each criterion
+
+| Criterion | Where to look |
+|---|---|
+| 1. Impact and value to the community | [What we protect](#what-we-protect-what-threatens-it-and-how-yahla-helps), [Who in Al Dhafra could benefit](#who-in-al-dhafra-could-benefit-to-be-validated), the app's Water Impact page |
+| 2. Relevance to the challenge | Al Dhafra's groundwater problem ([Sources](#sources)) and [Who Yahla is for](#who-yahla-is-for-and-who-it-is-not-for) |
+| 3. Feasibility of implementation | [What it costs](#what-it-costs), [Deployment and maintenance](#deployment-and-maintenance), Plan my farm in the app |
+| 4. Readiness of the solution | The live app, the [2-minute tour](#2-minute-tour) and [What the app does](#what-the-app-does) |
+| 5. Scalability after the hackathon | [Scalability](#scalability) |
+| 6. Falsifiability and evidence | [Testable claims](#testable-claims), [Claims & Evidence](#claims--evidence), [User testing](#user-testing) |
+| 7. Repo documentation and completeness | This README, [Run it yourself](#run-it-yourself), screenshots and tester videos |
+
+### 2-minute tour
+
+1. Open https://zaynnotfound.github.io/yahla/ and tap **60-second demo** for a guided tour. Demo mode (sample data, clearly labelled) is on.
+2. **My Farm:** tap **I filled it** on a pot that needs a refill, and see the live Liwa weather.
+3. **Plan my farm:** enter a number of trees and tap **Make my plan** to get pots, refill interval, mulch and cost.
+4. **Order clay pots:** choose a potter and sizes, then pay with the demo payment (no card details, no money).
+5. Switch to **Potter** at the top and sign in as `alain.clay` / `clay`. Accept the order, then mark it made and delivered.
+6. Switch back to **Farmer** and tap **Install pots**: each pot joins the farm with its own ID.
+7. Open **Claims & Evidence**, then tap **عربي** to see the whole app in Arabic, right to left.
+
 ## Screenshots
 
 **Home**
@@ -136,6 +158,56 @@ Two people used the working app while we filmed them.
 **Next:** run more trials, starting with our four-pot home experiment (no real trial records yet).
 
 These tests are also listed on the app's Impact & Readiness page.
+
+## Testable claims
+
+Each claim says how we will test it and what result would prove us wrong. None has been tested by us yet; our own trial results will appear in the app's Trial Lab and on this page.
+
+| # | Claim | How we test it | It is wrong if |
+|---|---|---|---|
+| 1 | A young plant watered by a buried clay pot under palm-frond mulch (pot C) needs **at least 50% less water** than the same plant watered on the surface every day (pot A), over 14 days in the same sun and sandy soil. | Trial Lab, four identical pots: record the litres added to each pot every day and the plant's condition. | Pot C uses more than half of pot A's water, or its plant is in clearly worse condition. |
+| 2 | Palm-frond mulch saves water on its own: pot C (clay pot + mulch) needs **less water than pot B** (clay pot only). | The same trial: compare litres added to B and C. | C needs the same or more water than B. |
+| 3 | A buried pot needs refilling only **every 4 to 8 days** in Liwa winter weather, instead of daily watering. | Log every refill date in the app for two weeks. | Pots need refilling every 1 to 2 days. |
+| 4 | Salty water slows the clay down over time (a hypothesis, not a benefit). | Pot D with salty water: compare litres lost per day in week 2 with week 1. | Pot D loses water as fast in week 2 as in week 1. |
+| 5 | Growers can use the app to see what needs attention without help. | Testers use the app on video, with no help from us. | Testers cannot find which pot to refill. Two testers so far: see [User testing](#user-testing). |
+
+Published support for claim 1: studies outside the UAE report 60–70% savings compared with conventional watering (University of Arizona, 2021; Vasudevan et al., 2011).
+
+## How Yahla is different
+
+| What exists | What it does | What it leaves out |
+|---|---|---|
+| Drip irrigation | Very efficient on farms and orchards | Needs pipes, water pressure, filters and planning: too much for a few young trees or a school garden |
+| Imported "olla" clay pots | The same idea as a yahla | About AED 200 each, no local maker, and no help knowing when to refill |
+| Pump-timing advisors for palm farms | Tell farmers how long to run the pump | Need a pump and a well; built for mature palms, not hand-watered young plants |
+| Hand or hose watering | Simple | Daily work, and much of the water evaporates or drains past the roots |
+
+**Yahla joins four things no one else joins:** a traditional Emirati clay pot that local potters can make, free palm-frond mulch, a refill plan that follows the Liwa weather, and honest records that show what was measured and what was only estimated.
+
+## Deployment and maintenance
+
+| | |
+|---|---|
+| **Who runs it** | The grower, school garden club or community garden volunteer who already waters by hand. |
+| **Setting up** | Dig a hole 30–50 cm from the young plant, bury the pot with its neck above the soil, add chopped dry fronds around it. No power, pipes or sensors. |
+| **Upkeep** | Refill every few days (the app says when), check monthly for cracks and salt crust, and replace a pot after about 3 years (our assumption). |
+| **Supply** | Pots from local potters; the app's ordering and potter screens show how this could work (demo, no real orders). |
+| **Running the app** | A static website on GitHub Pages and the AI helper on Cloudflare's free tier: AED 0 a month. It also works with a labelled rule-based helper when the AI cannot connect. |
+| **Main risks** | Salty water may clog the clay; pots can crack; summer heat means more refills; Yahla is not yet tested in Liwa's soil. |
+
+## Scalability
+
+- **More users cost nothing:** the app runs in each person's browser, so a new garden needs only pots and a phone.
+- **Easy to copy:** the same pot, mulch and refill plan work for any young planting on sandy soil: schools, nurseries, community gardens and roadside greening across the UAE and other dry regions.
+- **Path to growth:** one school or community garden pilot in Al Dhafra → five gardens → local potters supplying pots → nurseries and municipality planting of young trees.
+- **Limits:** not for mature palms or large farms; needs a supply of unglazed pots; results must be checked in each type of soil.
+
+## Run it yourself
+
+- **Online:** https://zaynnotfound.github.io/yahla/ (no sign-up). Demo mode starts on; turn it off to see only your own records.
+- **On your computer:** download this repository, run `python3 -m http.server 8000` in its folder and open http://localhost:8000.
+- **Potter demo sign-in:** `alain.clay` / `clay` or `heritage.pots` / `clay` (sample accounts).
+- **Built with:** plain HTML, CSS and JavaScript (`index.html`, `app.js`, `i18n.js`, `style.css`), Open-Meteo for the Liwa forecast, and Cloudflare Workers AI for Ask Yahla.
 
 ## What it costs
 
