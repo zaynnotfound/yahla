@@ -848,3 +848,24 @@ hr{border-color:var(--line)}
 .sthero{background:linear-gradient(135deg,#123F56,#1B5A79 55%,#8F4B2C 140%)}
 .stfc{background:linear-gradient(160deg,#1B5A79,#2878A0)}
 .top::after{background:linear-gradient(90deg,var(--palm) 0 40%,var(--terra) 40% 75%,var(--green) 75% 90%,var(--sand2) 90%)}
+/* ============ v27: green accents on growing and confirming actions, smoother buttons ============ */
+:root{--leaf:#2F6B54;--leafd:#234F3F;--leaf2:#E2EBE5}
+.btn:where(:not(.demo60)){background:linear-gradient(180deg,#22688A,#1B5A79);box-shadow:0 1px 2px rgba(18,63,86,.12),0 6px 16px rgba(18,63,86,.14);transition:background .25s ease,transform .15s ease,box-shadow .25s ease}
+.btn:where(:not(.demo60,.ghost,.gold,.glass,.danger,.red,.terra,.aqua,.big,.fillb,.wa)):hover{background:linear-gradient(180deg,#1E5F7F,#164B65);transform:translateY(-1px);box-shadow:0 2px 4px rgba(18,63,86,.14),0 10px 22px rgba(18,63,86,.18)}
+.btn:active{transform:translateY(0)}
+/* green: confirm, pay, install and "I filled it" */
+.btn.big:not(.gold):not(.glass):not(.ghost):not(.danger),.fillb{background:linear-gradient(180deg,#357A5F,#2A6550)!important;color:#fff!important;box-shadow:0 1px 2px rgba(35,79,63,.14),0 8px 18px rgba(35,79,63,.2)}
+.btn.big:not(.gold):not(.glass):not(.ghost):not(.danger):hover,.fillb:hover{background:linear-gradient(180deg,#2E6B53,#234F3F)!important}
+.btn.wa{background:linear-gradient(180deg,#357A5F,#2A6550)}
+/* terracotta: plan and calculate */
+.btn.terra{background:linear-gradient(180deg,#B4613A,#9E5230)}
+.btn.terra:hover{background:linear-gradient(180deg,#A35632,#8F4B2C)}
+.btn.ghost,.btn.danger,.btn.glass,.btn.gold,.btn.red{box-shadow:none}
+.btn.ghost:hover{transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(135deg,#DDBE89,#D2AA68)}
+/* tabs and active states flow blue with a green underline accent */
+.tabs button[aria-selected=true]{color:var(--palm);border-color:var(--leaf)}
+.ftabs a[aria-current=page]{background:linear-gradient(180deg,#22688A,#1B5A79);border-color:#1B5A79}
+.ftabs a:hover{border-color:var(--leaf);color:var(--leafd)}
+.chip.ok,.chip.g{background:#E2EBE5;color:#234F3F}
+.k2c.leaf,.fi-leaf{background:#E2EBE5;color:#2F6B54}
