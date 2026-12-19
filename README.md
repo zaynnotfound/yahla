@@ -15,6 +15,7 @@ Team Terra Nexus: Zayn and Arush (Year 7)
 | **Presentation video** | [Watch on Google Drive](https://drive.google.com/file/d/1jW5BKtPK0b3r0BW9XKnLVH4_KwADmUPf/view?usp=sharing) |
 | **Tester videos** (2 testers) | [Folder](https://drive.google.com/drive/folders/1WEntLAioC3CUg9x0ud_rhVFbcEiNrYYX?usp=sharing) · [Tester 1, home gardener](https://drive.google.com/file/d/1R30j7Wlu2UsJRC2VlZYTziOekDlbl0Zx/view?usp=drive_link) · [Tester 2, community gardener](https://drive.google.com/file/d/1JylHXeXn-xL5eOPYs-14w--pe9DnZLPj/view?usp=sharing) |
 | **Survey** (23 responses) | [Results and what we learned](#survey-23-responses-google-form) · [form questions](docs/survey-form-1.png) ([2](docs/survey-form-2.png), [3](docs/survey-form-3.png), [4](docs/survey-form-4.png)) · [all responses (no names or emails)](docs/yahla-survey-responses.xlsx) |
+| **Partnership proof** | [Signed letter from Neovolt Electromechanical Services, Sharjah](docs/partnership/README.md): our technical partner for the pilot (19 Dec 2026) |
 | **Automated tests** (18 of 18 pass) | [`tests/smoke_test.py`](tests/smoke_test.py) · [what they check](#automated-tests) |
 | **Scientific sources** | [Sources](#sources) and the app's Claims & Evidence page |
 | **Screenshots** | [All screens](#screenshots), taken from the live app on 19 December 2026 |
@@ -25,6 +26,8 @@ Team Terra Nexus: Zayn and Arush (Year 7)
 
 ## For judges: where to find each criterion
 
+**Start here: [JUDGES.md](JUDGES.md)** has everything in one file: how the data flows, technical notes, what is new, and what is real or simulated.
+
 | Criterion | Where to look |
 |---|---|
 | 1. Impact and value to the community | [What we protect](#what-we-protect-what-threatens-it-and-how-yahla-helps), [Who in Al Dhafra could benefit](#who-in-al-dhafra-could-benefit-to-be-validated), the app's Water Impact page |
@@ -34,6 +37,7 @@ Team Terra Nexus: Zayn and Arush (Year 7)
 | 5. Scalability after the hackathon | [Scalability](#scalability) |
 | 6. Falsifiability and evidence | [Testable claims](#testable-claims), [Claims & Evidence](#claims--evidence), [User testing](#user-testing) (2 testers on video, 23 survey responses) |
 | 7. Repo documentation and completeness | This README, [Links and evidence](#links-and-evidence), [Screenshots](#screenshots), [Run it yourself](#run-it-yourself) and [Automated tests](#automated-tests) |
+| Bonus: Partnership | [Neovolt Electromechanical Services, Sharjah](docs/partnership/README.md) confirmed in a signed, stamped letter that it is working with us as the technical partner for the Yahla pilot (19 Dec 2026) |
 
 ### 2-minute tour
 
@@ -135,6 +139,12 @@ Seven sections: **Home** (what Yahla is, in 3 steps), **How Yahla Works**, **My 
 
 The Claims & Evidence page separates: (1) established scientific research, (2) documented regional challenges, (3) Yahla's own experimental findings (shown only from real trial records; there are none yet), (4) hypotheses still being tested and (5) limitations and future research. Each claim shows its source, date and where the research was done.
 
+## Partner
+
+**Neovolt Electromechanical Services, Sharjah** has confirmed in a signed, stamped letter that it is working with Team Terra Nexus as the **technical partner for the Yahla pilot**. If the project goes ahead, Neovolt will advise on and help build and safety-check the electrical and mechanical parts, starting with our planned smart cap sensor, and support installing the pilot units. Scope, timeline and any costs will be agreed in writing before the pilot starts, and Neovolt is happy for the judges to contact them.
+
+[See the signed letter (19 December 2026)](docs/partnership/README.md)
+
 ## How Yahla works as a service
 
 The ordering and potter screens are a **demonstration** of how a future service could work. The potters are samples; there are no real orders or partnerships, and card payments run in Stripe test mode, so no real money moves. Yahla is a working model with two kinds of users. Use the **"Use Yahla as: Farmer | Potter"** bar at the top to switch.
@@ -179,7 +189,7 @@ Every figure is tagged **Measured** (recorded by a farmer with a meter or bucket
 | Plan item | In this app |
 |---|---|
 | Yahla clay pot + palm-frond mulch | Yes: ordering from potters, installing, mulch calculator |
-| Smart cap sensor | **Sensor-ready, not built yet.** A level check can be recorded as "Smart cap sensor" or "By hand", and the app shows which. Without a reading, levels are labelled estimates. |
+| Smart cap sensor | **Sensor-ready, not built yet.** Our technical partner [Neovolt](docs/partnership/README.md) will help design and build it for the pilot. A level check can be recorded as "Smart cap sensor" or "By hand", and the app shows which. Without a reading, levels are labelled estimates. |
 | AI refill forecast | A **rule-based forecast** (tree type and age, days since filling, live Liwa evaporation from Open-Meteo), plus Yahla AI answers using the farm's records |
 | WhatsApp alerts in Arabic and English | **WhatsApp sharing**: the app opens a ready-made message. Automatic sending is not connected. |
 | AI plant check | **Plant check** from the signs the farmer ticks + pot records, with an AI tip. The photo is saved but not analysed. |
