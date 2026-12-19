@@ -28,7 +28,7 @@ Team: Zayn and Arush (Year 7)
 1. Open https://zaynnotfound.github.io/yahla/ and tap **60-second demo** for a guided tour. Demo mode (sample data, clearly labelled) is on.
 2. **My Farm:** tap **I filled it** on a pot that needs a refill, and see the live Liwa weather.
 3. **Plan my farm:** enter a number of trees and tap **Make my plan** to get pots, refill interval, mulch and cost.
-4. **Order clay pots:** choose a potter and sizes, then pay with the demo payment (no card details, no money).
+4. **Order clay pots:** choose a potter and sizes, then tap **Pay with Stripe**. This opens Stripe's real checkout in **test mode**: use card `4242 4242 4242 4242`, any future date and any CVC (no real money moves). Or tap "Or use a demo payment instead".
 5. Switch to **Potter** at the top and sign in as `alain.clay` / `clay`. Accept the order, then mark it made and delivered.
 6. Switch back to **Farmer** and tap **Install pots**: each pot joins the farm with its own ID.
 7. Open **Claims & Evidence**, then tap **عربي** to see the whole app in Arabic, right to left.
@@ -99,12 +99,12 @@ The Claims & Evidence page separates: (1) established scientific research, (2) d
 
 ## How Yahla works as a service
 
-The ordering and potter screens are a **demonstration** of how a future service could work. The potters are samples; there are no real orders, payments or partnerships. Yahla is a working model with two kinds of users. Use the **"Use Yahla as: Farmer | Potter"** bar at the top to switch.
+The ordering and potter screens are a **demonstration** of how a future service could work. The potters are samples; there are no real orders or partnerships, and card payments run in Stripe test mode, so no real money moves. Yahla is a working model with two kinds of users. Use the **"Use Yahla as: Farmer | Potter"** bar at the top to switch.
 
 | Step | Who | What happens in the app |
 |---|---|---|
 | 1. Plan | Farmer | **Plan my farm** works out how many pots, the refill interval, mulch, water saving and cost. |
-| 2. Order | Farmer | **Order clay pots**: choose a farm, a potter and pot sizes (Small 6 L, Medium 10 L, Large 14 L). Stock limits, a price summary, delivery and a demo card payment (no card details collected, no money charged). |
+| 2. Order | Farmer | **Order clay pots**: choose a farm, a potter and pot sizes (Small 6 L, Medium 10 L, Large 14 L). Stock limits, a price summary and delivery. **Card payment through Stripe** (a licensed payment provider) in test mode: the farmer pays on Stripe's secure page, Yahla never sees the card number, and the order is placed only after Stripe confirms payment. A labelled demo payment is also available. |
 | 3. Make and deliver | Potter | **Potter studio** (demo sign-in `alain.clay` / `clay` or `heritage.pots` / `clay`): accept orders, mark them as made and delivered, edit prices and stock, and see earnings. Potters keep 95%; Yahla keeps 5%. |
 | 4. Track | Farmer | **My orders** shows each order moving through Ordered, Accepted, Pots made, Delivered and Installed. Orders can be cancelled before the potter accepts them, and stock is returned. |
 | 5. Install | Farmer | One tap on **Install pots** adds every pot to the farm with its own tree and pot ID, and records the first fill. |
@@ -211,7 +211,7 @@ Published support for claim 1: studies outside the UAE report 60–70% savings c
 - **Online:** https://zaynnotfound.github.io/yahla/ (no sign-up). Demo mode starts on; turn it off to see only your own records.
 - **On your computer:** download this repository, run `python3 -m http.server 8000` in its folder and open http://localhost:8000.
 - **Potter demo sign-in:** `alain.clay` / `clay` or `heritage.pots` / `clay` (sample accounts).
-- **Built with:** plain HTML, CSS and JavaScript (`index.html`, `app.js`, `i18n.js`, `style.css`), Open-Meteo for the Liwa forecast, and Cloudflare Workers AI for Ask Yahla.
+- **Built with:** plain HTML, CSS and JavaScript (`index.html`, `app.js`, `i18n.js`, `style.css`), Open-Meteo for the Liwa forecast, Cloudflare Workers AI for Ask Yahla, and Stripe test-mode checkout for pot orders (through the same Cloudflare Worker as our Liwa Box project; test keys only, live keys are refused).
 
 ## What it costs
 

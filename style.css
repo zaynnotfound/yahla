@@ -700,7 +700,7 @@ html{overflow-x:clip}
 .clm>p{font-weight:600;margin-bottom:8px;line-height:1.45}
 .clm dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;margin:0;font-size:13px}
 .clm dl div:first-child{grid-column:span 2}
-.clm dt{color:#6b7a7f;font-weight:600;font-size:11.5px}
+.clm dt{color:#5b686d;font-weight:600;font-size:11.5px}
 .clm dd{margin:0;line-height:1.4;overflow-wrap:anywhere}
 .cbox{background:#F3F1EC;border-radius:12px;padding:13px 15px;line-height:1.5}
 .cbox.ok{background:#E6F4EC}
