@@ -1,19 +1,27 @@
+<p align="center"><img src="img/logo-512.png" alt="Yahla logo: a clay pot buried in desert soil, a green seedling growing from it and water seeping to the roots" width="170"></p>
+
 # Yahla · يحلة
 
 **Every drop to the root.** Yahla brings back the Emirati clay water jar as a simple watering system for young trees, new plantings, nurseries, school gardens and community gardens. An unglazed clay pot is buried beside the plant and releases water slowly underground. Chopped palm-frond mulch cuts evaporation, and a forecast-based plan tells growers which pots to refill, and when.
 
 **Tatweer Hackathon Edition 2 · Track 1: Environment ("Protecting Al Dhafra's water and nature")**
-Team: Zayn and Arush (Year 7)
+Team Terra Nexus: Zayn and Arush (Year 7)
 
-**Try it:** https://zaynnotfound.github.io/yahla/
+## Links and evidence
 
-**Link to Presentation:** https://drive.google.com/file/d/1jW5BKtPK0b3r0BW9XKnLVH4_KwADmUPf/view?usp=sharing
+| What | Link |
+|---|---|
+| **Live app** (no sign-up) | https://zaynnotfound.github.io/yahla/ |
+| **Presentation video** | [Watch on Google Drive](https://drive.google.com/file/d/1jW5BKtPK0b3r0BW9XKnLVH4_KwADmUPf/view?usp=sharing) |
+| **Tester videos** (2 testers) | [Folder](https://drive.google.com/drive/folders/1WEntLAioC3CUg9x0ud_rhVFbcEiNrYYX?usp=sharing) · [Tester 1, home gardener](https://drive.google.com/file/d/1R30j7Wlu2UsJRC2VlZYTziOekDlbl0Zx/view?usp=drive_link) · [Tester 2, community gardener](https://drive.google.com/file/d/1JylHXeXn-xL5eOPYs-14w--pe9DnZLPj/view?usp=sharing) |
+| **Survey** (23 responses) | [Results and what we learned](#survey-23-responses-google-form) · [form questions](docs/survey-form-1.png) ([2](docs/survey-form-2.png), [3](docs/survey-form-3.png), [4](docs/survey-form-4.png)) · [all responses (no names or emails)](docs/yahla-survey-responses.xlsx) |
+| **Automated tests** (18 of 18 pass) | [`tests/smoke_test.py`](tests/smoke_test.py) · [what they check](#automated-tests) |
+| **Scientific sources** | [Sources](#sources) and the app's Claims & Evidence page |
+| **Screenshots** | [All screens](#screenshots), taken from the live app on 19 December 2026 |
 
-**Tester videos (both in one folder):** https://drive.google.com/drive/folders/1WEntLAioC3CUg9x0ud_rhVFbcEiNrYYX?usp=sharing
+**A quick look at the live app:**
 
-**Demo (30 seconds, the live app's guided tour, then Arabic):**
-
-![Yahla demo: the 60-second guided tour of the live app](docs/yahla-demo.gif)
+![Yahla: a tour of the home, Heritage & Future, My Farm, Water Guardian, Water Impact, Trial Lab, Claims & Evidence, ordering and Arabic screens](docs/yahla-demo.gif)
 
 ## For judges: where to find each criterion
 
@@ -25,7 +33,7 @@ Team: Zayn and Arush (Year 7)
 | 4. Readiness of the solution | The live app, the [2-minute tour](#2-minute-tour), [What the app does](#what-the-app-does) and [Automated tests](#automated-tests) (18 of 18 checks pass) |
 | 5. Scalability after the hackathon | [Scalability](#scalability) |
 | 6. Falsifiability and evidence | [Testable claims](#testable-claims), [Claims & Evidence](#claims--evidence), [User testing](#user-testing) (2 testers on video, 23 survey responses) |
-| 7. Repo documentation and completeness | This README, the presentation video and demo GIF above, [Run it yourself](#run-it-yourself), screenshots and tester videos |
+| 7. Repo documentation and completeness | This README, [Links and evidence](#links-and-evidence), [Screenshots](#screenshots), [Run it yourself](#run-it-yourself) and [Automated tests](#automated-tests) |
 
 ### 2-minute tour
 
@@ -46,34 +54,49 @@ The app's **Heritage & Future** tab tells the story behind Yahla, in English and
 - **How Yahla carries this forward:** the same porous clay jar, palm fronds reused as mulch, old wisdom checked with new evidence, and Arabic first.
 - **The future:** a school garden pilot in Al Dhafra, local potters and young people's jobs, the UAE Water Security Strategy 2036 (cut total water demand by 21%), and Sheikh Zayed's green legacy. This is our vision; no one is a partner yet.
 
-The app's colours follow the UAE and Al Dhafra: date-palm green, clay, dune gold and a UAE-flag line, with a Sadu-style weave on the story pages.
+**Design.** The app's colours come from Al Dhafra: deep water blue leads, heritage terracotta is for the clay pot, and date-palm green marks growing and confirming actions, on desert ivory with Liwa sand details. A faint *Sadu* weave, the traditional Bedouin pattern of diamonds, triangles and zigzags, runs behind every page. The logo shows the idea in one picture: a clay pot buried in desert soil, a seedling growing from it and water seeping to the roots.
 
 ## Screenshots
 
+All screenshots are from the live app (version 29) on 19 December 2026, in Demo mode (sample data, clearly labelled "Simulated"). The weather shown is the real Open-Meteo forecast for Liwa that day.
+
 **Home**
-![Yahla home page](screenshots/home.jpg)
+![Yahla home page: Every drop to the root](screenshots/home.jpg)
+
+**Heritage & Future: Yahla's story in Al Dhafra**
+![Heritage and Future page: Rooted in Al Dhafra, growing for its future](screenshots/heritage.jpg)
 
 **Who Yahla is for**
 ![Who Yahla is for: young trees, new plantings, nurseries, school and community gardens; not mature date palms](screenshots/who-its-for.jpg)
 
-**Clay pot, drip or hand watering? (fair comparison)**
+**Clay pot, drip or hand watering? (a fair comparison)**
 ![Comparison table of hand watering, drip irrigation and a buried clay pot](screenshots/comparison.jpg)
 
-**My Farm: today's watering and Liwa weather**
+**My Farm: water saved, today's watering list with "I filled it", and live Liwa weather**
 ![My Farm dashboard](screenshots/my-farm.jpg)
 
-**Water Impact: the four-pot trial (simulated example)**
-![Water Impact page](screenshots/water-impact.jpg)
+**Water Guardian: the refill plan from the Liwa forecast**
+![Water Guardian page with the 5-day Liwa forecast and evaporation](screenshots/water-guardian.jpg)
 
-**Trial Lab: recording observations**
-![Trial Lab page](screenshots/trial-lab.jpg)
+**Water Impact: the four-pot trial (simulated example)**
+![Water Impact page comparing traditional watering, clay pot, and clay pot with palm mulch](screenshots/water-impact.jpg)
+
+**Trial Lab: our experiment design and daily records**
+![Trial Lab page with the four conditions and the record form](screenshots/trial-lab.jpg)
 
 **Claims & Evidence: every claim with its source, date and location**
 ![Claims and Evidence page](screenshots/claims-evidence.jpg)
 
+**Order clay pots, then pay by card (Stripe test mode)**
+![Order clay pots page with potter and pot sizes](screenshots/order-pots.jpg)
+![Pay by card window: Pay with Stripe, or a demo payment](screenshots/checkout.jpg)
+
+**The whole app in Arabic, right to left**
+![My Farm in Arabic](screenshots/arabic.jpg)
+
 **On a phone**
 
-<img src="screenshots/phone.jpg" alt="Yahla on a phone" width="300">
+<img src="screenshots/phone.jpg" alt="Water Guardian on a phone with the live Liwa weather" width="300">
 
 ## Who Yahla is for (and who it is not for)
 
