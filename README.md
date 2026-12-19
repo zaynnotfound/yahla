@@ -107,6 +107,8 @@ The ordering and potter screens are a **demonstration** of how a future service 
 
 Every figure is tagged **Measured** (recorded by a farmer with a meter or bucket), **Calculated** (refill log vs the farm's usual watering) or **Projected** (a calculated rate extended to a year). Pot levels without a manual check are labelled estimates. Yahla has no sensors, and the app never claims to have measured soil moisture or plant health.
 
+**About the saving estimate:** published studies report savings of about **60–70%** compared with conventional watering (see Sources). "Plan my farm" can show a higher estimate because it compares a buried pot with the farm's own current daily watering; that figure is labelled Estimated, and only a measurement can confirm it.
+
 
 ## Our plan vs this app (honest status)
 
@@ -119,7 +121,21 @@ Every figure is tagged **Measured** (recorded by a farmer with a meter or bucket
 | AI plant check | **Plant check** from the signs the farmer ticks + pot records, with an AI tip. The photo is saved but not analysed. |
 | Success measure: litres saved | Yes: calculated, measured (farmer records) and projected, always labelled |
 | Success measure: refill visits saved | Yes: "watering jobs saved" = daily waterings needed vs pot refills logged |
-| Success measure: testers can use it without help | Milestone 3 videos |
+| Success measure: testers can use it without help | Two testers were filmed using the app (see **User testing** below) |
+
+## User testing
+
+Two people used the working app while we filmed them.
+
+| Who tested | Video | What they tried | What worked |
+|---|---|---|---|
+| Tester 1, local home gardener | [Watch](https://drive.google.com/file/d/1R30j7Wlu2UsJRC2VlZYTziOekDlbl0Zx/view?usp=drive_link) | The Ask Yahla AI chatbot and My Farm | My Farm |
+| Tester 2, community gardener | [Watch](https://drive.google.com/file/d/1JylHXeXn-xL5eOPYs-14w--pe9DnZLPj/view?usp=sharing) | Water status and the refill plan | A clear idea of what needs attention |
+
+**What we changed after testing:** we strengthened the AI chatbot and improved accessibility.
+**Next:** run more trials, starting with our four-pot home experiment (no real trial records yet).
+
+These tests are also listed on the app's Impact & Readiness page.
 
 ## What it costs
 
