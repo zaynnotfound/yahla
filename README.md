@@ -7,6 +7,10 @@ Team: Zayn and Arush (Year 7)
 
 **Try it:** https://zaynnotfound.github.io/yahla/
 
+**Link to Presentation:** https://drive.google.com/file/d/1jW5BKtPK0b3r0BW9XKnLVH4_KwADmUPf/view?usp=sharing
+
+**Tester videos (both in one folder):** https://drive.google.com/drive/folders/1WEntLAioC3CUg9x0ud_rhVFbcEiNrYYX?usp=sharing
+
 **Demo (30 seconds, the live app's guided tour, then Arabic):**
 
 ![Yahla demo: the 60-second guided tour of the live app](docs/yahla-demo.gif)
@@ -20,8 +24,8 @@ Team: Zayn and Arush (Year 7)
 | 3. Feasibility of implementation | [What it costs](#what-it-costs), [Deployment and maintenance](#deployment-and-maintenance), Plan my farm in the app |
 | 4. Readiness of the solution | The live app, the [2-minute tour](#2-minute-tour), [What the app does](#what-the-app-does) and [Automated tests](#automated-tests) (18 of 18 checks pass) |
 | 5. Scalability after the hackathon | [Scalability](#scalability) |
-| 6. Falsifiability and evidence | [Testable claims](#testable-claims), [Claims & Evidence](#claims--evidence), [User testing](#user-testing) |
-| 7. Repo documentation and completeness | This README, the demo GIF above, [Run it yourself](#run-it-yourself), screenshots and tester videos |
+| 6. Falsifiability and evidence | [Testable claims](#testable-claims), [Claims & Evidence](#claims--evidence), [User testing](#user-testing) (2 testers on video, 23 survey responses) |
+| 7. Repo documentation and completeness | This README, the presentation video and demo GIF above, [Run it yourself](#run-it-yourself), screenshots and tester videos |
 
 ### 2-minute tour
 
@@ -173,6 +177,41 @@ Two people used the working app while we filmed them.
 **Next:** run more trials, starting with our four-pot home experiment (no real trial records yet).
 
 These tests are also listed on the app's Impact & Readiness page.
+
+### Survey: 23 responses (Google Form)
+
+A one-minute anonymous survey: "Yahla: would you water young plants with a clay pot?" These 23 people answered questions about the idea; they are not counted as hands-on testers.
+
+| Question | What people answered (out of 23) |
+|---|---|
+| Do you water plants or young trees? | 9 every day, 11 a few times a week, 3 rarely |
+| How do you water them? (choose all) | Watering can or bucket **14** · Hose **8** · Someone else **1** · Drip irrigation **0** |
+| Hardest part in the UAE heat? (choose all) | It takes time every day **12** · Forgetting to water **7** · Plants dry out too quickly **7** · Too much water is wasted **3** |
+| Had you heard of the yahla before? | **None said yes**: 10 no, 13 not sure |
+| Would you use a buried clay pot for young plants? (1 = definitely not, 5 = definitely yes) | Average **4.2**. 22 of 23 chose 4 or 5 |
+| How useful is an app that says which pot to refill? (1 to 5) | Average **4.4**. 22 of 23 chose 4 or 5 |
+| How much would you pay for one pot (lasts about 3 years)? | **22 chose under AED 20**, 1 would not buy one. Nobody chose AED 20 to 40 or more |
+| Where would you use a yahla? (choose all) | Home garden or balcony **14** · Community garden **5** · School garden **4** · Farm (young trees) **2** · Nursery **1** |
+| Which emirate? | Dubai 9 · Sharjah 7 · Another emirate 4 · Abu Dhabi (incl. Al Dhafra) 1 · Outside the UAE 1 · No answer 1 |
+
+**What we learned**
+
+- **The idea is wanted.** 22 of 23 would use a clay pot and 22 of 23 found the refill app useful. Nobody uses drip at home; almost everyone waters by hand, and saving daily time matters more to them than saving water.
+- **The heritage is being forgotten.** Not one person was sure they had heard of the yahla. This is why the app has a Heritage & Future story.
+- **Price is our biggest challenge.** People want a pot under AED 20, but UAE shop prices are about AED 20 to 75 (see [What it costs](#what-it-costs)). Next, we will ask local potters about a small pot under AED 20, and school or community bulk orders.
+- **Most answers came from Dubai and Sharjah homes, and only 1 from Abu Dhabi.** We still need answers from Al Dhafra growers.
+
+**What the comments asked for, and where it stands**
+
+| Comment | Status |
+|---|---|
+| What happens if the water is salty? Salt may build up on the pot and need cleaning (3 people) | Already our open question: the Trial Lab has a salt-water test (condition D). Cleaning is added to our maintenance notes as a next step |
+| A sensor that shows the water level in the pot | Planned: the app is sensor-ready (see [Our plan vs this app](#our-plan-vs-this-app-honest-status)) |
+| A pot that holds at least a week of water | The Large pot (14 L) and "Plan my farm" refill interval; to check in our trial |
+| What if groundwater is very high? The pot may not release water or may float (2 people) | New concern; we will add it to the trial plan |
+| Automation for big farms | Not our focus: Yahla is for young plants and small gardens; large farms are better served by drip |
+
+Evidence: [form questions](docs/survey-form-1.png) ([2](docs/survey-form-2.png), [3](docs/survey-form-3.png), [4](docs/survey-form-4.png)) · [all 23 responses, no names or emails](docs/yahla-survey-responses.xlsx)
 
 ## Automated tests
 
