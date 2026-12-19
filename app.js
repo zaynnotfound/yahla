@@ -570,7 +570,7 @@ function tourCard(){const c=$("tourcard"),s=TOUR.steps[TOUR.i];c.hidden=false;c.
 function tourEnd(done){clearTimeout(TOUR.timer);TOUR.on=false;$("tourcard").hidden=true;document.querySelectorAll(".spot").forEach(e=>e.classList.remove("spot"));if(done)toast(t("tour_done"));S.tourSeen=true;save()}
 
 /* ================= Yahla service: order clay pots, potter studio, roles ================= */
-const FEE=0.05,DELIVERY=90,OSTEPS=["placed","accepted","made","delivered","installed"];
+const FEE=0.05,DELIVERY=30,OSTEPS=["placed","accepted","made","delivered","installed"];
 const SIZES={S:{cap:6},M:{cap:10},L:{cap:14}};
 function makePotters(){return [
  {id:"P1",name:{en:"Sample: Al Ain clay workshop",ar:"نموذج: ورشة فخار العين"},loc:{en:"Al Ain",ar:"العين"},user:"alain.clay",days:7,products:{S:{price:25,stock:40},M:{price:40,stock:30},L:{price:60,stock:12}}},
@@ -595,8 +595,10 @@ function tracker(o){const i=OSTEPS.indexOf(o.status);if(o.status==="cancelled")r
 function roleBar(){return `<div class="wrap rb"><span>${t("role_q")}</span><div class="seg" role="group" aria-label="${t("role_q")}"><button data-role="farmer" aria-pressed="${S.role==="farmer"}">${ic.tree} ${t("role_f")}</button><button data-role="potter" aria-pressed="${S.role==="potter"}">${ic.pot} ${t("role_p")}</button></div><span class="note">${t(S.role==="potter"?"role_p_n":"role_f_n")}</span></div>`}
 
 /* shop */
-let SHOP={farm:"",newName:"",loc:"Liwa",potter:"P1",qty:{S:0,M:0,L:0},note:""};
-function shopRead(fm){const u=new FormData(fm);SHOP.farm=u.get("farm")||"";SHOP.newName=(u.get("newName")||"").trim();SHOP.loc=u.get("loc")||"Liwa";SHOP.note=(u.get("note")||"").trim();for(const k of ["S","M","L"])SHOP.qty[k]=Math.max(0,Math.floor(+u.get("q"+k)||0))}
+const REGIONS=[["Liwa","ليوا",1],["Mezaira'a","مزيرعة",1],["Madinat Zayed","مدينة زايد",1],["Ghayathi","غياثي",1],["Ruwais","الرويس",1],["Sila","السلع",1],["Abu Dhabi city","مدينة أبوظبي",0],["Al Ain","العين",0],["Dubai","دبي",0],["Sharjah","الشارقة",0],["Ajman","عجمان",0],["Umm Al Quwain","أم القيوين",0],["Ras Al Khaimah","رأس الخيمة",0],["Fujairah","الفجيرة",0]];
+const regionName=v=>{const r=REGIONS.find(x=>x[0]===v);return r?Lx({en:r[0],ar:r[1]}):(v||"")};
+let SHOP={farm:"",newName:"",loc:"",potter:"P1",qty:{S:0,M:0,L:0},note:""};
+function shopRead(fm){const u=new FormData(fm);SHOP.farm=u.get("farm")||"";SHOP.newName=(u.get("newName")||"").trim();SHOP.loc=u.get("loc")||"";SHOP.note=(u.get("note")||"").trim();for(const k of ["S","M","L"])SHOP.qty[k]=Math.max(0,Math.floor(+u.get("q"+k)||0))}
 function shopSum(){const p=potter(SHOP.potter);let sub=0,n=0;for(const k of ["S","M","L"]){const q=SHOP.qty[k]||0;sub+=q*p.products[k].price;n+=q}
  return `<div class="sumrow"><span>${f(t("sh_pots"),{n:num(n)})}</span><b>AED ${num(sub)}</b></div><div class="sumrow"><span>${t("sh_del")}</span><b>AED ${num(n?DELIVERY:0)}</b></div><div class="sumrow tot"><span>${t("sh_total")}</span><b>AED ${num(n?sub+DELIVERY:0)}</b></div>
  <p class="note">${f(t("sh_split"),{p:num(sub*(1-FEE),0),y:num(sub*FEE,0)})}</p><p class="note">${f(t("sh_eta"),{d:num(p.days)})}</p>`}
@@ -605,7 +607,7 @@ function vShop(){const d=D(),P=potter(SHOP.potter);if(!SHOP.farm&&d.farms[0])SHO
  <div class="wrap shopg" style="padding-top:14px;padding-bottom:30px"><form class="form" id="shopForm" novalidate>
   <div class="card pad form"><h2 class="ct" style="margin:0">${num(1)}. ${t("sh_s1")}</h2>
    <div class="fr"><label class="f">${t("h_farm")}<select class="inp" name="farm">${d.farms.map(x=>`<option value="${x.id}" ${SHOP.farm===x.id?"selected":""}>${esc(Lx(x.name))}</option>`).join("")}<option value="__new" ${SHOP.farm==="__new"||!d.farms.length?"selected":""}>${t("sh_newfarm")}</option></select></label>
-   <label class="f">${t("sh_loc")}<select class="inp" name="loc">${["Liwa","Mezaira'a","Madinat Zayed","Ghayathi","Ruwais","Sila"].map(x=>`<option ${SHOP.loc===x?"selected":""}>${x}</option>`).join("")}</select></label></div>
+   <label class="f">${t("sh_loc")}<select class="inp" name="loc" required><option value="" ${SHOP.loc?"":"selected"} disabled>${t("sh_loc_ph")}</option>${[1,0].map(g=>`<optgroup label="${t(g?"sh_loc_g1":"sh_loc_g2")}">${REGIONS.filter(r=>r[2]===g).map(r=>`<option value="${esc(r[0])}" ${SHOP.loc===r[0]?"selected":""}>${esc(Lx({en:r[0],ar:r[1]}))}</option>`).join("")}</optgroup>`).join("")}</select></label></div>
    ${SHOP.farm==="__new"||!d.farms.length?`<label class="f">${t("sf_name")}<input class="inp" name="newName" maxlength="40" value="${esc(SHOP.newName)}" placeholder="${t("sf_name_ph")}"></label>`:""}</div>
   <div class="card pad form"><h2 class="ct" style="margin:0">${num(2)}. ${t("sh_s2")}</h2><div class="potters">${S.potters.map(p=>`<label class="pcard ${SHOP.potter===p.id?"on":""}"><input type="radio" name="potter" value="${p.id}" ${SHOP.potter===p.id?"checked":""}><span class="pav">${ic.pot}</span><span><b>${esc(Lx(p.name))}</b><small>${ic.map} ${esc(Lx(p.loc))} · ${f(t("sh_days"),{d:num(p.days)})}</small></span></label>`).join("")}</div><p class="note">${t("sh_sample")}</p></div>
   <div class="card pad form"><h2 class="ct" style="margin:0">${num(3)}. ${t("sh_s3")}</h2>${SHOP.hint?`<p class="tip" style="margin:0">${ic.info.replace('width="20" height="20"','width="18" height="18"')} <span>${SHOP.hint}</span></p>`:""}
@@ -614,10 +616,11 @@ function vShop(){const d=D(),P=potter(SHOP.potter);if(!SHOP.farm&&d.farms[0])SHO
  </form><aside class="card pad sumc"><h2 class="ct" style="margin:0">${t("sh_sum")}</h2><div id="shopSum">${shopSum()}</div><p class="err" id="shopErr" role="alert"></p><button class="btn big" data-oact="checkout" style="width:100%">${t("sh_go")}</button><p class="note">${t("sh_mulch")}</p></aside></div>`}
 function shopCheck(){const d=D(),P=potter(SHOP.potter),n=["S","M","L"].reduce((a,k)=>a+(SHOP.qty[k]||0),0);
  if(SHOP.farm==="__new"||!d.farms.length){if(!SHOP.newName)return "sh_err_farm"}
+ if(!SHOP.loc)return "sh_err_loc";
  if(!n)return "sh_err_qty";for(const k of ["S","M","L"])if((SHOP.qty[k]||0)>P.products[k].stock)return "sh_err_stock";return ""}
 function checkout(){const fm=$("shopForm");if(fm)shopRead(fm);const e=shopCheck();if(e){$("shopErr").textContent=t(e);return}$("shopErr").textContent="";
  const P=potter(SHOP.potter);let sub=0;const items=[];for(const k of ["S","M","L"])if(SHOP.qty[k]){items.push({size:k,qty:SHOP.qty[k],price:P.products[k].price});sub+=SHOP.qty[k]*P.products[k].price}
- modal(`<h2 style="font-size:22px">${t("pay_h")}</h2><div class="paybox"><span class="cardart">${I('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',28)}</span><div><b>AED ${num(sub+DELIVERY)}</b><small>${f(t("pay_to"),{p:Lx(P.name)})}</small></div></div>
+ modal(`<h2 style="font-size:22px">${t("pay_h")}</h2><div class="paybox"><span class="cardart">${I('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',28)}</span><div><b>AED ${num(sub+DELIVERY)}</b><small>${f(t("pay_to"),{p:Lx(P.name)})}</small><small>${f(t("pay_del"),{r:esc(regionName(SHOP.loc)),a:num(DELIVERY)})}</small></div></div>
  ${AI_URL&&online()?`<p class="mut">${t("pay_safe")}</p><p class="note paytest">${t("pay_test")}</p><div class="row" style="justify-content:center"><button class="btn big" data-oact="stripe">${ic.check} ${f(t("pay_stripe"),{a:num(sub+DELIVERY)})}</button><button class="btn ghost" data-act="close">${t("cancel")}</button></div><p style="text-align:center;margin-top:10px"><button class="lnk" data-oact="pay">${t("pay_demo_b")}</button></p>`:`<p class="mut">${t("pay_demo")}</p><div class="row" style="justify-content:center"><button class="btn big" data-oact="pay">${ic.check} ${f(t("pay_b"),{a:num(sub+DELIVERY)})}</button><button class="btn ghost" data-act="close">${t("cancel")}</button></div>`}`);CHK={items,sub}}
 /* Stripe test-mode card payment (same Cloudflare worker as Liwa Box); the order is only placed after Stripe confirms payment */
 function payStripe(b){if(!CHK||!AI_URL)return;const P=potter(SHOP.potter),lines=[];
