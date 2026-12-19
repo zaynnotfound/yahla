@@ -553,7 +553,27 @@ function shopCheck(){const d=D(),P=potter(SHOP.potter),n=["S","M","L"].reduce((a
 function checkout(){const fm=$("shopForm");if(fm)shopRead(fm);const e=shopCheck();if(e){$("shopErr").textContent=t(e);return}$("shopErr").textContent="";
  const P=potter(SHOP.potter);let sub=0;const items=[];for(const k of ["S","M","L"])if(SHOP.qty[k]){items.push({size:k,qty:SHOP.qty[k],price:P.products[k].price});sub+=SHOP.qty[k]*P.products[k].price}
  modal(`<h2 style="font-size:22px">${t("pay_h")}</h2><div class="paybox"><span class="cardart">${I('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',28)}</span><div><b>AED ${num(sub+DELIVERY)}</b><small>${f(t("pay_to"),{p:Lx(P.name)})}</small></div></div>
- <p class="mut">${t("pay_demo")}</p><div class="row" style="justify-content:center"><button class="btn big" data-oact="pay">${ic.check} ${f(t("pay_b"),{a:num(sub+DELIVERY)})}</button><button class="btn ghost" data-act="close">${t("cancel")}</button></div>`);CHK={items,sub}}
+ ${AI_URL&&online()?`<p class="mut">${t("pay_safe")}</p><p class="note paytest">${t("pay_test")}</p><div class="row" style="justify-content:center"><button class="btn big" data-oact="stripe">${ic.check} ${f(t("pay_stripe"),{a:num(sub+DELIVERY)})}</button><button class="btn ghost" data-act="close">${t("cancel")}</button></div><p style="text-align:center;margin-top:10px"><button class="lnk" data-oact="pay">${t("pay_demo_b")}</button></p>`:`<p class="mut">${t("pay_demo")}</p><div class="row" style="justify-content:center"><button class="btn big" data-oact="pay">${ic.check} ${f(t("pay_b"),{a:num(sub+DELIVERY)})}</button><button class="btn ghost" data-act="close">${t("cancel")}</button></div>`}`);CHK={items,sub}}
+/* Stripe test-mode card payment (same Cloudflare worker as Liwa Box); the order is only placed after Stripe confirms payment */
+function payStripe(b){if(!CHK||!AI_URL)return;const P=potter(SHOP.potter),lines=[];
+ CHK.items.forEach(it=>{let q=it.qty;while(q>0){const n=Math.min(20,q);lines.push({name:"Yahla clay pot: "+f(T_EN("sz_"+it.size),{c:SIZES[it.size].cap})+" ("+(P.name.en||Lx(P.name))+")",aed:it.price,q:n});q-=n}});
+ lines.push({name:"Delivery to "+(SHOP.loc||"Al Dhafra"),aed:DELIVERY,q:1});
+ b.disabled=true;b.innerHTML=`<span class="spin"></span> ${t("pay_go")}`;
+ S.payPending={shop:JSON.parse(JSON.stringify(SHOP)),chk:CHK,demo:!!S.demo,at:Date.now()};save();
+ fetch(AI_URL+"/pay/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lines,returnUrl:location.href.split("#")[0].split("?")[0],order:"YH-pending"})})
+  .then(r=>r.json()).then(j=>{if(j&&j.url){location.href=j.url}else throw new Error(j&&j.error||"no_url")})
+  .catch(()=>{S.payPending=null;save();b.disabled=false;b.innerHTML=`${ic.check} ${f(t("pay_stripe"),{a:num(CHK.sub+DELIVERY)})}`;toast(t("pay_fail"))})}
+function T_EN(k){return (window.YT&&window.YT.en&&window.YT.en[k])||t(k)}
+function payReturn(){const q=new URLSearchParams(location.search),sid=q.get("paid"),cancel=q.get("paycancel");if(!sid&&!cancel)return;
+ const pp=S.payPending;history.replaceState(null,"",location.pathname+(cancel?"#shop":"#orders"));
+ if(pp){S.demo=pp.demo;Object.assign(SHOP,pp.shop)}
+ if(cancel||!sid){S.payPending=null;save();setTimeout(()=>toast(t("pay_cancel")),400);return}
+ if(!pp||!AI_URL){return}
+ fetch(AI_URL+"/pay/check",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:sid})}).then(r=>r.json()).then(j=>{
+  if(!j||!j.paid){S.payPending=null;save();toast(t("pay_notpaid"));return}
+  if(D().orders.some(o=>o.paid&&o.paid.ref===sid)){S.payPending=null;save();return}
+  CHK=pp.chk;S.payPending=null;placeOrder();const o=D().orders[0];if(o){o.paid={via:"stripe",ref:sid,amount:j.amount};save();route(true)}
+ }).catch(()=>toast(t("pay_checkfail")))}
 let CHK=null;
 function placeOrder(){const X=D(),P=potter(SHOP.potter);if(!CHK)return;let farm=SHOP.farm,newFarm="";
  if(farm==="__new"||!X.farms.length){const fid=uid("F");X.farms.push({id:fid,name:{en:SHOP.newName,ar:SHOP.newName},loc:{en:SHOP.loc,ar:SHOP.loc},joined:TODAY,trad:PLAN.out&&PLAN.name===SHOP.newName?PLAN.trad:20,mulchKg:0});farm=fid}
@@ -563,7 +583,7 @@ function placeOrder(){const X=D(),P=potter(SHOP.potter);if(!CHK)return;let farm=
 
 /* farmer orders */
 function vOrders(){const X=D(),os=X.orders;return `<div class="wrap ph"><div class="row" style="justify-content:space-between"><h1>${t("n_orders")}</h1><div class="row">${demoChip()}<a class="btn" href="#shop">${ic.plus} ${t("n_shop")}</a></div></div><p>${t("or_p")}</p></div>
- <div class="wrap olist" style="padding-top:14px;padding-bottom:30px;display:grid;gap:16px">${os.length?os.map(o=>{const P=potter(o.potter);return `<article class="card pad ocard"><div class="ohd"><div><span class="eyebrow">${esc(o.id)} · ${fdate(o.created,{day:"numeric",month:"short",year:"numeric"})}</span><h3>${o.items.map(i=>`${num(i.qty)} × ${sizeName(i.size)}`).join(" + ")}</h3><span class="note">${esc(oFarm(o))} · ${esc(Lx(P.name))}</span></div><div class="ott"><b>AED ${num(oTotal(o))}</b><small>${f(t("or_incl"),{d:num(DELIVERY)})}</small></div></div>
+ <div class="wrap olist" style="padding-top:14px;padding-bottom:30px;display:grid;gap:16px">${os.length?os.map(o=>{const P=potter(o.potter);return `<article class="card pad ocard"><div class="ohd"><div><span class="eyebrow">${esc(o.id)} · ${fdate(o.created,{day:"numeric",month:"short",year:"numeric"})}</span><h3>${o.items.map(i=>`${num(i.qty)} × ${sizeName(i.size)}`).join(" + ")}</h3><span class="note">${esc(oFarm(o))} · ${esc(Lx(P.name))}</span></div><div class="ott"><b>AED ${num(oTotal(o))}</b><small>${f(t("or_incl"),{d:num(DELIVERY)})}</small>${o.paid?`<span class="chip g">${t("pay_badge")}</span>`:""}</div></div>
   ${tracker(o)}
   <div class="row oact">${o.status==="delivered"?`<button class="btn big fillb" data-oact="install" data-id="${o.id}">${ic.check} ${f(t("or_install"),{n:num(oPots(o))})}</button>`:""}${o.status==="placed"?`<button class="btn ghost danger" data-oact="cancel" data-id="${o.id}">${t("or_cancel")}</button>`:""}${o.status==="installed"?`<a class="btn ghost" href="#pots">${t("or_view")}</a>`:""}
   ${["placed","accepted","made"].includes(o.status)?`<span class="note">${t("or_wait")}</span><button class="lnk" data-role="potter">${t("or_switch")}</button>`:""}
@@ -592,6 +612,7 @@ function vPotter(){if(!S.potterAuth)return `<div class="wrap ph"><h1>${t("n_pott
 document.addEventListener("click",e=>{const el=e.target.closest("[data-oact],[data-pact],[data-role]");if(!el)return;const d=el.dataset,X=D();
  if(d.role){S.role=d.role;save();if(d.role==="potter")location.hash="#potter";else if(cur()==="potter")location.hash="#home";else route(true);return}
  if(d.oact==="checkout"){checkout();return}
+ if(d.oact==="stripe"){payStripe(el);return}
  if(d.oact==="pay"){const b=el;b.disabled=true;b.innerHTML=`<span class="spin"></span> ${t("pay_wait")}`;setTimeout(placeOrder,900);return}
  if(d.oact==="cancel"){const o=X.orders.find(x=>x.id===d.id);if(o&&o.status==="placed"){o.status="cancelled";const P=potter(o.potter);o.items.forEach(i=>P.products[i.size].stock+=i.qty);save();route(true);toast(t("or_cancelled"))}return}
  if(d.oact==="install"){installForm(d.id);return}
@@ -832,5 +853,5 @@ addEventListener("online",()=>{netUI();loadWx(true);route(true);toast(t("net_on"
 addEventListener("offline",()=>{netUI();route(true)});
 addEventListener("storage",()=>{});
 
-route();loadWx();
+payReturn();route();loadWx();
 }

@@ -710,3 +710,11 @@ html{overflow-x:clip}
 @media(max-width:900px){.who{grid-template-columns:1fr}.clm dl{grid-template-columns:1fr 1fr}.clm dl div:first-child{grid-column:span 2}}
 @media(max-width:520px){.who-i,.cmp2i{grid-template-columns:1fr}.who,.cmp2,.cs{padding:16px}.clm dl{grid-template-columns:1fr}.clm dl div:first-child{grid-column:auto}}
 .clm dl div:last-child{grid-column:1/-1}
+
+/* v21: contrast fixes (WCAG AA 4.5:1 for small text) */
+:root{--ok:#1E6E41;--amb:#8F5600;--red:#B02A22;--blue:#1B5F99}
+.eyebrow,.id{color:#A9481C}
+.btn.terra{background:#B4501F!important}
+.btn.wa{background:#167A47}
+.fillb{background:#226F45!important}
+.st3n{color:#1E1A17!important}
