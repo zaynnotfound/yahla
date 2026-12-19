@@ -70,6 +70,7 @@ async def order_test(browser, base):
     page, errors = await new_page(browser, base, VIEWPORTS["laptop"])
     before = await page.evaluate(ORDERS_JS + ".orders.length")
     await page.evaluate("location.hash='#shop'"); await page.wait_for_timeout(600)
+    await page.select_option("select[name=loc]", "Liwa")
     await page.fill("input[name=qM]", "2")
     await page.dispatch_event("input[name=qM]", "input")
     await page.click("[data-oact=checkout]"); await page.wait_for_timeout(600)
